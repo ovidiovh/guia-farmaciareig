@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import { voeProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Cómo sé la talla de una mentonera VOE?",
+    a: "Mide el contorno del cuello con una cinta métrica, sin apretar. En la ficha de la Mentonera Estándar 1003, la talla S corresponde a un contorno aproximado de 27 a 31 cm. El resto de tallas se confirma con la guía del fabricante o por WhatsApp con el farmacéutico o el técnico ortopeda de Farmacia Reig.",
+  },
+  {
+    q: "¿Qué diferencia hay entre mentonera estándar, reforzada y sin costuras?",
+    a: "La estándar 1003 es de tul transpirable para la zona mentoniana. La reforzada 1002 añade doble tejido para más compresión en mentón, mandíbula y cuello. La 1006 usa tecnología Clean Cut, sin costuras, y se puede recortar en la zona de la oreja.",
+  },
+  {
+    q: "¿Cómo elijo un sujetador postoperatorio VOE?",
+    a: "Necesitas contorno bajo pecho y copa. En el modelo 2012-VF, VOE indica 90 = S, 95 = M y 100 = L, con gama de la 80 a la 105. Elige cremallera frontal si no puedes levantar bien los brazos. Confirma copa, talla y color con el farmacéutico o el técnico ortopeda antes de comprar.",
+  },
+  {
+    q: "¿Qué faja pido después de una liposucción o de un BBL?",
+    a: "Depende de la zona operada. La 3004E-2 cubre abdomen, flancos y muslos por encima de la rodilla. La 3006 y la 3009Z-2 bajan por debajo de la rodilla. La X-Shape 3004X-2 está pensada para transferencia de grasa a glúteos: comprime las zonas donantes y deja libre la proyección glútea. Sigue siempre la indicación de tu cirujano.",
+  },
+  {
+    q: "¿Cómo se lava una prenda de compresión VOE?",
+    a: "Las fichas de Farmacia Reig indican lavado a mano con jabón neutro y agua fría, secado al aire y sin secadora. Evita el sol directo. Para uso de 24 horas, conviene tener dos unidades y alternarlas durante el aseo.",
+  },
+  {
+    q: "¿Por qué pedirla desde stock en Canarias?",
+    a: "Si la cirugía tiene fecha, un envío desde la Península puede quedar retenido en aduanas o pendiente de DUA. Los pedidos de Farmacia Reig salen de Gran Canaria por Correos hacia las 8 Islas Canarias, sin ese trámite. El plazo depende del tránsito de Correos hasta tu isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la fecha es ajustada, confirma stock y plazo por WhatsApp o recoge la prenda en Vecindario: si la farmacia está abierta, está lista prácticamente al momento.",
+  },
+  {
+    q: "¿Puedo devolver una faja o un sujetador postoperatorio?",
+    a: "Las condiciones de venta excluyen el desistimiento de productos precintados de higiene o uso personal desprecintados, como fajas y sujetadores. Confirma talla y modelo por WhatsApp con el farmacéutico o el técnico ortopeda antes de abrir el precinto.",
+  },
+];
+---
+
+<BaseLayout
+  title="Prendas postoperatorias VOE en Canarias: talla y compresión"
+  description="Guía para elegir mentonera, sujetador y faja VOE en Canarias. Cómo medir, lavar y pedir desde Gran Canaria por Correos, sin aduanas ni DUA. Farmacia Reig, Vecindario."
+  path="/prendas-postoperatorias-voe-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Prendas postoperatorias VOE", path: "/prendas-postoperatorias-voe-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Prendas postoperatorias VOE en Canarias: cómo elegir talla y compresión (mentonera, sujetador y faja)",
+    dateModified: "2026-12-23",
+  }}
+>
+  <article class="wrap section">
+    <span class="kicker">Guía 1 · Ortopedia VOE · Solo Canarias</span>
+    <h1>Prendas postoperatorias VOE en Canarias: cómo elegir talla y compresión (mentonera, sujetador y faja)</h1>
+    <p class="lead">
+      La prenda correcta es la que indica tu cirujano, en la talla que corresponde a tus centímetros.
+      Esta guía ordena las referencias VOE que Farmacia Reig tiene publicadas. La disponibilidad se muestra en vivo en cada ficha.
+      Si la fecha de la intervención es ajustada, confirma stock y plazo por WhatsApp o recoge la prenda en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+    </p>
+
+    <div class="answer">
+      <strong>Respuesta rápida.</strong>
+      Mide en centímetros, no a ojo. Mentonera: contorno de cuello. Sujetador: contorno bajo pecho y copa. Faja: cintura, cadera y, si baja de la rodilla, muslo.
+      Compra el modelo que te hayan pautado, lava a mano y pide desde stock en Gran Canaria. El pedido sale por Correos, sin aduanas ni DUA, y el plazo depende del tránsito hasta tu isla.
+      Si dudas, envía las medidas por WhatsApp al 697 819 766. Te orienta el farmacéutico o el técnico ortopeda.
+    </div>
+
+    <h2>Cómo medir con precisión</h2>
+    <div class="measure">
+      <article>
+        <h3>Mentonera</h3>
+        <p>Pasa la cinta alrededor del cuello, a media altura, con la cabeza recta. Anota el centímetro exacto. En la 1003 talla S, la ficha indica unos 27–31 cm de contorno de cuello.</p>
+      </article>
+      <article>
+        <h3>Sujetador</h3>
+        <p>Mide el contorno bajo pecho y el contorno de pecho. Resta para orientar la copa y confirma con la tabla VOE. En el 2012-VF, 90 = S, 95 = M y 100 = L.</p>
+      </article>
+      <article>
+        <h3>Faja</h3>
+        <p>Mide cintura, cadera y, si la prenda baja del muslo, el contorno del muslo. En la X-Shape, la talla se elige con medidas de pecho, cintura y cadera previas a la cirugía.</p>
+      </article>
+    </div>
+    <p class="note">
+      Mide por la mañana, con ropa interior fina, sin hinchazón extra si aún no te han operado. Si la cirugía ya está hecha, no fuerces la cinta sobre apósitos: pide ayuda al farmacéutico o al técnico ortopeda, o sigue la talla que te haya marcado el equipo quirúrgico.
+    </p>
+
+    <h2>Mentonera, sujetador o faja: qué prenda corresponde</h2>
+    <ul class="clean">
+      <li><strong>Mentonera.</strong> Cirugía de mentón, papada, lifting cervicofacial o liposucción de esa zona. La reforzada aporta más compresión. La sin costuras reduce rozaduras.</li>
+      <li><strong>Sujetador postoperatorio.</strong> Aumento, reducción o reconstrucción mamaria. Prioriza abertura frontal, ausencia de aros y tejido tolerable sobre piel sensible.</li>
+      <li><strong>Faja.</strong> Liposucción de abdomen, flancos o muslos, y transferencia de grasa a glúteos. La longitud (encima o debajo de la rodilla) la marca la zona tratada.</li>
+    </ul>
+    <p>
+      La banda facial VOE 1004 puede complementar, pero no sustituye una mentonera cuando el cirujano pide compresión de mentón y cuello.
+    </p>
+
+    <h2>Cuidado y lavado de la compresión</h2>
+    <ol class="steps">
+      <li>Usa la prenda las horas que indique tu cirujano. Varias fichas VOE recomiendan 24 horas, salvo baño y aseo.</li>
+      <li>Ten dos unidades si el uso es continuo: una puesta y otra lavándose.</li>
+      <li>Lava a mano con jabón neutro y agua fría. No uses secadora ni dejes la prenda al sol directo.</li>
+      <li>No aprietes de más para “ganar” compresión. Si hay dolor, hormigueo o marcas que no desaparecen, consulta.</li>
+    </ol>
+
+    <h2>Por qué el stock en Canarias importa antes de una cirugía</h2>
+    <p>
+      Una faja o una mentonera no admite improvisar el día anterior. Un pedido que sale de la Península hacia Canarias puede retrasarse en aduanas o quedar pendiente de DUA.
+      Farmacia Reig prepara el pedido en Vecindario y lo envía por Correos solo a las 8 Islas Canarias, sin ese trámite. El plazo final depende del tránsito de Correos hasta cada isla.
+      Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      Si la fecha de cirugía es ajustada, confirma stock y plazo por WhatsApp o recoge la prenda en la C. Guatiza, 10. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Ni alquilamos ni queremos alquilar: la prenda se compra.
+    </p>
+
+    <h2>Referencias VOE verificadas en farmaciareig.net</h2>
+    <p>
+      Cada fila es una ficha real. Hay más tallas y colores en el
+      <a href="https://farmaciareig.net/es-es/products/ortopedia/prendas-postoperatorias-y-mastectomia?utm_source=guia&utm_medium=seo&utm_campaign=voe_postop">catálogo de prendas postoperatorias</a>.
+      Confirma modelo y talla por WhatsApp con el farmacéutico o el técnico ortopeda antes de comprar: muchas de estas prendas no admiten desistimiento una vez desprecintadas.
+    </p>
+    <ProductTable products={voeProducts} campaign="voe_postop" guide="voe_postop" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda o del farmacéutico con la talla de una prenda postoperatoria VOE")}>
+        Consultar talla con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="disclaimer">
+      Estas prendas son productos sanitarios de ortopedia, solo de venta. El inicio, la talla y el tiempo de uso los marca tu cirujano.
+      Para elegir la prenda, consulta con el farmacéutico o el técnico ortopeda. Esta guía no sustituye esa indicación.
+      Farmacia Reig no dispensa medicamentos de prescripción a través de este sitio.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

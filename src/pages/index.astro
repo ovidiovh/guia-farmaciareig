@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Faq from "../components/Faq.astro";
+import { SITE, utm, wa } from "../data/site";
+
+const faqs = [
+  {
+    q: "¿Enviáis a la Península?",
+    a: "No. Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias: Gran Canaria, Tenerife, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa. También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, el pedido de recogida está listo prácticamente al momento.",
+  },
+  {
+    q: "¿El pedido pasa por aduanas o DUA?",
+    a: "No. El pedido sale de Gran Canaria por Correos. Un envío entre islas no espera aduanas ni DUA, a diferencia de un pedido que sale de la Península hacia el archipiélago.",
+  },
+  {
+    q: "¿Cuánto cuesta el envío y en cuánto llega?",
+    a: "Según las condiciones de venta, el envío a domicilio cuesta 3,99 € y es gratuito en pedidos de más de 50 €. La recogida en farmacia no tiene coste de transporte y, si la farmacia está abierta, está lista prácticamente al momento. El pedido sale de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. No hay un plazo fijo garantizado.",
+  },
+  {
+    q: "¿Puedo consultar con el farmacéutico o el técnico ortopeda antes de comprar?",
+    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30. Para parafarmacia y complementos te orienta el farmacéutico. Para una prenda o una ayuda de ortopedia, el farmacéutico o el técnico ortopeda. La ortopedia es solo de venta. La información de estas guías no sustituye el consejo de tu médico o cirujano.",
+  },
+  {
+    q: "¿Alquiláis material ortopédico?",
+    a: "No. Ni alquilamos ni queremos alquilar. Las prendas y ayudas se venden, no se alquilan.",
+  },
+];
+---
+
+<BaseLayout
+  title="Guías clínicas y de compra | Farmacia Reig Canarias"
+  description="Guías clínicas y de compra de Farmacia Reig en Vecindario, Gran Canaria. Pedidos por Correos a las 8 Islas Canarias, sin aduanas ni DUA. Prendas VOE, glucosa, tensión e IVB."
+  path="/"
+  crumbs={[{ name: "Inicio", path: "/" }]}
+  faqs={faqs}
+  article={{
+    headline: "Guías clínicas y de compra de Farmacia Reig",
+    dateModified: "2026-12-23",
+  }}
+>
+  <section class="hero wrap">
+    <span class="kicker">Envío exclusivo a las 8 Islas Canarias · Sin aduanas ni DUA</span>
+    <h1>Guías clínicas y de compra de Farmacia Reig</h1>
+    <p class="lead">
+      Vecindario, Gran Canaria. Referencias especializadas de parafarmacia, ortopedia y complementos, con la disponibilidad en vivo en cada ficha.
+      Los pedidos online salen de Gran Canaria por Correos, sin aduanas ni DUA. El plazo depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la farmacia está abierta, la recogida en Vecindario está lista prácticamente al momento.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}>Hablar por WhatsApp</a>
+      <a class="btn btn-ghost" href={utm(SITE.store + "/", "home")}>Ir a la tienda</a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Tres guías para decidir con datos</h2>
+    <div class="grid-3">
+      <article class="card">
+        <a class="cover" href="/prendas-postoperatorias-voe-canarias/">
+          <img class="card-photo" src="/products/voe-mentonera-estandar-1003-alabaster-talla-s.webp" alt="VOE Mentonera Estándar 1003, foto oficial de Farmacia Reig" width="400" height="400" />
+          <h3>Prendas postoperatorias VOE</h3>
+          <p>Cómo elegir talla y compresión de mentonera, sujetador y faja, con referencias publicadas en el catálogo de Canarias.</p>
+        </a>
+      </article>
+      <article class="card">
+        <a class="cover" href="/diabetes-y-tension-en-casa-canarias/">
+          <img class="card-photo" src="/products/omron-complete-hem-7530t-e3-tensiometro-brazo-con-ecg.webp" alt="OMRON Complete HEM-7530T-E3, foto oficial de Farmacia Reig" width="400" height="400" />
+          <h3>Glucosa y tensión en casa</h3>
+          <p>GlucoMen iCan CGM, protectores de sensor FreeStyle y tensiómetros Omron, con técnica de medida.</p>
+        </a>
+      </article>
+      <article class="card">
+        <a class="cover" href="/ivb-wellness-lab-canarias/">
+          <img class="card-photo" src="/products/ivb-magnesio-total-180-capsulas.webp" alt="IVB Magnesio Total 180 cápsulas, foto oficial de Farmacia Reig" width="400" height="400" />
+          <h3>IVB Wellness Lab</h3>
+          <p>Qué fórmula encaja según descanso, ciclo, saciedad, hierro o energía, con pautas de toma verificadas.</p>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="trust">
+      <h2>Farmacia física en Vecindario</h2>
+      <p>
+        Farmacia Reig está en {SITE.address}, frente al Centro de Salud. Titular: {SITE.titular}.
+        Oficina de farmacia n.º {SITE.pharmacyNumber}. {SITE.hours}
+      </p>
+      <p>
+        Consulta directa con el farmacéutico o el técnico ortopeda por WhatsApp en el {SITE.whatsappDisplay}.
+        Catálogo online en <a href={utm(SITE.store + "/", "home")}>farmaciareig.net</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={SITE.maps} rel="noopener">Abrir Google Maps</a>
+        <a class="btn btn-ghost" href="/sobre-farmacia-reig/">Autoridad y envíos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import type { Product } from "../data/catalog";
+import { imageFor } from "../data/catalog";
+import { utm } from "../data/site";
+
+interface Props {
+  products: Product[];
+  campaign: string;
+  guide: string;
+}
+
+const { products, campaign, guide } = Astro.props;
+---
+
+<p class="small muted table-hint">Desliza la tabla hacia la derecha para ver el precio y el enlace a la ficha.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Producto verificado</th>
+        <th>Para qué sirve en esta guía</th>
+        <th>Precio</th>
+        <th>Comprar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {products.map((product) => {
+        const image = imageFor(product.url);
+        return (
+          <tr>
+            <td>
+              <div class="product-cell">
+                {image ? (
+                  <img
+                    class="product-thumb"
+                    src={image}
+                    alt={product.name}
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                  />
+                ) : null}
+                <div>
+                  <strong>{product.name}</strong>
+                  {product.note && <div class="small muted">{product.note}</div>}
+                </div>
+              </div>
+            </td>
+            <td>{product.use}</td>
+            <td class="price">{product.price ?? "Ver precio actual en Farmacia Reig"}</td>
+            <td>
+              <a
+                href={utm(product.url, campaign)}
+                data-outbound-product={product.name}
+                data-guide={guide}
+                rel="noopener"
+              >
+                Ver ficha y stock
+              </a>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<p class="small muted">
+  Precios orientativos según catálogo; la disponibilidad y el precio final se muestran en vivo en la ficha de farmaciareig.net.
+  Las fotografías son las oficiales de cada ficha de Farmacia Reig.
+  Si una talla o un color no aparece aquí, consulta el catálogo o escríbenos por WhatsApp.
+</p>
