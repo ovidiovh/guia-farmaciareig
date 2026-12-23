@@ -1,0 +1,48 @@
+---
+import type { Product } from "../data/catalog";
+import { imageFor } from "../data/catalog";
+import { utm } from "../data/site";
+
+interface Props {
+  products: Product[];
+  campaign: string;
+  guide: string;
+}
+
+const { products, campaign, guide } = Astro.props;
+---
+
+<div class="product-cards">
+  {products.map((product) => {
+    const image = imageFor(product.url);
+    const href = utm(product.url, campaign);
+    return (
+      <article class="product-card">
+        {image ? (
+          <img
+            class="product-card-photo"
+            src={image}
+            alt={product.name}
+            width="160"
+            height="160"
+            loading="lazy"
+          />
+        ) : null}
+        <div class="product-card-body">
+          <h3>{product.name}</h3>
+          <p>{product.use}</p>
+          {product.note && <p class="product-card-note">{product.note}</p>}
+          <a
+            class="btn btn-primary"
+            href={href}
+            data-outbound-product={product.name}
+            data-guide={guide}
+            rel="noopener"
+          >
+            Ver precio y ficha
+          </a>
+        </div>
+      </article>
+    );
+  })}
+</div>

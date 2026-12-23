@@ -1,0 +1,41 @@
+---
+import type { Product } from "../data/catalog";
+import { utm } from "../data/site";
+
+interface Props {
+  products: Product[];
+  campaign: string;
+  guide: string;
+  heading?: string;
+}
+
+const { products, campaign, guide, heading } = Astro.props;
+---
+
+{heading && <h3>{heading}</h3>}
+<ul class="compact-products">
+  {products.map((product) => (
+    <li>
+      <div>
+        <a
+          href={utm(product.url, campaign)}
+          data-outbound-product={product.name}
+          data-guide={guide}
+          rel="noopener"
+        >
+          <strong>{product.name}</strong>
+        </a>
+        <p>{product.use}</p>
+      </div>
+      <a
+        class="compact-ficha"
+        href={utm(product.url, campaign)}
+        data-outbound-product={product.name}
+        data-guide={guide}
+        rel="noopener"
+      >
+        Ver precio y ficha
+      </a>
+    </li>
+  ))}
+</ul>

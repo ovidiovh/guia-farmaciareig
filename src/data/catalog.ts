@@ -1038,3 +1038,412 @@ export const kobhoProducts: Product[] = [
   ...kobhoApetito,
   ...kobhoMenopausia,
 ];
+
+export const hivitalDescanso: Product[] = [
+  {
+    name: "Hivital Melatonina Complex 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-melatonina-complex-120-capsulas-veganas",
+    use: "Descanso. 1 mg de melatonina, 5-HTP y extractos vegetales. 1 cápsula 30 minutos antes de dormir.",
+  },
+  {
+    name: "Hivital Magnesio Bisglicinato 350 Mg 240 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-magnesio-bisglicinato-350-mg-240-capsulas",
+    use: "350 mg de magnesio de bisglicinato por dosis. 2 cápsulas al día con la cena.",
+  },
+  {
+    name: "Hivital L-glicina 3000 Mg Polvo Vegano 720 G",
+    url: "https://farmaciareig.net/es-es/product/hivital-l-glicina-3000-mg-polvo-vegano-720-g",
+    use: "L-glicina en polvo, sin edulcorantes. 3 g al día en líquido frío.",
+  },
+  {
+    name: "Hivital Ashwagandha 9000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-ashwagandha-9000-mg-180-capsulas-veganas",
+    use: "Extracto de raíz 15:1, estandarizado al 10 % de withanólidos. 1 cápsula al día.",
+  },
+];
+
+export const hivitalEnergia: Product[] = [
+  {
+    name: "Hivital Remolacha 6000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-remolacha-6000-mg-180-capsulas-veganas",
+    use: "Extracto de raíz de remolacha 10:1. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Vitamina B Complex 210 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-vitamina-b-complex-210-capsulas-veganas",
+    use: "Las 8 vitaminas del grupo B y vitamina C. 1 cápsula al día con el desayuno.",
+  },
+  {
+    name: "Hivital Nad+ Liposomal 500 Mg 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-nad-liposomal-500-mg-120-capsulas-veganas",
+    use: "Beta-NAD+ liposomal 500 mg. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Melena De León 9750 Mg 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-melena-de-leon-9750-mg-120-capsulas-veganas",
+    use: "Extracto de Hericium erinaceus 15:1. 1 cápsula al día con una comida.",
+  },
+];
+
+export const hivitalMetabolismo: Product[] = [
+  {
+    name: "Hivital Berberina 1000 Mg 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-berberina-1000-mg-120-capsulas-veganas",
+    use: "1000 mg de berberina por dosis, con piperina y cromo. 2 cápsulas al día con una comida.",
+  },
+];
+
+export const hivitalColesterol: Product[] = [
+  {
+    name: "Hivital Levadura Roja De Arroz Coenzima Q10 540 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/hivital-levadura-roja-de-arroz-coenzima-q10-540-comprimidos",
+    use: "Levadura roja de arroz y coenzima Q10. 1 comprimido al día, preferiblemente antes de la cena.",
+    note: "No tomar junto con medicación para el colesterol.",
+  },
+  {
+    name: "Hivital Omega 3 2000 Mg 200 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-omega-3-2000-mg-200-capsulas",
+    use: "2000 mg de omega 3 por dosis, con EPA y DHA. 2 perlas al día con una comida. Contiene pescado.",
+  },
+];
+
+export const hivitalArticulaciones: Product[] = [
+  {
+    name: "Hivital Multi Colágeno Hidrolizado 180 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-multi-colageno-hidrolizado-180-capsulas",
+    use: "Colágeno bovino, membrana de cáscara de huevo y colágeno de pollo tipo II. 3 cápsulas al día.",
+  },
+  {
+    name: "Hivital Colágeno Marino + ácido Hialurónico 180 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-colageno-marino-acido-hialuronico-180-capsulas",
+    use: "Colágeno marino tipo 1 con ácido hialurónico, Q10, vitamina C y zinc. 2 cápsulas al día.",
+  },
+  {
+    name: "Hivital Cúrcuma 6000 Mg 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-curcuma-6000-mg-120-capsulas-veganas",
+    use: "Cúrcuma al 95 % de curcuminoides, con pimienta negra. 1 cápsula al día, preferiblemente en ayunas.",
+  },
+];
+
+export const hivitalVitaminas: Product[] = [
+  {
+    name: "Hivital Vitamina D3 4000 Ui 300 Capsulas Aceite Oliva",
+    url: "https://farmaciareig.net/es-es/product/hivital-vitamina-d3-4000-ui-300-capsulas-aceite-oliva",
+    use: "4000 UI de vitamina D3 en aceite de oliva. Ajusta la pauta con el médico o el farmacéutico.",
+  },
+  {
+    name: "Hivital Hierro Con Vitaminas C B12 Y ácido Fólico 240 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-hierro-con-vitaminas-c-b12-y-acido-folico-240-capsulas-veganas",
+    use: "14 mg de hierro bisglicinato con vitamina C, B12 y ácido fólico. 1 cápsula al día con una comida.",
+  },
+];
+
+export const hivitalProducts: Product[] = [
+  ...hivitalDescanso,
+  ...hivitalEnergia,
+  ...hivitalMetabolismo,
+  ...hivitalColesterol,
+  ...hivitalArticulaciones,
+  ...hivitalVitaminas,
+];
+
+export const hivitalDescansoOtras: Product[] = [
+  {
+    name: "Hivital Gaba 1300 Mg 240 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-gaba-1300-mg-240-caps-veganas",
+    use: "1300 mg de GABA por dosis, con vitamina B6. 2 cápsulas 30 minutos antes de dormir.",
+  },
+  {
+    name: "Hivital Magnesio Puro 200 Mg 240 Comprimidos Veganos",
+    url: "https://farmaciareig.net/es-es/product/hivital-magnesio-puro-200-mg-240-comprimidos-veganos",
+    use: "Citrato de magnesio, 200 mg por comprimido. 1 comprimido al día con una comida.",
+  },
+];
+
+export const hivitalEnergiaOtras: Product[] = [
+  {
+    name: "Hivital Bacopa Monnieri Nootropico 10000 Mg 180 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-bacopa-monnieri-nootropico-10000-mg-180-capsulas",
+    use: "Bacopa, L-tirosina y 50 mg de cafeína por cápsula. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Rhodiola Rosea 4000 Mg 180 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-rhodiola-rosea-4000-mg-180-capsulas-veganas",
+    use: "Rhodiola, ginseng siberiano, azafrán y vitamina B6. 1 cápsula al día.",
+  },
+  {
+    name: "Hivital Ginkgo Biloba 6000 Mg 210 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-ginkgo-biloba-6000-mg-210-capsulas-veganas",
+    use: "Extracto de ginkgo 50:1, 120 mg por cápsula. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Vitamina B12 Metilcobalamina 1000mcg 200 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/hivital-vitamina-b12-metilcobalamina-1000mcg-200-comprimidos",
+    use: "1000 mcg de metilcobalamina por comprimido. 1 comprimido al día con una comida.",
+  },
+];
+
+export const hivitalMetabolismoOtras: Product[] = [
+  {
+    name: "Hivital Vinagre Sidra De Manzana 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-vinagre-sidra-de-manzana-180-capsulas-veganas",
+    use: "Vinagre de manzana en polvo con cayena, jengibre y cúrcuma. 3 cápsulas al día con una comida.",
+  },
+  {
+    name: "Hivital Moringa Oleifera 6000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-moringa-oleifera-6000-mg-180-capsulas-veganas",
+    use: "Extracto de moringa 10:1. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital L-carnitina 180 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-l-carnitina-180-capsulas-veganas",
+    use: "1000 mg de L-carnitina por dosis. 2 cápsulas, entre 30 y 60 minutos antes de hacer ejercicio.",
+  },
+];
+
+export const hivitalColesterolOtras: Product[] = [
+  {
+    name: "Hivital Dha 3200 Mg 180 Perlas",
+    url: "https://farmaciareig.net/es-es/product/hivital-dha-3200-mg-180-perlas",
+    use: "3200 mg de DHA por dosis, con vitamina E. Contiene pescado; la cápsula es de gelatina bovina.",
+  },
+  {
+    name: "Hivital Ajo Negro 9000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-ajo-negro-9000-mg-180-capsulas-veganas",
+    use: "Extracto de ajo negro 15:1. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Coenzima Q10 200 Mg 120 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-coenzima-q10-200-mg-120-capsulas-veganas",
+    use: "200 mg de coenzima Q10 por cápsula. 1 cápsula al día con una comida.",
+  },
+];
+
+export const hivitalHuesosOtras: Product[] = [
+  {
+    name: "Hivital Calcio 800 Mg Con Vitamina D3 Y K2 240 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/hivital-calcio-800-mg-con-vitamina-d3-y-k2-240-comprimidos",
+    use: "800 mg de calcio con vitamina D3 y K2. 2 comprimidos al día con una comida.",
+  },
+  {
+    name: "Hivital Cola De Caballo 3000 Mg 180 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-cola-de-caballo-3000-mg-180-capsulas-veganas",
+    use: "Extracto de cola de caballo 10:1. 1 cápsula al día con una comida.",
+  },
+];
+
+export const hivitalVitaminasOtras: Product[] = [
+  {
+    name: "Hivital Vitamina C 1000 Mg 240 Comprimidos Veganos",
+    url: "https://farmaciareig.net/es-es/product/hivital-vitamina-c-1000-mg-240-comprimidos-veganos",
+    use: "1000 mg de vitamina C por comprimido. 1 comprimido al día con una comida.",
+  },
+  {
+    name: "Hivital Vitamina E Natural 400 Ui 200 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-vitamina-e-natural-400-ui-200-capsulas",
+    use: "Vitamina E natural 400 UI. 1 perla al día con una comida. Contiene soja.",
+  },
+  {
+    name: "Hivital Potasio 1000 Mg 240 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-potasio-1000-mg-240-capsulas-veganas",
+    use: "Citrato de potasio. 3 cápsulas al día con una comida. Si tomas medicación, consulta antes.",
+  },
+];
+
+export const hivitalDigestionOtras: Product[] = [
+  {
+    name: "Hivital Probiótico 20 Cepas 40 Mil Millones Ufc 120 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-probiotico-20-cepas-40-mil-millones-ufc-120-capsulas",
+    use: "20 cepas y 40.000 millones de UFC por dosis, con inulina y zinc. 2 cápsulas al día, preferiblemente en ayunas.",
+  },
+  {
+    name: "Hivital Cardo Mariano 1000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-cardo-mariano-1000-mg-180-capsulas-veganas",
+    use: "Extracto 25:1 con 80 % de silimarina. 1-2 cápsulas al día con una comida.",
+  },
+  {
+    name: "Hivital L-glutamina 5000 Mg 750 G",
+    url: "https://farmaciareig.net/es-es/product/hivital-l-glutamina-5000-mg-750-g",
+    use: "L-glutamina en polvo. 5 g al día en líquido frío, preferiblemente con una comida.",
+  },
+  {
+    name: "Hivital Quercetina 1000 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-quercetina-1000-mg-180-capsulas-veganas",
+    use: "1000 mg de quercetina por dosis. 2 cápsulas al día, 15 minutos antes de las comidas.",
+  },
+  {
+    name: "Hivital Spirulina Chlorella 3000 Mg 240 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/hivital-spirulina-chlorella-3000-mg-240-comprimidos",
+    use: "Espirulina y chlorella ecológicas. 3 comprimidos al día con una comida.",
+  },
+];
+
+export const hivitalDeporteOtras: Product[] = [
+  {
+    name: "Hivital Creatina 3000 Mg 1 Kilogramo",
+    url: "https://farmaciareig.net/es-es/product/hivital-creatina-3000-mg-1-kilogramo",
+    use: "Monohidrato de creatina micronizado, vegano. 3 g al día disueltos en 250 ml de líquido.",
+  },
+];
+
+export const hivitalMujerOtras: Product[] = [
+  {
+    name: "Hivital Menopause Complex 180 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-menopause-complex-180-caps-veganas",
+    use: "Salvia, cimicífuga y lúpulo. 1 cápsula al día con una comida. Consultar si sigues algún tratamiento.",
+  },
+  {
+    name: "Hivital Aceite De Onagra 1000 Mg 200 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-aceite-de-onagra-1000-mg-200-capsulas",
+    use: "Aceite de onagra con 10 % de GLA y vitamina E. 1-2 perlas al día con las comidas.",
+  },
+  {
+    name: "Hivital Saw Palmetto 3000 Mg 180 Capsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-saw-palmetto-3000-mg-180-capsulas-veganas",
+    use: "Saw palmetto, semillas de calabaza, ortiga, pygeum, licopeno y zinc. 2 cápsulas al día con la comida.",
+  },
+  {
+    name: "Hivital Tribulus Terrestris 2250 Mg 180 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-tribulus-terrestris-2250-mg-180-capsulas",
+    use: "Extracto de fruto con 90 % de saponinas. 3 cápsulas al día con una comida.",
+  },
+];
+
+export const hivitalAntioxidantesOtras: Product[] = [
+  {
+    name: "Hivital Astaxantina 8 Mg 180 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-astaxantina-8-mg-180-capsulas-veganas",
+    use: "8 mg de astaxantina de Haematococcus pluvialis. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Resveratrol 500 Mg 90 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-resveratrol-500-mg-90-capsulas-veganas",
+    use: "500 mg de trans-resveratrol, con nicotinamida y piperina. 1 cápsula al día con una comida.",
+  },
+  {
+    name: "Hivital Opc Semilla De Uva 700 Mg 240 Cápsulas Veganas",
+    url: "https://farmaciareig.net/es-es/product/hivital-opc-semilla-de-uva-700-mg-240-capsulas-veganas",
+    use: "700 mg de OPC por cápsula. 1 cápsula al día con una comida.",
+  },
+];
+
+export const hivitalOtras: Product[] = [
+  ...hivitalDescansoOtras,
+  ...hivitalEnergiaOtras,
+  ...hivitalMetabolismoOtras,
+  ...hivitalColesterolOtras,
+  ...hivitalHuesosOtras,
+  ...hivitalVitaminasOtras,
+  ...hivitalDigestionOtras,
+  ...hivitalDeporteOtras,
+  ...hivitalMujerOtras,
+  ...hivitalAntioxidantesOtras,
+];
+
+export const hivitalAllProducts: Product[] = [...hivitalProducts, ...hivitalOtras];
+
+export const nutralieMagnesio: Product[] = [
+  {
+    name: "Nutralie Magnesium Complex 120 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-magnesium-complex-120-capsulas",
+    use: "Citrato y bisglicinato de magnesio, con vitaminas C, B5 y B6. De 2 a 3 cápsulas al día, preferiblemente por la noche.",
+  },
+  {
+    name: "Nutralie Ashwagandha Complex 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-ashwagandha-complex-60-capsulas",
+    use: "Ashwagandha KSM-66 con rhodiola y vitaminas B6 y B12. 1 cápsula al día, por la mañana o por la noche.",
+  },
+];
+
+export const nutralieEnergia: Product[] = [
+  {
+    name: "Nutralie Brain Complex 60 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-brain-complex-60-capsulas",
+    use: "Bacopa, ginseng, ginkgo, ashwagandha, fosfatidilserina y Q10. 2 cápsulas al día.",
+  },
+  {
+    name: "Nutralie Black Maca Complex 120 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-black-maca-complex-120-capsulas",
+    use: "Maca negra con L-arginina, zinc y vitaminas B6 y B12. Sigue la dosis indicada en el envase.",
+  },
+];
+
+export const nutralieArticulaciones: Product[] = [
+  {
+    name: "Nutralie Glucosamine Complex 120 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/nutralie-glucosamine-complex-120-comprimidos",
+    use: "Glucosamina, condroitina, MSM, boswellia, colágeno y ácido hialurónico. 2 comprimidos al día con las comidas.",
+  },
+  {
+    name: "Nutralie Collagen Complex 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-collagen-complex-60-capsulas",
+    use: "Colágeno hidrolizado con ácido hialurónico, vitaminas, biotina, zinc y Q10. 1 cápsula al día.",
+  },
+  {
+    name: "Nutralie Marine Collagen Complex 60 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-marine-collagen-complex-60-capsulas",
+    use: "Colágeno marino con ácido hialurónico, Q10, licopeno, vitaminas y zinc. De 1 a 2 cápsulas al día.",
+  },
+];
+
+export const nutralieDefensas: Product[] = [
+  {
+    name: "Nutralie Biprotics 30 Strains Complex 60 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-biprotics-30-strains-complex-60-capsulas",
+    use: "30 cepas y 132.000 millones de UFC por dosis, con inulina, zinc y vitamina D.",
+  },
+  {
+    name: "Nutralie Zinc 120 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-zinc-120-capsulas",
+    use: "15 mg de zinc y 5 mg de vitamina B6 por cápsula. 1 cápsula al día, después de las comidas.",
+  },
+];
+
+export const nutralieOmega: Product[] = [
+  {
+    name: "Nutralie Omega 3 Complex 60 Cápsulas Blandas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-omega-3-complex-60-capsulas-blandas",
+    use: "Omega 3 de pescado azul, con EPA, DHA, vitamina E y vitamina D3. 2 cápsulas blandas al día.",
+  },
+  {
+    name: "Nutralie Trans-resveratrol Y Nad+ Complex 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-trans-resveratrol-y-nad-complex-60-capsulas",
+    use: "Trans-resveratrol, NAD+, L-leucina, quercetina, OPC y piperina. 1 cápsula al día por la mañana.",
+  },
+];
+
+export const nutralieHuesos: Product[] = [
+  {
+    name: "Nutralie Calcium 800 Mg + Magnesio + Vitamina D 90 Comprimidos",
+    url: "https://farmaciareig.net/es-es/product/nutralie-calcium-800-mg-magnesio-vitamina-d-90-comprimidos",
+    use: "800 mg de calcio, 112,5 mg de magnesio y 25 µg de vitamina D por dosis. 2 comprimidos al día.",
+  },
+  {
+    name: "Nutralie Vitamina D3 + K2 Complex 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-vitamina-d3-k2-complex-60-capsulas",
+    use: "Vitamina D3 10.000 UI y vitamina K2 MK-7. 1 cápsula cada 10 días.",
+  },
+];
+
+export const nutralieMujerVista: Product[] = [
+  {
+    name: "Nutralie Women Complex 90 Capsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-women-complex-90-capsulas",
+    use: "Sauzgatillo, maca, vitaminas, minerales y coenzima Q10. 3 cápsulas al día.",
+  },
+  {
+    name: "Nutralie Vision Complex 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/nutralie-vision-complex-60-capsulas",
+    use: "Luteína, astaxantina, zeaxantina, vitaminas y minerales. 1 cápsula al día.",
+  },
+];
+
+export const nutralieProducts: Product[] = [
+  ...nutralieMagnesio,
+  ...nutralieEnergia,
+  ...nutralieArticulaciones,
+  ...nutralieDefensas,
+  ...nutralieOmega,
+  ...nutralieHuesos,
+  ...nutralieMujerVista,
+];
