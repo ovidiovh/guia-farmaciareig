@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { tobillerasProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Cómo sé mi talla de tobillera?",
+    a: "Mide el perímetro del tobillo con una cinta métrica y compáralo con la tabla de la ficha de cada modelo. Varias fichas piden medirlo 2 cm por encima del maléolo. Si dudas, el técnico ortopeda puede medirte en Farmacia Reig.",
+  },
+  {
+    q: "¿Una tobillera sirve para los dos pies?",
+    a: "La mayoría de los modelos de esta guía son bilaterales: Airfix, Neoprair, TOB-500N, BCS900 y la férula TP-2100. Aun así, confirma en la ficha antes de comprar.",
+  },
+  {
+    q: "¿Qué diferencia hay entre una tobillera elástica y un estabilizador?",
+    a: "La elástica da sujeción y compresión suave. El estabilizador tiene valvas laterales que limitan el movimiento hacia los lados y dejan flexionar el pie.",
+  },
+  {
+    q: "¿Me la puedo probar en la farmacia?",
+    a: "Sí. El equipo de ortopedia de Farmacia Reig puede comprobar tu medida y ayudarte a ajustarla en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Tipos de tobilleras y cuál elegir | Farmacia Reig Canarias"
+  description="Tobilleras elásticas, con estabilizadores, con cierre BOA, estabilizadores bivalvos y férulas de pie y tobillo: diferencias, cómo tomar la talla y cuándo usar cada una. Te asesoramos en Farmacia Reig, Vecindario."
+  path="/tipos-de-tobilleras-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Tipos de tobilleras", path: "/tipos-de-tobilleras-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Tipos de tobilleras: cuál elegir según tu tobillo",
+    dateModified: "2026-12-23",
+  }}
+  items={tobillerasProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Tipos de tobilleras: cuál elegir según tu tobillo</h1>
+    <p class="lead">
+      Una tobillera elástica no sujeta igual que un estabilizador, y una férula de pie y tobillo no se elige por cuenta propia.
+      Te explicamos los tipos de Farmacia Reig según lo que describe cada ficha.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Hay tobilleras de sujeción suave para el día a día y el deporte, tobilleras con estabilizadores laterales para dar más firmeza
+      y estabilizadores o férulas rígidas que limitan el movimiento lateral del tobillo.
+      El técnico ortopeda de Farmacia Reig te ayuda a elegir. Esta guía no diagnostica ni indica qué órtesis corresponde a una lesión concreta.
+    </div>
+
+    <h2>Qué tipo de tobillera según su ficha</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Cómo es</th>
+            <th>Ejemplo</th>
+            <th>Cómo se talla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Elástica tipo calcetín</td>
+            <td>Sujeción suave, sin costuras y tejido transpirable.</td>
+            <td>Prim Aqtivo Skin</td>
+            <td>Talla según perímetro de tobillo. Talla L: 23–26 cm.</td>
+          </tr>
+          <tr>
+            <td>Elástica con banda cruzada en ocho</td>
+            <td>Tipo calcetín, con refuerzo cruzado.</td>
+            <td>Orliman TOB-500N</td>
+            <td>Talla 2: 19–20 cm, medido 2 cm por encima del maléolo.</td>
+          </tr>
+          <tr>
+            <td>Envolvente ajustable</td>
+            <td>Correas ajustables, bajo perfil y ambidiestra.</td>
+            <td>3M Futuro Comfort Fit</td>
+            <td>Talla única de 17,8 a 29,2 cm.</td>
+          </tr>
+          <tr>
+            <td>Con refuerzo ajustable</td>
+            <td>Doble sujeción, talón abierto y sin puntera.</td>
+            <td>Farmalastic Innova</td>
+            <td>Talla M: 22–24 cm.</td>
+          </tr>
+          <tr>
+            <td>Con estabilizadores laterales</td>
+            <td>Neopreno, vendaje en 8 y valvas extraíbles.</td>
+            <td>Prim Neoprair NP114</td>
+            <td>Talla M: 22–24 cm.</td>
+          </tr>
+          <tr>
+            <td>Semirrígida con cierre BOA</td>
+            <td>Cierre de microprecisión y pletinas extraíbles.</td>
+            <td>Orliman Fixquick BOA BCS900</td>
+            <td>Talla 3: unos 26–29 cm. Debe adaptarla un técnico o facultativo.</td>
+          </tr>
+          <tr>
+            <td>Para el tendón de Aquiles</td>
+            <td>Almohadilla de silicona y dos taloneras.</td>
+            <td>Orliman Achillosil 9402</td>
+            <td>Talla 2: 19–21 cm.</td>
+          </tr>
+          <tr>
+            <td>Estabilizador bivalvo</td>
+            <td>Valvas laterales con almohadillas de aire. Permite flexionar el pie.</td>
+            <td>Prim Airfix</td>
+            <td>Talla única y bilateral.</td>
+          </tr>
+          <tr>
+            <td>Férula de pie y tobillo</td>
+            <td>Inmoviliza y regula rotación y flexión.</td>
+            <td>Orliman TP-2100</td>
+            <td>Talla 2. Uso indicado por un profesional.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo tomar la talla</h2>
+    <p>
+      Mide el perímetro del tobillo con una cinta métrica, sin apretar.
+      En modelos como la TOB-500N, la ficha pide medir 2 cm por encima del maléolo.
+      Ejemplos de las fichas: TOB-500N talla 2, 19–20 cm; Achillosil talla 2, 19–21 cm; Neoprair talla M, 22–24 cm;
+      Aqtivo Skin talla L, 23–26 cm; BCS900 talla 3, 26–29 cm.
+      Si no estás seguro, el técnico ortopeda puede medirte en C. Guatiza, 10, Vecindario, o revisar la medida por WhatsApp al 697 819 766.
+    </p>
+
+    <h2>Derecha, izquierda y calzado</h2>
+    <p>
+      La mayoría de estos modelos son bilaterales. Aun así, revisa la ficha: algunos se venden por talla y otros son de talla única.
+      Para llevar la tobillera con zapato, suelen ir mejor los modelos de bajo perfil o sin puntera, como Farmalastic Innova o 3M Futuro Comfort Fit.
+    </p>
+
+    <h2>Cuidado y lavado</h2>
+    <p>
+      Sigue las instrucciones de cada ficha. En general, las tobilleras textiles se lavan a mano o en programa suave y se secan al aire, lejos del sol directo.
+      Quita las valvas o ballenas extraíbles cuando la ficha lo indique. Si el tejido irrita o el tobillo se hincha, quítatela y consulta.
+    </p>
+
+    <h2>Cuándo consultar</h2>
+    <p>
+      Si hay dolor, hinchazón o inestabilidad que no mejoran, acude a tu médico.
+      Para elegir y ajustar la tobillera, pregunta al técnico ortopeda de Farmacia Reig.
+      La ortopedia es solo de venta.
+    </p>
+
+    <h2>Tobilleras de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas en el catálogo.
+      Si también buscas rodillera, muñequera o frío y calor, consulta las guías de
+      <a href="/tipos-de-rodilleras-canarias/">rodilleras</a>,
+      <a href="/tipos-de-munequeras-canarias/">muñequeras</a> y
+      <a href="/frio-o-calor-dolor-muscular-canarias/">frío o calor</a>.
+    </p>
+    <ProductTable products={tobillerasProducts} campaign="tobilleras" guide="tobilleras" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda para elegir una tobillera")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las tobilleras, estabilizadores y férulas son productos sanitarios de ortopedia, solo de venta.
+      Esta guía describe cada tipo según su ficha. No diagnostica ni indica qué órtesis corresponde a una lesión concreta.
+      Consulta con tu médico o con el técnico ortopeda.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

@@ -1,0 +1,176 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { cicatricesProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Gel o parche de silicona para una cicatriz?",
+    a: "El gel es cómodo en la cara y en zonas con pliegues. El parche o la lámina es práctico en cicatrices lineales o alargadas. El farmacéutico puede ayudarte a elegir según la zona y el tamaño.",
+  },
+  {
+    q: "¿Puedo usarlos sobre una herida abierta?",
+    a: "No. Las fichas indican usarlos solo sobre piel cerrada. Si la herida no ha cicatrizado, consulta al médico o al farmacéutico.",
+  },
+  {
+    q: "¿Hay que proteger la cicatriz del sol?",
+    a: "Sí. Algunos parches incorporan protección UPF 50+, como Hartmann Tiritas Cicatrices Silicona y Trofolastin. Sobre el gel seco, las fichas recomiendan aplicar protector solar.",
+  },
+  {
+    q: "¿Se pueden recortar los parches?",
+    a: "Sí. Las láminas de esta guía son recortables. Al recortar, deja un margen de al menos 1 cm alrededor de la cicatriz, como indican fichas como Mepiform y Askina.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Cuidado de cicatrices: gel o parches de silicona | Farmacia Reig Canarias"
+  description="Geles de silicona, láminas y parches para cicatrices: diferencias, zonas donde se usa cada uno, protección solar de la cicatriz y precauciones. Te asesoramos en Farmacia Reig, Vecindario."
+  path="/cicatrices-gel-parches-silicona-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Cuidado de cicatrices", path: "/cicatrices-gel-parches-silicona-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Cuidado de cicatrices: geles y parches de silicona",
+    dateModified: "2026-12-23",
+  }}
+  items={cicatricesProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Parafarmacia · Solo Canarias</span>
+    <h1>Cuidado de cicatrices: geles y parches de silicona</h1>
+    <p class="lead">
+      Cuando la herida ya está cerrada, hay geles de silicona y láminas o parches que se colocan sobre la cicatriz.
+      Te explicamos las diferencias con los productos de Farmacia Reig, según lo que describe cada ficha.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Para cuidar una cicatriz ya cerrada hay geles de silicona, que forman una lámina fina sobre la piel,
+      y láminas o parches de silicona o poliuretano que se pegan sobre la cicatriz.
+      Se usan solo cuando la herida está cerrada. El farmacéutico de Farmacia Reig te ayuda a elegir.
+    </div>
+
+    <h2>Geles de silicona</h2>
+    <p>
+      Dermatix Gel de Silicona es transparente y autosecante: forma una lámina invisible, apta para cara, articulaciones, pliegues y superficies irregulares.
+      Cuando está seco, se puede maquillar encima.
+      Strata-Triz es un gel de silicona de secado rápido, con película permeable a gases e impermeable al agua.
+      Avène Cicalfate+ Gel de Cicatrices lleva un complejo de siliconas al 25 %, sin perfume, y se usa sobre piel ya reepidermizada.
+    </p>
+
+    <h2>Crema sin silicona como ingrediente principal</h2>
+    <p>
+      Cicatrix Crema Reductora de Cicatrices no es un gel de silicona. Su ficha describe extracto de brote de pino, centella asiática, ácido hialurónico y ceramidas.
+      Es otra opción de cuidado cuando la piel ya está cerrada, según las instrucciones del envase.
+    </p>
+
+    <h2>Láminas y parches</h2>
+    <p>
+      Mepiform es una lámina de silicona Safetac, reutilizable, impermeable y transpirable, en 5 × 7,5 cm.
+      Hartmann Tiritas Cicatrices Silicona mide 4 × 30 cm, lleva gel de silicona y protección UPF 50+, y se puede reutilizar hasta 7 días.
+      Askina Scar Repair, de 2 × 14 cm, está pensada para cicatrices lineales.
+      Trofolastin Reductor de Cicatrices es de doble capa de poliuretano, recortable y con UPF 50+, en 5 × 7,5 cm y 10 × 14 cm.
+      El formato 10 × 14 cm puede permanecer hasta 7 días.
+    </p>
+
+    <h2>Cómo elegir</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Situación</th>
+            <th>Qué suele encajar</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cara, articulaciones o pliegues</td>
+            <td>Gel de silicona, porque se adapta al movimiento.</td>
+            <td>Dermatix; Strata-Triz; Avène Cicalfate+</td>
+          </tr>
+          <tr>
+            <td>Cicatriz lineal o alargada</td>
+            <td>Lámina o apósito estrecho y largo.</td>
+            <td>Hartmann 4 × 30 cm; Askina 2 × 14 cm</td>
+          </tr>
+          <tr>
+            <td>Zona más amplia</td>
+            <td>Parche recortable de mayor formato.</td>
+            <td>Trofolastin 10 × 14 cm; Mepiform 5 × 7,5 cm</td>
+          </tr>
+          <tr>
+            <td>Cuidado con crema</td>
+            <td>Crema de cicatrices, distinta del gel de silicona.</td>
+            <td>Cicatrix 30 ml</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Elige también por tamaño y comodidad. Un gel pide constancia en la aplicación; un parche se deja colocado el tiempo que indica la ficha.
+    </p>
+
+    <h2>El sol en Canarias</h2>
+    <p>
+      El sol de las islas pide proteger la cicatriz. Varios parches de esta guía tienen protección UPF 50+, como Trofolastin y Hartmann.
+      Sobre el gel ya seco, las fichas recomiendan aplicar protector solar.
+    </p>
+
+    <h2>Precauciones</h2>
+    <ul class="clean">
+      <li>No apliques gel ni parches sobre heridas abiertas.</li>
+      <li>Al recortar las láminas, deja un margen de al menos 1 cm alrededor de la cicatriz.</li>
+      <li>Sigue el tiempo de uso de cada ficha. Algunos apósitos se reutilizan; otros no.</li>
+      <li>Si aparece irritación, picor intenso o la piel se abre, retira el producto y consulta.</li>
+    </ul>
+
+    <h2>Cuándo consultar</h2>
+    <p>
+      Si la cicatriz crece, duele o cambia de color, consulta al médico o al farmacéutico.
+      Si la cicatriz es posterior a una cirugía y además necesitas una prenda de compresión, consulta la guía de
+      <a href="/prendas-postoperatorias-voe-canarias/">prendas postoperatorias VOE</a>.
+      Son productos distintos: aquí hablamos del cuidado de la piel ya cerrada.
+    </p>
+
+    <h2>Productos para cicatrices de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net.
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+    <ProductTable products={cicatricesProducts} campaign="cicatrices" guide="cicatrices" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero consultar al farmacéutico sobre el cuidado de una cicatriz")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Este contenido es orientativo y de uso de producto. No diagnostica ni promete que una cicatriz desaparezca.
+      Usa geles y parches solo sobre piel cerrada y sigue las instrucciones de cada ficha.
+      Si tienes dudas, consulta al médico o al farmacéutico.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

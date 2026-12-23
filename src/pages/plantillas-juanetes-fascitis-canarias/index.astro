@@ -1,0 +1,194 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { plantillasPieProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué plantilla uso para el dolor de talón?",
+    a: "Hay plantillas pensadas para el talón y la fascitis plantar, como Scholl In-Balance o medi footsupport Heel Pain, y taloneras de silicona. El técnico ortopeda puede ayudarte a elegir según tu calzado.",
+  },
+  {
+    q: "¿El corrector nocturno de juanetes se puede usar durante el día?",
+    a: "No. La ficha del corrector nocturno Comforsil indica no ponerse de pie ni andar con él puesto. Es un corrector de descanso, no de marcha.",
+  },
+  {
+    q: "¿El protector de dedo en garra sirve para los dos pies?",
+    a: "No siempre. El Emo POD900 es para pie izquierdo o derecho, según el modelo. En esta guía aparece el de pie izquierdo, talla S-M.",
+  },
+  {
+    q: "¿Cómo elijo la talla de una plantilla?",
+    a: "Por tu número de calzado. Algunas plantillas se pueden recortar, como Scholl In-Balance y medi footsupport Heel Pain. En los protectores de dedo también importa el lado del pie.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Plantillas, juanetes, dedos en garra y dolor de talón | Farmacia Reig Canarias"
+  description="Plantillas de silicona, plantillas para fascitis plantar, taloneras, protectores de juanete y correctores para dedos en garra: para qué sirve cada uno y cómo elegir la talla. Farmacia Reig, Vecindario."
+  path="/plantillas-juanetes-fascitis-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Plantillas, juanetes y talón", path: "/plantillas-juanetes-fascitis-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Plantillas, juanetes, dedos en garra y dolor de talón: qué usar en cada caso",
+    dateModified: "2026-12-23",
+  }}
+  items={plantillasPieProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Plantillas, juanetes, dedos en garra y dolor de talón: qué usar en cada caso</h1>
+    <p class="lead">
+      El pie no se resuelve con un solo producto. Una plantilla reparte la carga, una talonera actúa en el talón,
+      un protector cubre el juanete y un corrector nocturno no se usa para caminar.
+      Te explicamos las opciones de Farmacia Reig según lo que describe cada ficha.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Para el pie hay soluciones distintas según la zona: plantillas para repartir la carga, taloneras para el talón,
+      protectores y correctores para juanetes y separadores para dedos en garra.
+      El técnico ortopeda de Farmacia Reig te ayuda a elegir. La ortopedia es solo de venta.
+    </div>
+
+    <h2>Qué usar según la zona</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Zona o necesidad</th>
+            <th>Qué suele usarse</th>
+            <th>Ejemplo</th>
+            <th>Cómo se talla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Plantilla de silicona</td>
+            <td>Arco interno y descarga metatarsal.</td>
+            <td>Emo Blue</td>
+            <td>Por número de calzado. Talla 40/41.</td>
+          </tr>
+          <tr>
+            <td>Fascitis y dolor de talón</td>
+            <td>Copa de gel o almohadillado en talón y fascia.</td>
+            <td>Scholl In-Balance; medi Heel Pain</td>
+            <td>Calzado 40–42 o 41/42. Recortables.</td>
+          </tr>
+          <tr>
+            <td>Deporte</td>
+            <td>Descarga de talón y metatarso.</td>
+            <td>Orliman OS6706</td>
+            <td>Talla 2 según la ficha.</td>
+          </tr>
+          <tr>
+            <td>Talón</td>
+            <td>Talonera de silicona con descarga central.</td>
+            <td>Emo Silicoplant SH300</td>
+            <td>Talla S: 34–36. 1 par.</td>
+          </tr>
+          <tr>
+            <td>Masaje plantar</td>
+            <td>Rodillo estriado que se puede enfriar.</td>
+            <td>Prim Pediroller 14 cm</td>
+            <td>Talla única.</td>
+          </tr>
+          <tr>
+            <td>Dedo en garra</td>
+            <td>Protector de silicona con separador.</td>
+            <td>Emo POD900</td>
+            <td>Por lado del pie y talla. S-M izquierda.</td>
+          </tr>
+          <tr>
+            <td>Juanete, uso nocturno</td>
+            <td>Corrector de descanso. No se usa para caminar.</td>
+            <td>Comforsil nocturno; Emo Valgus Control</td>
+            <td>Par o pie izquierdo, según el modelo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Plantillas</h2>
+    <p>
+      La Plantilla Silicona Emo Blue es de silicona médica viscoelástica, con arco longitudinal interno, descarga metatarsal
+      y almohadillas en las cabezas de los metatarsianos y el talón. Es lavable.
+      Para fascitis y dolor de talón, Scholl In-Balance talla M cubre calzado 40–42, es recortable y lleva copa de gel de doble capa en el talón.
+      La medi footsupport Heel Pain 41/42 es multicapa, almohadilla talón y fascia plantar, sostiene el arco y también se puede recortar.
+      Para deporte, Orliman OS6706 descarga talón y metatarso con material transpirable.
+    </p>
+
+    <h2>Taloneras y rodillo</h2>
+    <p>
+      La Emo Silicoplant SH300 es una talonera de silicona en cazoleta, con almohadilla central más blanda. Es ambidiestra y se vende en par.
+      El Prim Pediroller es un rodillo estriado de 14 cm, pensado para masaje plantar. Se puede enfriar y no lleva látex.
+    </p>
+
+    <h2>Juanetes</h2>
+    <p>
+      El corrector nocturno Comforsil se vende en par, de silicona, talla única. La ficha indica no ponerse de pie ni andar con él puesto.
+      El Emo Valgus Control es un corrector nocturno con tres puntos de apoyo, lateralizado: en esta guía, pie izquierdo talla M.
+      Un corrector nocturno no sustituye un protector diurno para caminar.
+    </p>
+
+    <h2>Dedos en garra</h2>
+    <p>
+      El Emo Protector 2 Dedo En Garra POD900 es de silicona extrablanda, con elevación dorsal y separador interdigital.
+      Hay modelos de pie izquierdo y de pie derecho. Elige el lado correcto antes de comprar.
+    </p>
+
+    <h2>Tallas</h2>
+    <p>
+      Las plantillas se eligen por número de calzado. Scholl In-Balance talla M corresponde a 40–42; medi Heel Pain, a 41/42.
+      Algunas se recortan siguiendo la plantilla del zapato. En protectores de dedo hay que mirar talla y lado.
+      Si dudas, lleva el calzado a Farmacia Reig o envía el número y una foto por WhatsApp al 697 819 766.
+    </p>
+
+    <h2>Cuándo consultar</h2>
+    <p>
+      Si el dolor persiste o la deformidad avanza, consulta al médico o al podólogo.
+      En la farmacia, el técnico ortopeda ayuda a elegir plantilla, talonera o protector.
+      La ortopedia es solo de venta.
+    </p>
+
+    <h2>Productos de pie de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas y lados en el catálogo.
+      Si también buscas sujeción de tobillo, consulta la guía de
+      <a href="/tipos-de-tobilleras-canarias/">tipos de tobilleras</a>.
+    </p>
+    <ProductTable products={plantillasPieProducts} campaign="plantillas_pie" guide="plantillas_pie" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda para elegir plantillas o un protector de pie")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Plantillas, taloneras, protectores y correctores son productos de ortopedia, solo de venta.
+      Esta guía describe cada tipo según su ficha. No diagnostica ni indica un tratamiento.
+      Consulta con tu médico, podólogo o técnico ortopeda.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

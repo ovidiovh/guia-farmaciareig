@@ -537,3 +537,267 @@ export const frioCalorProducts: Product[] = [
     use: "Crema de masaje para preparación y recuperación muscular. Formato 250 ml.",
   },
 ];
+
+export const tobillerasProducts: Product[] = [
+  {
+    name: "Prim Aqtivo Skin Tobillera Elastica Talla L",
+    url: "https://farmaciareig.net/es-es/product/prim-aqtivo-skin-tobillera-elastica-talla-l",
+    use: "Tobillera elástica, sin costuras y de tejido transpirable. Bilateral. Talla L para 23–26 cm.",
+  },
+  {
+    name: "Orliman Tobillera Elástica Cruzada Tob-500n Talla 2",
+    url: "https://farmaciareig.net/es-es/product/orliman-tobillera-elastica-cruzada-tob-500n-talla-2",
+    use: "Elástica tipo calcetín con banda cruzada en ocho. Talla 2 para 19–20 cm, medido 2 cm por encima del maléolo.",
+  },
+  {
+    name: "3m Futuro Comfort Fit Tobillera Ajustable 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/3m-futuro-comfort-fit-tobillera-ajustable-1-unidad",
+    use: "Envolvente con correas ajustables. Talla única de 17,8 a 29,2 cm. Ambidiestra y de bajo perfil.",
+  },
+  {
+    name: "Tobillera Cinfa Farmalastic Innova Talla M 22-24 Cm Beige",
+    url: "https://farmaciareig.net/es-es/product/tobillera-cinfa-farmalastic-innova-talla-m-22-24-cm-beige",
+    use: "Doble sujeción con refuerzo ajustable. Talla M para 22–24 cm. Talón abierto y sin puntera.",
+  },
+  {
+    name: "Tobillera Neoprair En 8 Con Estabilizadores Prim Np114 Talla M",
+    url: "https://farmaciareig.net/es-es/product/tobillera-neoprair-en-8-con-estabilizadores-prim-np114-talla-m",
+    use: "Neopreno con vendaje funcional en 8 y valvas laterales extraíbles. Talón abierto. Talla M para 22–24 cm.",
+  },
+  {
+    name: "Orliman Tobillera Estabilizadora Fixquick Boa Bcs900 Talla 3",
+    url: "https://farmaciareig.net/es-es/product/orl-tobillera-estabilizadora-bcs900-t-3",
+    use: "Semirrígida con cierre BOA de microprecisión y pletinas extraíbles. Ambidiestra. Talla 3 para unos 26–29 cm.",
+    note: "La ficha indica que debe adaptarla un técnico ortopédico o un facultativo.",
+  },
+  {
+    name: "Orliman Achillosil 9402 Tobillera Tendón De Aquiles Talla 2",
+    url: "https://farmaciareig.net/es-es/product/orliman-achillosil-9402-tobillera-tendon-de-aquiles-talla-2",
+    use: "Almohadilla de silicona que abraza el tendón de Aquiles. Incluye dos taloneras de silicona. Talla 2 para 19–21 cm.",
+  },
+  {
+    name: "Prim Airfix Estabilizador De Tobillo Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/prim-airfix-estabilizador-de-tobillo-talla-unica",
+    use: "Ortesis bivalva que limita el movimiento lateral y permite flexionar el pie. Talla única, bilateral y sin látex.",
+  },
+  {
+    name: "Orliman Férula Multiposicional Pie-tobillo Tp-2100 Talla 2",
+    url: "https://farmaciareig.net/es-es/product/orliman-ferula-multiposicional-pie-tobillo-tp-2100-talla-2",
+    use: "Férula inmovilizadora de pie y tobillo. Ambidiestra. Uso supervisado por un profesional sanitario.",
+  },
+];
+
+export const fajasLumbaresProducts: Product[] = [
+  {
+    name: "Cinturón Lumbar Básico Prim Talla L/xl",
+    url: "https://farmaciareig.net/es-es/product/cinturon-lumbar-basico-prim-talla-l-xl",
+    use: "Soporte y contención de la zona lumbar. Talla L/XL.",
+  },
+  {
+    name: "Prim Move Faja Lumbar Abierta Algodon Prs601 Talla M",
+    url: "https://farmaciareig.net/es-es/product/prim-move-faja-lumbar-abierta-algodon-prs601-talla-m",
+    use: "Contención ligera en tejido elástico de punto con algodón. Apertura frontal con velcro. Talla M.",
+  },
+  {
+    name: "Faja Sacrolumbar Prim Airtex Atxos600 Talla Unica 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/faja-sacrolumbar-prim-airtex-atxos600-talla-unica-1-unidad",
+    use: "Semirrígida con 4 ballenas extraíbles y tejido sin costuras. Talla única para cintura de 75 a 120 cm.",
+  },
+  {
+    name: "Faja De Alta Contención Lumbar Orliman T-421 Talla 4",
+    url: "https://farmaciareig.net/es-es/product/faja-de-alta-contencion-lumbar-orliman-t-421-talla-4",
+    use: "Alta contención, 4 ballenas de acero preformadas y doble tensor graduable. Talla 4.",
+  },
+  {
+    name: "Primspine Care+ Faja Lumbosacra Semirrigida Prs620 Talla M",
+    url: "https://farmaciareig.net/es-es/product/primspine-care-faja-lumbosacra-semirrigida-prs620-talla-m",
+    use: "Doble tensor cruzado en la zona lumbar, 4 ballenas y placa lumbar extraíble. Sin látex. Talla M.",
+  },
+  {
+    name: "Primspine Laboral Faja Lumbosacra Semirrigida Prs625n Talla L",
+    url: "https://farmaciareig.net/es-es/product/primspine-laboral-faja-lumbosacra-semirrigida-prs625n-talla-l",
+    use: "Faja laboral con 4 ballenas lumbares y 2 inguinales. Altura frontal 15 cm y trasera 24 cm. Talla L.",
+  },
+  {
+    name: "Orliman Faja Dorsolumbar Fx-213 Talla 4",
+    url: "https://farmaciareig.net/es-es/product/orliman-faja-dorsolumbar-fx-213-talla-4",
+    use: "Dorsolumbar semirrígida con tirantes. Altura trasera 51 cm. Talla 4 para 115–125 cm.",
+  },
+  {
+    name: "Ortesis Lumbosacra Orliman Lso-b Talla 4",
+    url: "https://farmaciareig.net/es-es/product/ortesis-lumbosacra-orliman-lso-b-talla-4",
+    use: "Corsé rígido lumbosacro bivalvo, con cremallera lateral y cinchas. Debe adaptarlo un especialista.",
+  },
+  {
+    name: "Orliman Tlso-b Corsé Rígido Toracolumbar Talla 4",
+    url: "https://farmaciareig.net/es-es/product/orliman-tlso-b-corse-rigido-toracolumbar-talla-4",
+    use: "Corsé rígido toracolumbar bivalvo de termoplástico moldeable. Desenfundable para lavar. Talla 4.",
+  },
+];
+
+export const herniaUmbilicalProducts: Product[] = [
+  {
+    name: "Faja Hernia Umbilical Bort T-3",
+    url: "https://farmaciareig.net/es-es/product/faja-hernia-umbilical-bort-t-3",
+    use: "Cinturón elástico con almohadilla anatómica y dos pletinas laterales. Altura 13 cm. Talla 3.",
+  },
+  {
+    name: "Braguero Hernia Umbilical Orliman O-105 Talla 1",
+    url: "https://farmaciareig.net/es-es/product/braguero-hernia-umbilical-orliman-o-105-talla-1",
+    use: "Almohadilla movible de silicona forrada de algodón. Cintura 70–95 cm. Altura aproximada 13 cm.",
+  },
+  {
+    name: "Braguero Umbilical Orliman O-105 Talla 2",
+    url: "https://farmaciareig.net/es-es/product/braguero-umbilical-orliman-o-105-talla-2",
+    use: "Misma cincha umbilical Orliman O-105, con almohadilla intercambiable. Cintura 95–125 cm.",
+  },
+  {
+    name: "Braguero Ombligo Orliman O-105 Talla 3",
+    url: "https://farmaciareig.net/es-es/product/braguero-ombligo-orliman-o-105-talla-3",
+    use: "Braguero umbilical Orliman O-105 con almohadilla de plastazote intercambiable. Cintura 125–150 cm.",
+  },
+  {
+    name: "Braguero Inguinal Reforzado Derecho D-111 Orliman Velcro Talla 8",
+    url: "https://farmaciareig.net/es-es/product/braguero-inguinal-reforzado-derecho-d-111-orliman-velcro-talla-8",
+    use: "Braguero inguinal derecho, con almohadillas anatómicas. Cadera 78–86 cm. No es una faja umbilical.",
+  },
+  {
+    name: "Orliman Braguero Inguinal Reforzado Izquierdo Velcro Talla 10 I-112",
+    url: "https://farmaciareig.net/es-es/product/orliman-braguero-inguinal-reforzado-izquierdo-velcro-talla-10-i-112",
+    use: "Braguero inguinal izquierdo. Cadera 94–102 cm. Sin cambio ni devolución por motivos de higiene.",
+  },
+];
+
+export const walkerProducts: Product[] = [
+  {
+    name: "Prim Walker Protect Corto Fijo W201 Talla S",
+    url: "https://farmaciareig.net/es-es/product/prim-walker-protect-corto-fijo-w201-talla-s",
+    use: "Bota walker corta y fija. Talla S para calzado 34–38. Bilateral.",
+  },
+  {
+    name: "Walker Fijo Corto Prim W201 Talla L",
+    url: "https://farmaciareig.net/es-es/product/walker-fijo-corto-prim-w201-talla-l",
+    use: "Corta y fija, con tutores laterales y suela de balancín. Bilateral y sin látex. Talla L.",
+  },
+  {
+    name: "Bota Walker Fija Alta Emo W110 Talla L",
+    url: "https://farmaciareig.net/es-es/product/bota-walker-fija-alta-emo-w110-talla-l",
+    use: "Alta, con inmovilización a 90º, tutores laterales amplios y botín almohadillado. Talla L.",
+  },
+  {
+    name: "Orliman Walker Fijo Alto Est-087 Talla 3",
+    url: "https://farmaciareig.net/es-es/product/orliman-walker-fijo-alto-est-087-talla-3",
+    use: "Fija y alta, de unos 42 cm, con pletinas laterales moldeables. Talla 3 para calzado 42–46.",
+  },
+  {
+    name: "Bota Walker Alta Articulada Orliman Est-086 Talla 2",
+    url: "https://farmaciareig.net/es-es/product/bota-walker-alta-articulada-orliman-est-086-talla-2",
+    use: "Alta y articulada. Permite regular la flexo-extensión de 0 a 40º. Talla 2.",
+  },
+  {
+    name: "Bota Walker Indesmed Universal Prim 37 Al 46",
+    url: "https://farmaciareig.net/es-es/product/bota-walker-indesmed-universal-prim-37-al-46",
+    use: "Ajustable en largo, ancho y alto. Calzado del 37 al 46. Convertible de corta a larga.",
+  },
+  {
+    name: "Alzas Para Walker Orliman Aw01 Talla M 39-42",
+    url: "https://farmaciareig.net/es-es/product/alzas-para-walker-orliman-aw01-talla-m-39-42",
+    use: "Tres alzas de 2 cm y una talonera estabilizadora. Talla M para calzado 39–42. El ritmo lo indica el especialista.",
+  },
+];
+
+export const plantillasPieProducts: Product[] = [
+  {
+    name: "Plantilla Silicona Emo Blue Talla 40/41",
+    url: "https://farmaciareig.net/es-es/product/plantilla-silicona-emo-blue-talla-40-41",
+    use: "Silicona viscoelástica con arco interno y descarga metatarsal. Lavable. Talla 40/41.",
+  },
+  {
+    name: "Scholl In-balance Plantillas Fascitis Plantar Talla M",
+    url: "https://farmaciareig.net/es-es/product/scholl-in-balance-plantillas-fascitis-plantar-talla-m",
+    use: "Plantillas para fascitis plantar, con copa de gel en el talón. Calzado 40–42. Recortables. 1 par.",
+  },
+  {
+    name: "Plantilla Medi Footsupport Heel Pain T 41/42",
+    url: "https://farmaciareig.net/es-es/product/plantilla-medi-footsupport-heel-pain-t-41-42",
+    use: "Almohadillado en talón y fascia plantar, con soporte del arco. Recortable. Talla 41/42.",
+  },
+  {
+    name: "Plantillas Sport Descarga Talón Y Metatarso Orliman Os6706 Talla 2",
+    url: "https://farmaciareig.net/es-es/product/plantillas-sport-descarga-talon-y-metatarso-orliman-os6706-talla-2",
+    use: "Descarga de talón y metatarso para deporte. Material transpirable. Talla 2.",
+  },
+  {
+    name: "Emo Silicoplant Talonera Descarga Central Blue Sh300 Talla S (34-36) 1 Par",
+    url: "https://farmaciareig.net/es-es/product/emo-silicoplant-talonera-descarga-central-blue-sh300-talla-s-34-36-1-par",
+    use: "Talonera de silicona en cazoleta, con almohadilla central más blanda. Ambidiestra. Talla S. 1 par.",
+  },
+  {
+    name: "Prim Pediroller Rodillo Fascitis Plantar 14 Cm",
+    url: "https://farmaciareig.net/es-es/product/prim-pediroller-rodillo-fascitis-plantar-14-cm",
+    use: "Rodillo estriado de 14 cm para masaje plantar. Se puede enfriar. Sin látex.",
+  },
+  {
+    name: "Emo Protector 2 Dedo En Garra Pod900 S-m Izquierda",
+    url: "https://farmaciareig.net/es-es/product/emo-protector-2-dedo-en-garra-pod900-s-m-izquierda",
+    use: "Protector de silicona para el segundo dedo en garra. Pie izquierdo, talla S-M.",
+  },
+  {
+    name: "Comforsil Corrector Juanetes Nocturno Par",
+    url: "https://farmaciareig.net/es-es/product/comforsil-corrector-juanetes-nocturno-par",
+    use: "Corrector nocturno de silicona, par derecho e izquierdo, talla única. No caminar con él puesto.",
+  },
+  {
+    name: "Emo Valgus Control Corrector Nocturno Hallux Valgus Izquierdo Talla M",
+    url: "https://farmaciareig.net/es-es/product/emo-valgus-control-corrector-nocturno-hallux-valgus-izquierdo-talla-m",
+    use: "Corrector nocturno de juanete con tres puntos de apoyo. Pie izquierdo, talla M.",
+  },
+];
+
+export const cicatricesProducts: Product[] = [
+  {
+    name: "Dermatix Gel De Silicona 15 G",
+    url: "https://farmaciareig.net/es-es/product/dermatix-gel-de-silicona-15-g",
+    use: "Gel transparente que forma una lámina invisible. Apto para cara, articulaciones y pliegues. 15 g.",
+  },
+  {
+    name: "Strata-triz Gel Cicatrices Exeltis 10 G",
+    url: "https://farmaciareig.net/es-es/product/strata-triz-gel-cicatrices-exeltis-10-g",
+    use: "Gel de silicona de secado rápido. Forma una película permeable a gases e impermeable al agua. 10 g.",
+  },
+  {
+    name: "Avène Cicalfate+ Gel De Cicatrices 30 Ml",
+    url: "https://farmaciareig.net/es-es/product/avene-cicalfate-gel-de-cicatrices-30-ml",
+    use: "Gel con complejo de siliconas al 25 %, sin perfume. Usar sobre piel ya cerrada. 30 ml.",
+  },
+  {
+    name: "Cicatrix Crema Reductora De Cicatrices 30 Ml",
+    url: "https://farmaciareig.net/es-es/product/cicatrix-crema-reductora-de-cicatrices-30-ml",
+    use: "Crema con extracto de brote de pino, centella asiática, ácido hialurónico y ceramidas. 30 ml.",
+  },
+  {
+    name: "Mepiform Aposito Silicona 5 X 7.5 Cm 5 Unidades",
+    url: "https://farmaciareig.net/es-es/product/mepiform-aposito-silicona-5-x-75-cm-5-unidades",
+    use: "Lámina de silicona Safetac, reutilizable, impermeable y transpirable. 5 × 7,5 cm. 5 unidades.",
+  },
+  {
+    name: "Hartmann Tiritas Cicatrices Silicona Aposito Adhesivo 4x30 Cm 5 Unidades",
+    url: "https://farmaciareig.net/es-es/product/hartmann-tiritas-cicatrices-silicona-aposito-adhesivo-4x30-cm-5-unidades",
+    use: "Apósito alargado de gel de silicona, con protección UPF 50+. Reutilizable hasta 7 días. 4 × 30 cm.",
+  },
+  {
+    name: "Askina Scar Repair 15 Apositos 2 X 14 Cm",
+    url: "https://farmaciareig.net/es-es/product/askina-scar-repair-15-apositos-2-x-14-cm",
+    use: "Apósitos para cicatrices lineales. Formato 2 × 14 cm. 15 unidades.",
+  },
+  {
+    name: "Trofolastin Reductor Cicatrices 5x7.5 5 Parches",
+    url: "https://farmaciareig.net/es-es/product/trofolastin-reductor-cicatrices-5x7-5-5-parches",
+    use: "Parches de poliuretano, recortables y con protección UPF 50+. 5 × 7,5 cm. 5 parches.",
+  },
+  {
+    name: "Trofolastin Reductor De Cicatrices 10x14 Cm 5 Apósitos",
+    url: "https://farmaciareig.net/es-es/product/trofolastin-reductor-de-cicatrices-10x14-cm-5-apositos",
+    use: "Mismo tipo de apósito Trofolastin, en formato 10 × 14 cm. Puede permanecer hasta 7 días. 5 apósitos.",
+  },
+];
