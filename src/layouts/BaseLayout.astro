@@ -172,13 +172,18 @@ const jsonLd = {
   "@graph": graph,
 };
 
-const nav = [
-  { href: "/", label: "Inicio" },
-  { href: "/prendas-postoperatorias-voe-canarias/", label: "VOE" },
-  { href: "/diabetes-y-tension-en-casa-canarias/", label: "Glucosa y tensión" },
-  { href: "/ivb-wellness-lab-canarias/", label: "IVB" },
-  { href: "/sobre-farmacia-reig/", label: "Farmacia Reig" },
+const guides = [
+  { href: "/prendas-postoperatorias-voe-canarias/", label: "Prendas postoperatorias VOE" },
+  { href: "/medias-compresion-medi-medidas-canarias/", label: "Medias de compresión medi" },
+  { href: "/tipos-de-rodilleras-canarias/", label: "Tipos de rodilleras" },
+  { href: "/tipos-de-munequeras-canarias/", label: "Tipos de muñequeras" },
+  { href: "/frio-o-calor-dolor-muscular-canarias/", label: "Frío o calor para dolores musculares" },
+  { href: "/diabetes-y-tension-en-casa-canarias/", label: "Diabetes y tensión en casa" },
+  { href: "/probioticos-farmacia-canarias/", label: "Probióticos de farmacia" },
+  { href: "/nutricion-personas-mayores-canarias/", label: "Nutrición para personas mayores" },
+  { href: "/ivb-wellness-lab-canarias/", label: "IVB Wellness Lab" },
 ];
+const onGuide = guides.some((guide) => guide.href === path);
 ---
 
 <!doctype html>
@@ -235,9 +240,21 @@ const nav = [
           </span>
         </a>
         <nav class="nav-links" aria-label="Principal">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
-          ))}
+          <a href="/" aria-current={path === "/" ? "page" : undefined}>Inicio</a>
+          <details class="nav-dropdown">
+            <summary class={onGuide ? "is-current" : undefined}>
+              Guías
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M2.4 4.4 6 8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </summary>
+            <div class="nav-dropdown-panel">
+              {guides.map((guide) => (
+                <a href={guide.href} aria-current={path === guide.href ? "page" : undefined}>{guide.label}</a>
+              ))}
+            </div>
+          </details>
+          <a href="/sobre-farmacia-reig/" aria-current={path === "/sobre-farmacia-reig/" ? "page" : undefined}>Farmacia Reig</a>
         </nav>
       </div>
     </header>
@@ -293,6 +310,23 @@ const nav = [
         </div>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var dropdown = document.querySelector("details.nav-dropdown");
+        if (!dropdown) return;
+        document.addEventListener("click", function (event) {
+          if (!dropdown.open) return;
+          if (dropdown.contains(event.target)) return;
+          dropdown.open = false;
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape" || !dropdown.open) return;
+          dropdown.open = false;
+          var summary = dropdown.querySelector("summary");
+          if (summary) summary.focus();
+        });
+      })();
+    </script>
     <script is:inline define:vars={{ gaId: SITE.gaId }}>
       (function () {
         var KEY = "guia-cookie-consent";
