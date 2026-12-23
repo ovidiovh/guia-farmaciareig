@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Faq from "../../components/Faq.astro";
+import PhoneIcon from "../../components/PhoneIcon.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 import { ISLANDS, SITE, utm, wa } from "../../data/site";
 
 const faqs = [
@@ -60,13 +62,13 @@ const faqs = [
         <p>Frente al Centro de Salud y el CAE de Vecindario.</p>
         <p>{SITE.hours}</p>
         <p>
-          Teléfono: <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br />
-          WhatsApp: <a href={SITE.whatsapp}>{SITE.whatsappDisplay}</a><br />
+          Teléfono: <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />{SITE.phoneDisplay}</a><br />
+          WhatsApp: <a class="contact-link" href={SITE.whatsapp}><WhatsAppIcon />{SITE.whatsappDisplay}</a><br />
           Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href={SITE.maps} rel="noopener">Google Maps</a>
-          <a class="btn btn-ghost" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}>WhatsApp</a>
+          <a class="btn btn-ghost" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}><WhatsAppIcon />WhatsApp</a>
         </div>
       </section>
       <section class="panel">
