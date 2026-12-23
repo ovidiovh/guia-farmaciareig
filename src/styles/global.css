@@ -1,12 +1,13 @@
 :root {
-  --bg: #f6f1e8;
-  --bg-elev: #fffdf8;
+  --bg: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f8fafc;
   --ink: #1c2834;
   --muted: #4b5966;
   --green: #0f5132;
   --green-2: #14532d;
   --green-soft: #e7f0ea;
-  --line: #d9d0c3;
+  --line: #e5e7eb;
   --gold: #8a6a32;
   --danger: #8a2b2b;
   --shadow: 0 10px 30px rgba(28, 40, 52, 0.08);
@@ -25,9 +26,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(1200px 500px at 10% -10%, #efe6d6 0%, transparent 55%),
-    var(--bg);
+  background: var(--bg);
   font-family: var(--sans);
   font-size: 1.05rem;
   line-height: 1.65;
@@ -73,7 +72,7 @@ a:hover { color: var(--green); }
 .topbar a { color: #f4efe6; }
 
 .site-header {
-  background: #fffdf8;
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -259,7 +258,8 @@ h3 { font-size: 1.18rem; margin: 0 0 8px; }
 .answer strong { color: var(--green); }
 
 .note, .disclaimer {
-  background: #f3eee4;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px 16px;
   color: var(--muted);
@@ -322,7 +322,7 @@ th {
   font-size: 0.92rem;
   white-space: nowrap;
 }
-tr:nth-child(even) td { background: #faf7f1; }
+tr:nth-child(even) td { background: var(--bg-subtle); }
 .price { font-weight: 800; white-space: nowrap; }
 table td:last-child a { white-space: nowrap; }
 
@@ -403,7 +403,7 @@ table td:last-child a { white-space: nowrap; }
   display: none;
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  background: #fffdf8;
+  background: #ffffff;
   border-top: 1px solid var(--line);
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   gap: 8px;
@@ -418,7 +418,7 @@ table td:last-child a { white-space: nowrap; }
   justify-content: space-between;
   flex-wrap: wrap;
   margin-top: 12px;
-  background: #fffdf8;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow);
@@ -474,8 +474,8 @@ ol.steps li, ul.clean li { margin: 0.4rem 0; }
   .table-hint { display: block; }
   .table-wrap {
     background:
-      linear-gradient(90deg, var(--bg-elev) 30%, rgba(255, 253, 248, 0)),
-      linear-gradient(90deg, rgba(255, 253, 248, 0), var(--bg-elev) 70%) 100% 0,
+      linear-gradient(90deg, var(--bg-elev) 30%, rgba(255, 255, 255, 0)),
+      linear-gradient(90deg, rgba(255, 255, 255, 0), var(--bg-elev) 70%) 100% 0,
       radial-gradient(farthest-side at 0 50%, rgba(28, 40, 52, 0.16), rgba(28, 40, 52, 0)),
       radial-gradient(farthest-side at 100% 50%, rgba(28, 40, 52, 0.16), rgba(28, 40, 52, 0)) 100% 0;
     background-repeat: no-repeat;
