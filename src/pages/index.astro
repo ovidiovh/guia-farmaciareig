@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "../components/Faq.astro";
 import ShippingStrip from "../components/ShippingStrip.astro";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import { SITE, utm, wa } from "../data/site";
 
 const faqs = [
@@ -46,9 +48,14 @@ const faqs = [
       Vecindario, Gran Canaria. Te ayudamos a elegir en parafarmacia, ortopedia y complementos especializados, con consejo de farmacéutico y ortopeda y envío a todas las islas.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}>Hablar por WhatsApp</a>
-      <a class="btn btn-ghost" href={utm(SITE.store + "/", "home")}>Ir a la tienda</a>
+      <a class="btn btn-primary" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}><WhatsAppIcon />Hablar por WhatsApp</a>
+      <a class="btn btn-ghost" href={utm(SITE.store + "/", "home")}>Ir a Farmaciareig.net</a>
     </div>
+    <p class="hero-call">
+      ¿Tienes alguna duda? Llámanos al <a href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
+      o escríbenos por WhatsApp al <a href={SITE.whatsapp}><WhatsAppIcon />697 819 766</a>
+      (lunes a viernes, de 8:30 a 20:30).
+    </p>
   </section>
 
   <section class="section wrap">

@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import { SITE, abs } from "../data/site";
 
 interface Crumb {
@@ -240,13 +242,13 @@ const nav = [
           <img class="footer-logo" src="/brand/reig-dark.png" alt="Farmacia Reig" width="143" height="81" />
           <p>
             {SITE.address}<br />
-            Frente al Centro de Salud de Vecindario.<br />
-            {SITE.hours}
+            Frente al Centro de Salud de Vecindario.
           </p>
           <p>
             <a href={SITE.maps} rel="noopener">Cómo llegar en Google Maps</a><br />
-            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br />
-            <a href={SITE.whatsapp}>WhatsApp {SITE.whatsappDisplay}</a>
+            <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
+            · <a class="contact-link" href={SITE.whatsapp}><WhatsAppIcon />WhatsApp 697 819 766</a><br />
+            lunes a viernes, de 8:30 a 20:30. Sábado y domingo cerrado.
           </p>
         </div>
         <div>
@@ -345,8 +347,8 @@ const nav = [
       })();
     </script>
     <div class="mobile-cta">
-      <a class="btn btn-primary" href={SITE.whatsapp}>WhatsApp</a>
-      <a class="btn btn-ghost" href="https://farmaciareig.net/?utm_source=guia&utm_medium=seo&utm_campaign=mobile_cta">Tienda</a>
+      <a class="btn btn-primary" href={SITE.whatsapp}><WhatsAppIcon />WhatsApp</a>
+      <a class="btn btn-ghost" href="https://farmaciareig.net/?utm_source=guia&utm_medium=seo&utm_campaign=mobile_cta">Farmaciareig.net</a>
     </div>
   </body>
 </html>

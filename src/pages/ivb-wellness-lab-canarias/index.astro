@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Faq from "../../components/Faq.astro";
 import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 import { ivbProducts } from "../../data/catalog";
 import { wa } from "../../data/site";
 
@@ -160,7 +161,7 @@ const faqs = [
 
     <div class="cta-row">
       <a class="btn btn-primary" href={wa("Hola, quiero ayuda para elegir un complemento IVB Wellness Lab")}>
-        Consultar al farmacéutico
+        <WhatsAppIcon />Consultar al farmacéutico
       </a>
     </div>
 

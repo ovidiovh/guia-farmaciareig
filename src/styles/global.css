@@ -358,6 +358,30 @@ table td:last-child a { white-space: nowrap; }
   flex-wrap: wrap;
   margin-top: 18px;
 }
+.hero-call {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.hero-call a,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.hero-call a { font-weight: 700; }
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  display: block;
+}
+.btn .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
 
 .site-footer {
   margin-top: 48px;
