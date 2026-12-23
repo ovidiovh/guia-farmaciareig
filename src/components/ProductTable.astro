@@ -7,9 +7,10 @@ interface Props {
   products: Product[];
   campaign: string;
   guide: string;
+  showFooter?: boolean;
 }
 
-const { products, campaign, guide } = Astro.props;
+const { products, campaign, guide, showFooter = true } = Astro.props;
 ---
 
 <div class="table-wrap product-table">
@@ -61,8 +62,10 @@ const { products, campaign, guide } = Astro.props;
     </tbody>
   </table>
 </div>
-<p class="small muted">
-  El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net.
-  Las fotografías corresponden a cada producto de Farmacia Reig.
-  Si una talla o un color no aparece aquí, consulta el catálogo o escríbenos por WhatsApp.
-</p>
+{showFooter && (
+  <p class="small muted">
+    El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net.
+    Las fotografías corresponden a cada producto de Farmacia Reig.
+    Si una talla o un color no aparece aquí, consulta el catálogo o escríbenos por WhatsApp.
+  </p>
+)}
