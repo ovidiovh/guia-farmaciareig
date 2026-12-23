@@ -288,3 +288,340 @@ export const ivbProducts: Product[] = [
     use: "Piernas cansadas. Extractos vegetales orientados a microcirculación y drenaje.",
   },
 ];
+
+export const mediasProducts: Product[] = [
+  {
+    name: "Mediven Sheer & Soft Ad Natural Puntera Abierta Ccl1 Talla 1 (1 Par)",
+    url: "https://farmaciareig.net/es-es/product/mediven-sheer-soft-ad-natural-puntera-abierta-ccl1-talla-1-1-par",
+    price: "42,50 €",
+    use: "Media corta hasta la rodilla, aspecto más fino. Puntera abierta. Talla 1.",
+    note: "La talla de cada gama mediven se elige con su propia tabla. Confirma las medidas antes de comprar.",
+  },
+  {
+    name: "Medias Elegance Ad Puntera Abierta Medi Talla Iii",
+    url: "https://farmaciareig.net/es-es/product/medias-elegance-ad-puntera-abierta-medi-talla-iii",
+    price: "56,95 €",
+    use: "mediven Elegance AD, puntera abierta, talla III. Ejemplo de tabla: tobillo 22–24 cm y pantorrilla 33–40 cm.",
+  },
+  {
+    name: "Mediven Comfort Ad Color Cashmere Puntera Abierta Ccl1 Talla Iv",
+    url: "https://farmaciareig.net/es-es/product/mediven-comfort-ad-color-cashmere-puntera-abierta-ccl1-talla-iv",
+    price: "65,35 €",
+    use: "Media corta opaca y suave, color cashmere, puntera abierta. Talla IV.",
+  },
+  {
+    name: "Mediven Plus Ad Beige Ccl1 P/a Talla Iv",
+    url: "https://farmaciareig.net/es-es/product/mediven-plus-ad-beige-ccl1-p-a-talla-iv",
+    price: "85,67 €",
+    use: "mediven Plus AD beige, puntera abierta, talla IV. Longitud hasta la rodilla.",
+  },
+  {
+    name: "Mediven Active Ad Ccl1 Talla Ii Puntera Cerrada Petite Negro 1 Par",
+    url: "https://farmaciareig.net/es-es/product/mediven-active-ad-ccl1-talla-ii-puntera-cerrada-petite-negro-1-par",
+    price: "42,25 €",
+    use: "Media corta negra, puntera cerrada, versión Petite. Talla II: tobillo 20–22 cm y pantorrilla 30–37 cm.",
+  },
+  {
+    name: "Mediven Travel Ad Men Negro Talla M",
+    url: "https://farmaciareig.net/es-es/product/mediven-travel-ad-men-negro-talla-m",
+    price: "31,75 €",
+    use: "Calcetín de viaje para hombre, hasta la rodilla, negro. La talla se elige por la circunferencia del tobillo.",
+  },
+  {
+    name: "Mediven Plus Ag Beige Ccl1 T-iii Puntera Abierta",
+    url: "https://farmaciareig.net/es-es/product/mediven-plus-ag-beige-ccl1-t-iii-puntera-abierta",
+    price: "98,50 €",
+    use: "Media larga hasta el muslo (AG), beige, puntera abierta, talla III. Hace falta medir también el muslo.",
+  },
+  {
+    name: "Mediven Angio Media Corta Ccl1 Caramelo Talla Iv Pie Corto",
+    url: "https://farmaciareig.net/es-es/product/mediven-angio-media-corta-ccl1-caramelo-talla-iv-pie-corto",
+    price: "56,95 €",
+    use: "Media corta caramelo, talla IV, versión de pie corto. Tobillo de referencia: 24–26 cm.",
+  },
+  {
+    name: "Calzador Arion Easy-slide Talla M Puntera Abierta",
+    url: "https://farmaciareig.net/es-es/product/calzador-arion-easy-slide-talla-m-puntera-abierta",
+    price: "28,75 €",
+    use: "Calzador para medias de puntera abierta, talla M. Ayuda a colocar la media sin tirar del tejido.",
+  },
+];
+
+export const rodillerasProducts: Product[] = [
+  {
+    name: "Rodillera Elastica Prim Aqtivo Skin Talla M",
+    url: "https://farmaciareig.net/es-es/product/rodillera-elastica-prim-aqtivo-skin-talla-m",
+    price: "13,25 €",
+    use: "Rodillera elástica de sujeción suave para molestias leves y actividad diaria. Talla M.",
+  },
+  {
+    name: "Rodillera Prim Neoprair Np133 Con Rodete Talla M",
+    url: "https://farmaciareig.net/es-es/product/rodillera-prim-neoprair-np133-con-rodete-talla-m",
+    price: "42,75 €",
+    use: "Neopreno con rodete rotuliano, para ayudar a centrar la rótula. Talla M.",
+  },
+  {
+    name: "Rodillera Prim Neoprair Np133 Rodete Y Flejes Talla L 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/rodillera-prim-neoprair-np133-rodete-y-flejes-talla-l-1-unidad",
+    price: "42,75 €",
+    use: "Rodete rotuliano y flejes laterales. Talla L.",
+  },
+  {
+    name: "Rodillera Estabilizadora 3m Futuro Comfort Fit",
+    url: "https://farmaciareig.net/es-es/product/rodillera-estabilizadora-3m-futuro-comfort-fit",
+    price: "22,75 €",
+    use: "Sujeción firme con correas. Talla única ajustable para un perímetro de rodilla de 27,9 a 55,9 cm.",
+  },
+  {
+    name: "Rodillera Prim Con Flejes Y Cinchas Np136 Talla M",
+    url: "https://farmaciareig.net/es-es/product/rodillera-prim-con-flejes-y-cinchas-np136-talla-m",
+    price: "51,25 €",
+    use: "Flejes y cinchas para estabilizar sin bloquear el movimiento. Talla M.",
+  },
+  {
+    name: "Rodillera Prim Airtex T141 Articulación Policéntrica Talla L",
+    url: "https://farmaciareig.net/es-es/product/rodillera-prim-airtex-t141-articulacion-policentrica-talla-l",
+    price: "46,00 €",
+    use: "Rodillera articulada con articulación policéntrica, para más control lateral. Talla L.",
+  },
+  {
+    name: "Prim Rodillera Rom E-sense Rs-3000 Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/prim-rodillera-rom-e-sense-rs-3000-talla-unica",
+    price: "247,81 €",
+    use: "Rodillera postoperatoria ROM: limita o regula el grado de flexión. Uso según indicación médica. Talla única.",
+  },
+  {
+    name: "Farmalastic Advance Banda Tendinitis Rotuliana Fix Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/farmalastic-advance-banda-tendinitis-rotuliana-fix-talla-unica",
+    price: "14,90 €",
+    use: "Banda rotuliana de presión sobre el tendón rotuliano. Talla única.",
+  },
+];
+
+export const munequerasProducts: Product[] = [
+  {
+    name: "Muñequera Elastica Graduable Orliman Sport Os6261 Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/munequera-elastica-graduable-orliman-sport-os6261-talla-unica",
+    price: "9,00 €",
+    use: "Muñequera elástica graduable para sujeción ligera en deporte o molestias leves. Talla única.",
+  },
+  {
+    name: "Prim Aqtivo Skin Muñequera Metacarpiana Elástica P704bg Beige Talla M",
+    url: "https://farmaciareig.net/es-es/product/prim-aqtivo-skin-munequera-metacarpiana-elastica-p704bg-beige-talla-m",
+    price: "10,95 €",
+    use: "Cubre muñeca y parte de la mano. Beige, talla M.",
+  },
+  {
+    name: "Muñequera Orliman Mf-d60 Férula Palmar Mano Derecha Talla 2",
+    url: "https://farmaciareig.net/es-es/product/munequera-orliman-mf-d60-ferula-palmar-mano-derecha-talla-2",
+    price: "15,05 €",
+    use: "Férula palmar que limita la flexión y la extensión de la muñeca. Mano derecha, talla 2.",
+  },
+  {
+    name: "3m Futuro Muñequera Ferula Soporte Nocturno Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/3m-futuro-munequera-ferula-soporte-nocturno-talla-unica",
+    price: "45,25 €",
+    use: "Soporte con férula para uso nocturno: mantiene la muñeca en posición de reposo. Talla única.",
+  },
+  {
+    name: "Muñequera Orliman Mfp-d80 Con Férula Palmar Y Pulgar Derecha Talla 1",
+    url: "https://farmaciareig.net/es-es/product/munequera-orliman-mfp-d80-con-ferula-palmar-y-pulgar-derecha-talla-1",
+    price: "23,55 €",
+    use: "Férula palmar y de pulgar. Mano derecha, talla 1.",
+  },
+  {
+    name: "Munequera Ferula Essencial C800 Pulgar Talla M Izquierda",
+    url: "https://farmaciareig.net/es-es/product/munequera-ferula-essencial-c800-pulgar-talla-m-izquierda",
+    price: "23,50 €",
+    use: "Férula de pulgar: sujeta el pulgar y deja libre el resto de la mano. Talla M, izquierda.",
+  },
+  {
+    name: "Orliman Manutec Fix Rizart Plus Ortesis Estabilizadora Cmc Pulgar M780d-3 T3 Derecha",
+    url: "https://farmaciareig.net/es-es/product/orliman-manutec-fix-rizart-plus-ortesis-estabilizadora-cmc-pulgar-m780d-3-t3-derecha",
+    price: "45,45 €",
+    use: "Órtesis para rizartrosis: estabiliza la base del pulgar. Talla 3, derecha.",
+  },
+  {
+    name: "Munequera Farmalastic Innova Artrosis Pulgar Izquierda Talla P",
+    url: "https://farmaciareig.net/es-es/product/munequera-farmalastic-innova-artrosis-pulgar-izquierda-talla-p",
+    price: "17,50 €",
+    use: "Muñequera para artrosis del pulgar. Mano izquierda, talla P.",
+  },
+];
+
+export const probioticosProducts: Product[] = [
+  {
+    name: "Casenbiotic 30 Comprimidos Sabor Fresa",
+    url: "https://farmaciareig.net/es-es/product/casenbiotic-30-comprimidos-sabor-fresa",
+    price: "25,00 €",
+    use: "Comprimidos masticables sabor fresa. Formato práctico para niños y adultos.",
+  },
+  {
+    name: "Reuteri Gotas 10 Ml Probiotico Lactobacillus Reuteri Protectis",
+    url: "https://farmaciareig.net/es-es/product/reuteri-gotas-10-ml-probiotico-lactobacillus-reuteri-protectis",
+    price: "15,25 €",
+    use: "Gotas con Limosilactobacillus reuteri Protectis. Formato pensado para bebés y niños.",
+  },
+  {
+    name: "Bivos Gotas Lactobacillus Rhamnosus Gg 8 Ml",
+    url: "https://farmaciareig.net/es-es/product/bivos-gotas-lactobacillus-rhamnosus-gg-8-ml",
+    price: "17,85 €",
+    use: "Gotas con Lactobacillus rhamnosus GG. Formato de 8 ml.",
+  },
+  {
+    name: "Prodefen Plus 10 Sobres",
+    url: "https://farmaciareig.net/es-es/product/prodefen-plus-10-sobres",
+    price: "13,80 €",
+    use: "Probiótico en sobres. Formato de 10 unidades.",
+  },
+  {
+    name: "Kaleidon Probiotic 120 20 Sobres Sabor Neutro",
+    url: "https://farmaciareig.net/es-es/product/kaleidon-probiotic-120-20-sobres-sabor-neutro",
+    price: "16,20 €",
+    use: "Sobres de sabor neutro con Lactobacillus rhamnosus GG. 20 sobres.",
+  },
+  {
+    name: "Alflorex 30 Cápsulas Probiótico Bifidobacterium Longum 35624",
+    url: "https://farmaciareig.net/es-es/product/alflorex-30-capsulas-probiotico-bifidobacterium-longum-35624",
+    price: "28,55 €",
+    use: "Cápsulas con Bifidobacterium longum 35624, para el cuidado de la microbiota intestinal. 1 cápsula al día.",
+  },
+  {
+    name: "Donacilus Probiótico Vaginal 30 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/donacilus-probiotico-vaginal-30-capsulas",
+    price: "20,45 €",
+    use: "Probiótico oral para la salud genitourinaria de la mujer. Liofilizado: no necesita nevera.",
+  },
+  {
+    name: "Hivital Probiótico 20 Cepas 40 Mil Millones Ufc 120 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/hivital-probiotico-20-cepas-40-mil-millones-ufc-120-capsulas",
+    price: "29,20 €",
+    use: "Cápsulas con 20 cepas. Más UFC no significa mejor: importa la cepa y el uso.",
+  },
+];
+
+export const nutricionProducts: Product[] = [
+  {
+    name: "Meritene Fuerza Y Vitalidad Batido Vainilla 15 Sobres 30 G",
+    url: "https://farmaciareig.net/es-es/product/meritene-fuerza-y-vitalidad-batido-vainilla-15-sobres-30-g",
+    price: "15,75 €",
+    use: "Batido en sobres sabor vainilla. Se disuelve en leche. 15 sobres de 30 g.",
+  },
+  {
+    name: "Nestlé Meritene Fuerza Y Vitalidad Batido Chocolate 15 Sobres",
+    url: "https://farmaciareig.net/es-es/product/nestle-meritene-fuerza-y-vitalidad-batido-chocolate-15-sobres",
+    price: "15,75 €",
+    use: "Batido en sobres sabor chocolate. Misma línea Fuerza y Vitalidad.",
+  },
+  {
+    name: "Meritene Fresa 15 Sobres Suplemento Nutricional Fuerza Y Vitalidad",
+    url: "https://farmaciareig.net/es-es/product/meritene-fresa-15-sobres-suplemento-nutricional-fuerza-y-vitalidad",
+    price: "15,75 €",
+    use: "Batido en sobres sabor fresa. Alternar sabores ayuda a que no canse.",
+  },
+  {
+    name: "Meritene Fuerza Y Vitalidad Drink 6 Botellas 180",
+    url: "https://farmaciareig.net/es-es/product/meritene-fuerza-y-vitalidad-drink-6-botellas-180",
+    price: "14,30 €",
+    use: "Botellas Drink listas para beber, sabor chocolate. Pack de 6 botellas de 180 ml.",
+  },
+  {
+    name: "Meritene Fuerza Y Vitalidad Crema De Verduras Pack 2 X 200 Ml",
+    url: "https://farmaciareig.net/es-es/product/meritene-fuerza-y-vitalidad-crema-2-tarrinas-200-1",
+    price: "6,40 €",
+    use: "Crema salada en tarrina. Opción para quien prefiere un sabor no dulce. Pack de 2 × 200 ml.",
+  },
+  {
+    name: "Meritene Fuerza Y Vitalidad Natillas Caramelo Pack 4 X 125 G",
+    url: "https://farmaciareig.net/es-es/product/meritene-fuerza-y-vitalidad-natillas-4-tarrinas",
+    price: "6,90 €",
+    use: "Natillas sabor caramelo. Textura de postre. Pack de 4 × 125 g.",
+  },
+  {
+    name: "Nutricia Souvenaid Fresa 4x125ml",
+    url: "https://farmaciareig.net/es-es/product/nutricia-souvenaid-fresa-4x125ml",
+    price: "12,80 €",
+    use: "Alimento para usos médicos especiales. Una botella de 125 ml al día, bajo supervisión médica.",
+  },
+  {
+    name: "Souvenaid Cappuccino 125 Ml 4 Botellas",
+    url: "https://farmaciareig.net/es-es/product/souvenaid-cappuccino-125-ml-4-botellas",
+    price: "12,80 €",
+    use: "Misma línea Souvenaid, sabor cappuccino. También bajo supervisión médica.",
+  },
+  {
+    name: "Ensure Nutrivigor Vainilla 850 G",
+    url: "https://farmaciareig.net/es-es/product/ensure-nutrivigor-vainilla-850-g",
+    price: "41,35 €",
+    use: "Complemento en polvo con proteínas, calcio, vitamina D y HMB. Orientado a adultos a partir de los 50.",
+  },
+  {
+    name: "Fontactiv Forte Vainilla 30 G 14 Sobres",
+    url: "https://farmaciareig.net/es-es/product/fontactiv-forte-vainilla-30-g-14-sobres",
+    price: "17,30 €",
+    use: "Suplemento nutricional completo en polvo con fibra, fórmula Nutrisenior. 14 sobres de 30 g.",
+  },
+];
+
+export const frioCalorProducts: Product[] = [
+  {
+    name: "Compresa Emo Thermo Cryo Frio-calor 20x30 Cm",
+    url: "https://farmaciareig.net/es-es/product/compresa-emo-thermo-cryo-frio-calor-20x30-cm",
+    price: "4,35 €",
+    use: "Compresa reutilizable de frío y calor, 20 × 30 cm. Aplicar siempre con funda o paño.",
+  },
+  {
+    name: "Nexcare Coldhot Comfort Bolsa Frio Calor 11x26cm Rf 1571",
+    url: "https://farmaciareig.net/es-es/product/nexcare-coldhot-comfort-bolsa-frio-calor-11x26cm-rf-1571",
+    price: "10,75 €",
+    use: "Bolsa de gel frío-calor, 11 × 26 cm. Sirve para ambos usos según las instrucciones.",
+  },
+  {
+    name: "3m Nexcare Coldhot Maxi Bolsa Frio Calor 30x20 Cm",
+    url: "https://farmaciareig.net/es-es/product/3m-nexcare-coldhot-maxi-bolsa-frio-calor-30x20-cm",
+    price: "21,25 €",
+    use: "Bolsa maxi 30 × 20 cm para zonas amplias. Incluye funda protectora.",
+  },
+  {
+    name: "Thermacare Parche Térmico Lumbar Y Cadera 4 Parches",
+    url: "https://farmaciareig.net/es-es/product/thermacare-parche-termico-lumbar-y-cadera-4-parches",
+    price: "18,25 €",
+    use: "Parches térmicos sin medicamentos. Unos 40 °C durante hasta 8 horas. Zona lumbar y cadera.",
+  },
+  {
+    name: "Thermacare Parches Térmicos Cuello Y Hombro 2 Unidades",
+    url: "https://farmaciareig.net/es-es/product/thermacare-parches-termicos-cuello-y-hombro-2-unidades",
+    price: "7,85 €",
+    use: "Parches térmicos para cuello y hombro. 2 unidades.",
+  },
+  {
+    name: "Almohadilla Térmica Ufesa Flexy Heat E4 Xxxl 75x40 Cm",
+    url: "https://farmaciareig.net/es-es/product/almohadilla-termica-ufesa-flexy-heat-e4-xxxl-75x40-cm",
+    price: "47,00 €",
+    use: "Almohadilla eléctrica de calor seco, 75 × 40 cm. No dormir con ella puesta.",
+  },
+  {
+    name: "Daga Flexyheat Colors 2 Almohadilla Eléctrica 45x35 Cm",
+    url: "https://farmaciareig.net/es-es/product/daga-flexyheat-colors-2-almohadilla-electrica-45x35-cm",
+    price: "37,60 €",
+    use: "Almohadilla eléctrica 45 × 35 cm. Calor regulable; seguir el apagado automático del fabricante.",
+  },
+  {
+    name: "Deep Heat Roll-on Masaje Muscular 50 Ml",
+    url: "https://farmaciareig.net/es-es/product/deep-heat-roll-on-masaje-muscular-50-ml",
+    price: "12,00 €",
+    use: "Roll-on de efecto calor para masaje muscular. Aplicador de bola, 50 ml.",
+  },
+  {
+    name: "Fisiocrem Spray Active Ice 150 Ml",
+    url: "https://farmaciareig.net/es-es/product/fisiocrem-spray-active-ice-150-ml",
+    price: "12,05 €",
+    use: "Spray de efecto frío. Formato 150 ml para aplicación localizada.",
+  },
+  {
+    name: "Fisiocrem Crema 60 Ml",
+    url: "https://farmaciareig.net/es-es/product/fisiocrem-crema-60-ml",
+    price: "10,15 €",
+    use: "Crema de masaje Fisiocrem, 60 ml. Complemento de formato tópico.",
+  },
+];

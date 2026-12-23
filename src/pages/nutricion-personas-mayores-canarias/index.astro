@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { nutricionProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué diferencia hay entre Meritene en sobres y en botella?",
+    a: "Los sobres se disuelven en leche. Las botellas Drink están listas para beber. En Farmacia Reig, el Meritene Fuerza y Vitalidad Drink de 6 botellas es sabor chocolate.",
+  },
+  {
+    q: "¿Souvenaid necesita receta?",
+    a: "Souvenaid es un alimento para usos médicos especiales que se utiliza bajo supervisión médica. No es un complemento para tomar por cuenta propia.",
+  },
+  {
+    q: "¿Hay opciones saladas?",
+    a: "Sí. Las cremas Meritene Fuerza y Vitalidad en tarrina, como la crema de verduras, son una alternativa a los batidos dulces.",
+  },
+  {
+    q: "¿Puedo tomarlo si tengo diabetes?",
+    a: "Consulta con tu médico o farmacéutico. Hay fórmulas específicas y no conviene empezar un complemento nutricional sin revisar la medicación y la enfermedad de base.",
+  },
+  {
+    q: "¿Cuánto tiempo se toma?",
+    a: "Lo que indique el profesional que lo recomienda. Si hay poco apetito, pérdida de peso o convalecencia, conviene valorarlo con el médico o el farmacéutico.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Nutrición y complementos alimenticios para personas mayores | Farmacia Reig Canarias"
+  description="Batidos, cremas y postres hiperproteicos Meritene, Souvenaid de Danone Nutricia, Ensure Nutrivigor y FontActiv: formatos y cómo elegir con ayuda del farmacéutico. Farmacia Reig."
+  path="/nutricion-personas-mayores-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Nutrición para personas mayores", path: "/nutricion-personas-mayores-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Nutrición y complementos alimenticios para personas mayores en Canarias",
+    dateModified: "2026-12-23",
+  }}
+  items={nutricionProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Nutrición · Solo Canarias</span>
+    <h1>Nutrición y complementos alimenticios para personas mayores en Canarias</h1>
+    <p class="lead">
+      Cuando hay poco apetito, pérdida de peso o una convalecencia, a veces se plantea un complemento nutricional.
+      Te explicamos los formatos de Farmacia Reig y cuándo conviene preguntar antes al médico o al farmacéutico.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Un complemento nutricional se plantea cuando un profesional lo valora: poco apetito, pérdida de peso, convalecencia o más necesidad de proteína.
+      Meritene ofrece sobres, botellas, cremas y natillas. Ensure Nutrivigor y FontActiv Forte son polvos.
+      Souvenaid es un alimento para usos médicos especiales y se utiliza bajo supervisión médica.
+    </div>
+
+    <h2>Cuándo se plantea un complemento nutricional</h2>
+    <p>
+      Poco apetito, pérdida de peso, convalecencia o necesidades mayores de proteína son situaciones en las que a veces se valora un complemento.
+      No se empieza por cuenta propia si hay diabetes, problemas renales o tratamiento anticoagulante: consulta antes.
+    </p>
+
+    <h2>Nestlé Meritene Fuerza y Vitalidad</h2>
+    <p>
+      Meritene aporta proteínas, vitaminas y minerales para ayudar a completar la dieta cuando la alimentación es insuficiente.
+      En Farmacia Reig encontrarás:
+    </p>
+    <ul class="clean">
+      <li><strong>Batidos en sobres:</strong> vainilla, chocolate y fresa. Se disuelven en leche.</li>
+      <li><strong>Botellas Drink:</strong> listas para beber. El pack de 6 botellas de 180 ml es sabor chocolate.</li>
+      <li><strong>Cremas saladas:</strong> tarrinas, como la crema de verduras, para quien prefiere un sabor no dulce. Se toman calientes.</li>
+      <li><strong>Natillas:</strong> postre sabor caramelo, útil si cuesta tomar un batido.</li>
+    </ul>
+    <p>
+      Alternar sabores dulces y salados ayuda a que no canse.
+    </p>
+
+    <h2>Danone Nutricia Souvenaid</h2>
+    <p>
+      Souvenaid es un <strong>alimento para usos médicos especiales</strong> para el manejo dietético del deterioro cognitivo leve en fases tempranas.
+      Se utiliza <strong>bajo supervisión médica</strong>.
+      Esta guía no le atribuye efectos sobre la memoria.
+    </p>
+    <p>
+      El formato es una botella de 125 ml al día, lista para beber. En Farmacia Reig están el sabor fresa y el sabor cappuccino.
+      Agita la botella antes de tomarla. Continúa el tiempo que indique el profesional sanitario.
+    </p>
+
+    <h2>Ensure Nutrivigor y FontActiv Forte</h2>
+    <ul class="clean">
+      <li><strong>Ensure Nutrivigor:</strong> complemento en polvo con proteínas, calcio, vitamina D y HMB, orientado a adultos a partir de los 50.</li>
+      <li><strong>FontActiv Forte:</strong> suplemento nutricional completo en polvo con fibra, fórmula Nutrisenior. El de Farmacia Reig es sabor vainilla, 14 sobres de 30 g.</li>
+    </ul>
+
+    <h2>Medicación y enfermedades</h2>
+    <p>
+      Si hay diabetes, problemas renales o anticoagulantes, consulta antes con tu médico o farmacéutico.
+      Un complemento nutricional puede no encajar con la pauta que ya tienes.
+    </p>
+
+    <h2>Complementos de Farmacia Reig</h2>
+    <ProductTable products={nutricionProducts} campaign="nutricion_mayores" guide="nutricion_mayores" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un complemento nutricional")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no sustituyen una dieta variada. Souvenaid es un alimento para usos médicos especiales y debe utilizarse bajo supervisión médica.
+      Si hay pérdida de peso, dificultad para tragar o una enfermedad diagnosticada, consulta a tu médico o farmacéutico.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

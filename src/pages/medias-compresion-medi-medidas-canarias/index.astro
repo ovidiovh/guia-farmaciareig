@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { mediasProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿A qué hora debo medirme la pierna?",
+    a: "A primera hora de la mañana, antes de que la pierna se hinche. Las fichas de mediven Comfort, mediven Plus AG, mediven Active y mediven Angio indican medir con la pierna descansada.",
+  },
+  {
+    q: "¿Qué medidas necesito para una media corta?",
+    a: "Tobillo y pantorrilla. Para una media larga hasta el muslo, como mediven Plus AG, hace falta también el muslo. Mediven Travel se talla solo por la circunferencia del tobillo.",
+  },
+  {
+    q: "¿Puedo tomar la talla de una gama y usarla en otra?",
+    a: "No. Cada gama de mediven tiene su propia tabla de tallas. Una talla III de Elegance no equivale a una talla III de otra línea.",
+  },
+  {
+    q: "¿Me podéis medir en la farmacia?",
+    a: "Sí. El equipo de ortopedia de Farmacia Reig puede comprobar tus medidas antes de comprar. También puedes enviarlas por WhatsApp al 697 819 766 o llamar al 928 122 044, de lunes a viernes de 8:30 a 20:30.",
+  },
+  {
+    q: "¿Qué hago si me cuesta ponerme las medias?",
+    a: "Usa un calzador. Las medias de puntera abierta suelen incluir un calzador de nailon. Si aun así cuesta, existe el Calzador Arion Easy-slide. Colócalas por la mañana, con la piel seca.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Medias de compresión medi: cómo tomar las medidas | Farmacia Reig Canarias"
+  description="Cómo medir tobillo, pantorrilla y muslo para elegir la talla de tus medias medi (mediven), cuándo medir y cómo ponértelas con calzador. Te ayudamos en Farmacia Reig, Vecindario."
+  path="/medias-compresion-medi-medidas-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Medias de compresión medi", path: "/medias-compresion-medi-medidas-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Medias de compresión medi en Canarias: cómo tomar las medidas y elegir la talla",
+    dateModified: "2026-12-23",
+  }}
+  items={mediasProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia medi · Solo Canarias</span>
+    <h1>Medias de compresión medi en Canarias: cómo tomar las medidas y elegir la talla</h1>
+    <p class="lead">
+      La talla de una media medi no se elige a ojo ni copiando la talla de otra marca.
+      Te explicamos qué medir, a qué hora y cómo ponértelas. Cada enlace abre la ficha correspondiente en farmaciareig.net.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      La talla de una media medi se elige por el perímetro de la pierna, medido a primera hora de la mañana, antes de que se hinche.
+      Casi siempre hacen falta tobillo y pantorrilla; en las medias largas, también el muslo.
+      Cada gama tiene su propia tabla. La clase de compresión la indica el médico.
+      Si dudas, el farmacéutico o el técnico ortopeda puede comprobar las medidas en C. Guatiza, 10, o por WhatsApp al 697 819 766.
+    </div>
+
+    <h2>Qué necesitas y cuándo medir</h2>
+    <p>
+      Prepara una cinta métrica flexible y un espejo, o pide a alguien que te ayude.
+      Mide a primera hora de la mañana, con la pierna descansada. Así lo indican las fichas de mediven Comfort, mediven Plus AG, mediven Active y mediven Angio.
+    </p>
+    <div class="measure">
+      <article>
+        <h3>Tobillo (cB)</h3>
+        <p>Mide en la parte más estrecha del tobillo. Es la medida principal en casi todas las gamas.</p>
+      </article>
+      <article>
+        <h3>Pantorrilla (cC)</h3>
+        <p>Mide en la parte más ancha de la pantorrilla, sin apretar la cinta.</p>
+      </article>
+      <article>
+        <h3>Muslo</h3>
+        <p>Solo en las medias largas hasta el muslo (AG), como mediven Plus AG. Mediven Travel se talla solo por el tobillo.</p>
+      </article>
+    </div>
+
+    <h2>Ejemplos de tallas según las fichas</h2>
+    <p>
+      Cada gama tiene su propia tabla. No mezcles las medidas de una línea con las de otra.
+    </p>
+    <ul class="clean">
+      <li><strong>mediven Elegance AD talla III:</strong> tobillo 22–24 cm y pantorrilla 33–40 cm.</li>
+      <li><strong>mediven Active AD talla II:</strong> tobillo (cB) 20–22 cm y pantorrilla (cC) 30–37 cm.</li>
+      <li><strong>mediven Comfort AD talla IV:</strong> tobillo 24–26 cm y pantorrilla 35–43 cm, aproximadamente.</li>
+      <li><strong>mediven Angio talla IV:</strong> tobillo (cB) 24–26 cm. Existe versión de pie corto.</li>
+    </ul>
+
+    <h2>Longitudes, punteras y clase de compresión</h2>
+    <ul class="clean">
+      <li><strong>AD:</strong> media corta, hasta la rodilla.</li>
+      <li><strong>AG:</strong> media larga, hasta el muslo.</li>
+      <li><strong>Puntera abierta o cerrada:</strong> la abierta facilita la ventilación y el uso de calzador. Algunas gamas tienen tallas Petite.</li>
+      <li><strong>Clase de compresión (CCL):</strong> el número aparece en la ficha. Lo indica el médico. Esta guía explica qué significa verlo en el envase; no recomienda ninguna clase.</li>
+    </ul>
+
+    <h2>Cómo ponértelas</h2>
+    <ol class="steps">
+      <li>Póntelas por la mañana, con la piel seca.</li>
+      <li>Las medias de puntera abierta suelen incluir un calzador de nailon.</li>
+      <li>Si cuesta colocarlas, el Calzador Arion Easy-slide ayuda a deslizar la media sin tirar del tejido.</li>
+      <li>No enrolles la media ni la subas a tirones. Si hay dolor, hormigueo o marcas que no desaparecen, consulta.</li>
+    </ol>
+
+    <h2>El calor de Canarias</h2>
+    <p>
+      En el archipiélago conviene un tejido transpirable y, si te resulta más cómodo, puntera abierta para ventilar.
+      Coloca la media con la piel seca. El sudor dificulta que suba y puede irritar.
+    </p>
+
+    <h2>Medias medi de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas, colores y longitudes en el catálogo.
+      Confirma gama y talla con el farmacéutico o el técnico ortopeda antes de comprar.
+      La ortopedia es solo de venta.
+    </p>
+    <ProductTable products={mediasProducts} campaign="medias_medi" guide="medias_medi" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda o del farmacéutico con las medidas de unas medias medi")}>
+        <WhatsAppIcon />Consultar medidas con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las medias de compresión son productos sanitarios de ortopedia, solo de venta.
+      La clase de compresión, el inicio y el tiempo de uso los marca tu médico.
+      Para elegir talla y gama, consulta con el farmacéutico o el técnico ortopeda.
+      Esta información no sustituye esa indicación.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

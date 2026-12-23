@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { probioticosProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué probiótico doy a un bebé?",
+    a: "Existen formatos en gotas pensados para bebés, como Reuteri Gotas o Bivos Gotas. Consulta antes con el pediatra o el farmacéutico, sobre todo si el bebé es muy pequeño.",
+  },
+  {
+    q: "¿Hay que tomar probióticos con antibióticos?",
+    a: "A menudo se recomiendan, dejando espacio entre ambas tomas. Pregunta en la farmacia cómo separarlas en tu caso y sigue el consejo del farmacéutico.",
+  },
+  {
+    q: "¿Necesitan nevera?",
+    a: "Depende del producto. Revisa la ficha, sobre todo en los meses de calor. Alflorex se conserva por debajo de 25 °C, en lugar seco. Donacilus está liofilizado y no necesita refrigeración. No dejes los envases en el coche.",
+  },
+  {
+    q: "¿Cuántas UFC son mejores?",
+    a: "Más UFC no significa mejor. Lo importante es la cepa concreta y el uso para el que está pensado el producto.",
+  },
+  {
+    q: "¿Sirven los probióticos para la flora íntima?",
+    a: "Hay probióticos orales formulados con cepas específicas para la salud íntima, como Donacilus, con Lactobacillus rhamnosus GR-1 y Lactobacillus reuteri RC-14. No sustituyen una consulta si hay molestias que duran.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Probióticos de farmacia: tipos, cepas y formatos | Farmacia Reig Canarias"
+  description="Probióticos para bebés, niños y adultos, para la microbiota intestinal o la flora íntima: cepas, formatos (gotas, sobres, cápsulas) y cómo conservarlos. Farmacia Reig, Vecindario."
+  path="/probioticos-farmacia-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Probióticos de farmacia", path: "/probioticos-farmacia-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Probióticos de farmacia en Canarias: cepas, formatos y conservación",
+    dateModified: "2026-12-23",
+  }}
+  items={probioticosProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Complementos · Solo Canarias</span>
+    <h1>Probióticos de farmacia en Canarias: cepas, formatos y conservación</h1>
+    <p class="lead">
+      No todos los probióticos son iguales. Cambia la cepa, la edad a la que van dirigidos y el formato.
+      Te ayudamos a leer la ficha con calma, sin prometer resultados.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Un probiótico aporta microorganismos vivos. El efecto depende de la cepa, no solo del número de UFC.
+      Hay gotas para bebés, sobres, comprimidos masticables y cápsulas.
+      Con antibióticos, suele dejarse espacio entre tomas. En Canarias, revisa si el envase necesita nevera y no lo dejes en el coche.
+    </div>
+
+    <h2>Qué es un probiótico</h2>
+    <p>
+      Los probióticos son microorganismos vivos que, en cantidad adecuada, forman parte del cuidado de la microbiota.
+      Son complementos alimenticios. No sustituyen una dieta variada ni un tratamiento médico.
+    </p>
+
+    <h2>La cepa importa</h2>
+    <p>
+      El efecto depende de la cepa concreta. Estos son ejemplos de las fichas de Farmacia Reig:
+    </p>
+    <ul class="clean">
+      <li><strong>Limosilactobacillus reuteri Protectis:</strong> Reuteri Gotas.</li>
+      <li><strong>Lactobacillus rhamnosus GG:</strong> Bivos Gotas y Kaleidon.</li>
+      <li><strong>Bifidobacterium longum 35624:</strong> Alflorex, presentado en su ficha para el cuidado de la microbiota intestinal.</li>
+      <li><strong>L. rhamnosus GR-1 y L. reuteri RC-14:</strong> Donacilus, probiótico oral para la salud genitourinaria de la mujer.</li>
+    </ul>
+
+    <h2>Según la edad y el formato</h2>
+    <ul class="clean">
+      <li><strong>Gotas:</strong> Reuteri y Bivos, pensadas para bebés y niños. Consulta antes con el pediatra o el farmacéutico.</li>
+      <li><strong>Sobres:</strong> Prodefen Plus y Kaleidon.</li>
+      <li><strong>Comprimidos masticables:</strong> Casenbiotic sabor fresa.</li>
+      <li><strong>Cápsulas:</strong> Alflorex y Hivital.</li>
+    </ul>
+
+    <h2>Probióticos y antibióticos</h2>
+    <p>
+      Cuando se toman junto a un antibiótico, lo habitual es dejar espacio entre ambas tomas y seguir el consejo del farmacéutico.
+      No improvises la pauta si el antibiótico lo ha recetado tu médico: pregunta cómo encajar el probiótico.
+    </p>
+
+    <h2>Flora íntima</h2>
+    <p>
+      Donacilus es un probiótico oral específico para la salud genitourinaria de la mujer.
+      Se toma por vía oral, con agua. Está liofilizado y no necesita nevera.
+    </p>
+
+    <h2>Conservación en Canarias</h2>
+    <p>
+      Con calor, revisa en la ficha si el producto necesita nevera.
+      Alflorex, según su ficha, se conserva a temperatura inferior a 25 °C, en lugar seco y protegido del calor y la luz.
+      Donacilus no necesita refrigeración. No dejes los envases en el coche.
+    </p>
+
+    <h2>Cuándo consultar</h2>
+    <p>
+      Consulta si los síntomas duran, hay sangre en heces, fiebre, el bebé es pequeño o hay embarazo.
+      El farmacéutico puede orientarte sobre la ficha y las precauciones de cada envase.
+    </p>
+
+    <h2>Probióticos de Farmacia Reig</h2>
+    <ProductTable products={probioticosProducts} campaign="probioticos" guide="probioticos" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un probiótico")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no deben utilizarse como sustituto de una dieta variada y equilibrada ni de un estilo de vida saludable.
+      No superes la dosis diaria recomendada. Mantén los envases fuera del alcance de los niños.
+      Si estás embarazada, en lactancia, tomas medicación o tienes una enfermedad diagnosticada, consulta a tu médico o farmacéutico antes de empezar.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

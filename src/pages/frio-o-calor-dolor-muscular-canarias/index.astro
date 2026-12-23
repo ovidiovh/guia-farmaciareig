@@ -1,0 +1,191 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { frioCalorProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué pongo en un golpe reciente, frío o calor?",
+    a: "Normalmente frío en las primeras horas, siempre con una funda o un paño entre la bolsa y la piel. Si la inflamación persiste, consulta.",
+  },
+  {
+    q: "¿El calor va bien para una contractura?",
+    a: "El calor seco se usa habitualmente para relajar la musculatura contracturada o rígida, cuando no hay inflamación reciente. Si hay dudas, pregunta al farmacéutico o al médico.",
+  },
+  {
+    q: "¿Puedo usar la misma bolsa para frío y calor?",
+    a: "Sí. Las bolsas de gel frío-calor son reutilizables y sirven para ambos usos, siguiendo las instrucciones del fabricante.",
+  },
+  {
+    q: "¿Cuánto duran los parches ThermaCare?",
+    a: "Según su ficha, dan calor constante de unos 40 °C durante hasta 8 horas. Son parches sin medicamentos.",
+  },
+  {
+    q: "¿Puedo dormir con una almohadilla eléctrica?",
+    a: "No. Sigue las instrucciones y el apagado automático del fabricante. No la uses sobre piel lesionada ni si no notas bien la temperatura.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="¿Frío o calor para el dolor muscular? Bolsas de gel, parches y cremas | Farmacia Reig"
+  description="Cuándo aplicar frío y cuándo calor en golpes, contracturas y molestias musculares: bolsas de gel frío-calor, parches térmicos ThermaCare, almohadillas eléctricas y cremas. Farmacia Reig, Vecindario."
+  path="/frio-o-calor-dolor-muscular-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Frío o calor", path: "/frio-o-calor-dolor-muscular-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Frío o calor para dolores musculares y articulares en Canarias",
+    dateModified: "2026-12-23",
+  }}
+  items={frioCalorProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Cuidado muscular · Solo Canarias</span>
+    <h1>Frío o calor para dolores musculares y articulares en Canarias</h1>
+    <p class="lead">
+      Un golpe reciente y una contractura no se tratan igual. Te explicamos cuándo se usa frío, cuándo calor y qué formatos hay en Farmacia Reig.
+      Si el dolor es intenso, aparece tras un traumatismo fuerte o no mejora, consulta al médico.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      El frío se usa sobre todo en las primeras horas tras un golpe, torcedura o inflamación reciente.
+      El calor, en contracturas, rigidez y tensión muscular sin inflamación.
+      Nunca apliques frío ni calor directamente sobre la piel. Si hay dudas, pregunta al farmacéutico o al médico.
+    </div>
+
+    <h2>Cuándo aplicar frío</h2>
+    <p>
+      El frío se usa en golpes, contusiones, torceduras recientes e hinchazón. Opciones habituales:
+    </p>
+    <ul class="clean">
+      <li><strong>Bolsas de gel frío-calor:</strong> se enfrían en el congelador y se aplican siempre con una funda o un paño, nunca directamente sobre la piel.</li>
+      <li><strong>Sprays de efecto frío:</strong> como Fisiocrem Spray Active Ice, para aplicación localizada.</li>
+      <li><strong>Cremas y geles de efecto frío:</strong> según las instrucciones del envase.</li>
+    </ul>
+
+    <h2>Cuándo aplicar calor</h2>
+    <p>
+      El calor se usa en contracturas, rigidez, tensión de cuello y espalda, antes del ejercicio o para relajar, cuando no hay inflamación reciente.
+    </p>
+    <ul class="clean">
+      <li><strong>La misma bolsa de gel:</strong> calentada según las instrucciones del fabricante.</li>
+      <li><strong>Parches ThermaCare:</strong> sin medicamentos, unos 40 °C durante hasta 8 horas.</li>
+      <li><strong>Almohadillas eléctricas:</strong> calor seco regulable, con apagado automático. No dormir con ellas.</li>
+      <li><strong>Cremas y roll-on de efecto calor:</strong> como Deep Heat Roll-on, para masaje muscular.</li>
+    </ul>
+
+    <h2>Cuándo no usar calor</h2>
+    <ul class="clean">
+      <li>Sobre una lesión reciente, inflamada o hinchada.</li>
+      <li>Sobre piel lesionada.</li>
+      <li>Si no hay sensibilidad en la zona.</li>
+      <li>No dormir con la almohadilla eléctrica.</li>
+    </ul>
+
+    <h2>Precauciones</h2>
+    <p>
+      No apliques frío ni calor directamente sobre la piel. Limita el tiempo según las instrucciones.
+      Ten especial cuidado en niños, personas mayores y personas con diabetes o problemas de circulación.
+    </p>
+
+    <h2>Qué usar en cada situación</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Situación</th>
+            <th>Frío o calor</th>
+            <th>Producto</th>
+            <th>Formato</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Golpe o torcedura reciente</td>
+            <td>Frío</td>
+            <td>Compresa EMO o bolsa Nexcare</td>
+            <td>Gel reutilizable, con funda o paño</td>
+          </tr>
+          <tr>
+            <td>Zona amplia, espalda u hombro</td>
+            <td>Frío o calor</td>
+            <td>Nexcare ColdHot Maxi</td>
+            <td>Bolsa 30 × 20 cm</td>
+          </tr>
+          <tr>
+            <td>Aplicación rápida de frío</td>
+            <td>Frío</td>
+            <td>Fisiocrem Spray Active Ice</td>
+            <td>Spray 150 ml</td>
+          </tr>
+          <tr>
+            <td>Contractura lumbar o de cadera</td>
+            <td>Calor</td>
+            <td>ThermaCare lumbar y cadera</td>
+            <td>Parche, hasta 8 horas</td>
+          </tr>
+          <tr>
+            <td>Tensión de cuello y hombro</td>
+            <td>Calor</td>
+            <td>ThermaCare cuello y hombro</td>
+            <td>Parche</td>
+          </tr>
+          <tr>
+            <td>Calor seco en casa</td>
+            <td>Calor</td>
+            <td>UFESA E4 o Daga Flexyheat</td>
+            <td>Almohadilla eléctrica</td>
+          </tr>
+          <tr>
+            <td>Masaje muscular</td>
+            <td>Calor</td>
+            <td>Deep Heat Roll-on</td>
+            <td>Roll-on 50 ml</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Productos de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net.
+      Si además necesitas una ayuda de ortopedia, consulta las guías de
+      <a href="/tipos-de-rodilleras-canarias/">rodilleras</a> y de
+      <a href="/tipos-de-munequeras-canarias/">muñequeras</a>.
+    </p>
+    <ProductTable products={frioCalorProducts} campaign="frio_calor" guide="frio_calor" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero consultar al farmacéutico si debo usar frío o calor")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Este contenido es orientativo y de uso de producto. No diagnostica ni promete curación.
+      Si el dolor es intenso, aparece tras un traumatismo fuerte o no mejora, consulta al médico.
+      El farmacéutico puede ayudarte a elegir el formato.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

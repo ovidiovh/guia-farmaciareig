@@ -23,6 +23,7 @@ interface Props {
     headline: string;
     dateModified: string;
   };
+  items?: { name: string; url: string }[];
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   crumbs = [],
   faqs = [],
   article,
+  items = [],
 } = Astro.props;
 
 const canonical = abs(path);
@@ -153,6 +155,18 @@ if (faqs.length) {
   });
 }
 
+if (items.length) {
+  graph.push({
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  });
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": graph,
@@ -256,7 +270,13 @@ const nav = [
           <strong>Guías</strong>
           <p>
             <a href="/prendas-postoperatorias-voe-canarias/">Prendas VOE</a><br />
+            <a href="/medias-compresion-medi-medidas-canarias/">Medias de compresión medi</a><br />
+            <a href="/tipos-de-rodilleras-canarias/">Tipos de rodilleras</a><br />
+            <a href="/tipos-de-munequeras-canarias/">Tipos de muñequeras</a><br />
+            <a href="/frio-o-calor-dolor-muscular-canarias/">Frío o calor</a><br />
             <a href="/diabetes-y-tension-en-casa-canarias/">Glucosa y tensión</a><br />
+            <a href="/probioticos-farmacia-canarias/">Probióticos de farmacia</a><br />
+            <a href="/nutricion-personas-mayores-canarias/">Nutrición para mayores</a><br />
             <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a><br />
             <a href="/sobre-farmacia-reig/">Sobre Farmacia Reig</a>
           </p>
