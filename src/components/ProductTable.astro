@@ -1,7 +1,6 @@
 ---
 import type { Product } from "../data/catalog";
-import { imageFor } from "../data/catalog";
-import { utm } from "../data/site";
+import ProductCards from "./ProductCards.astro";
 
 interface Props {
   products: Product[];
@@ -13,55 +12,7 @@ interface Props {
 const { products, campaign, guide, showFooter = true } = Astro.props;
 ---
 
-<div class="table-wrap product-table">
-  <table>
-    <thead>
-      <tr>
-        <th>Producto</th>
-        <th>Para qué sirve</th>
-        <th>Ficha</th>
-      </tr>
-    </thead>
-    <tbody>
-      {products.map((product) => {
-        const image = imageFor(product.url);
-        return (
-          <tr>
-            <td>
-              <div class="product-cell">
-                {image ? (
-                  <img
-                    class="product-thumb"
-                    src={image}
-                    alt={product.name}
-                    width="72"
-                    height="72"
-                    loading="lazy"
-                  />
-                ) : null}
-                <div>
-                  <strong>{product.name}</strong>
-                  {product.note && <div class="small muted">{product.note}</div>}
-                </div>
-              </div>
-            </td>
-            <td>{product.use}</td>
-            <td>
-              <a
-                href={utm(product.url, campaign)}
-                data-outbound-product={product.name}
-                data-guide={guide}
-                rel="noopener"
-              >
-                Ver precio y ficha
-              </a>
-            </td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
-</div>
+<ProductCards products={products} campaign={campaign} guide={guide} />
 {showFooter && (
   <p class="small muted">
     El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net.
