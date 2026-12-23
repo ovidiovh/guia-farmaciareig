@@ -366,7 +366,7 @@ h3 { font-size: 1.18rem; font-weight: 600; margin: 0 0 8px; }
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
+  min-width: 640px;
 }
 th, td {
   text-align: left;
@@ -383,7 +383,6 @@ th {
   white-space: nowrap;
 }
 tr:nth-child(even) td { background: var(--bg-subtle); }
-.price { font-weight: 700; white-space: nowrap; }
 table td:last-child a { white-space: nowrap; }
 
 .faq { display: grid; gap: 10px; }

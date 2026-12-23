@@ -12,15 +12,14 @@ interface Props {
 const { products, campaign, guide } = Astro.props;
 ---
 
-<p class="small muted table-hint">Desliza la tabla hacia la derecha para ver el precio y el enlace a la ficha.</p>
+<p class="small muted table-hint">Desliza la tabla hacia la derecha para ver el enlace a la ficha.</p>
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
         <th>Producto</th>
         <th>Para qué sirve</th>
-        <th>Precio</th>
-        <th>Comprar</th>
+        <th>Ficha</th>
       </tr>
     </thead>
     <tbody>
@@ -47,7 +46,6 @@ const { products, campaign, guide } = Astro.props;
               </div>
             </td>
             <td>{product.use}</td>
-            <td class="price">{product.price ?? "Ver precio actual en Farmacia Reig"}</td>
             <td>
               <a
                 href={utm(product.url, campaign)}
@@ -55,7 +53,7 @@ const { products, campaign, guide } = Astro.props;
                 data-guide={guide}
                 rel="noopener"
               >
-                Ver ficha y stock
+                Ver precio y ficha
               </a>
             </td>
           </tr>
@@ -65,7 +63,7 @@ const { products, campaign, guide } = Astro.props;
   </table>
 </div>
 <p class="small muted">
-  Los precios son orientativos. El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net.
+  El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net.
   Las fotografías corresponden a cada producto de Farmacia Reig.
   Si una talla o un color no aparece aquí, consulta el catálogo o escríbenos por WhatsApp.
 </p>

@@ -22,7 +22,6 @@ export const SITE = {
   lng: -15.444295,
   hours: "Lunes a viernes, 8:30–20:30. Sábado y domingo cerrado.",
   gaId: "G-EQMSSX611L",
-  verifiedOn: "23 de diciembre de 2026",
   titular: "Beatriz Reig Schmidt",
   pharmacyNumber: "131",
   soe: "35131",
