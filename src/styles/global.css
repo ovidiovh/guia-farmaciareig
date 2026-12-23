@@ -1,20 +1,18 @@
 :root {
   --bg: #ffffff;
   --bg-elev: #ffffff;
-  --bg-subtle: #f8fafc;
-  --ink: #1c2834;
-  --muted: #4b5966;
-  --green: #0f5132;
-  --green-2: #14532d;
-  --green-soft: #e7f0ea;
+  --bg-subtle: #fafafc;
+  --ink: #100F0F;
+  --muted: #4b5563;
+  --green: #0C6D32;
+  --green-2: #288445;
+  --green-soft: #eef7f2;
   --line: #e5e7eb;
-  --gold: #8a6a32;
   --danger: #8a2b2b;
-  --shadow: 0 10px 30px rgba(28, 40, 52, 0.08);
+  --shadow: 0 10px 30px rgba(16, 15, 15, 0.08);
   --radius: 18px;
   --max: 1120px;
-  --sans: "Source Sans 3", "Segoe UI", sans-serif;
-  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --header-offset: 92px;
 }
 
@@ -32,10 +30,10 @@ body {
   line-height: 1.65;
 }
 img { max-width: 100%; height: auto; }
-a { color: var(--green-2); }
-a:hover { color: var(--green); }
+a { color: var(--green); }
+a:hover { color: var(--green-2); }
 :focus-visible {
-  outline: 3px solid #c4a15a;
+  outline: 3px solid var(--green);
   outline-offset: 2px;
 }
 
@@ -59,7 +57,7 @@ a:hover { color: var(--green); }
 
 .topbar {
   background: var(--green);
-  color: #f4efe6;
+  color: #ffffff;
   font-size: 0.92rem;
 }
 .topbar .wrap {
@@ -69,7 +67,7 @@ a:hover { color: var(--green); }
   padding: 8px 0;
   flex-wrap: wrap;
 }
-.topbar a { color: #f4efe6; }
+.topbar a { color: #ffffff; }
 
 .site-header {
   background: rgba(255, 255, 255, 0.96);
@@ -99,9 +97,10 @@ a:hover { color: var(--green); }
 }
 .brand span { display: flex; flex-direction: column; }
 .brand strong {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .brand em {
   color: var(--muted);
@@ -194,10 +193,10 @@ a:hover { color: var(--green); }
   font-size: 0.88rem;
   line-height: 1.3;
 }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2rem, 4vw, 3.15rem); margin: 16px 0 14px; text-wrap: balance; }
-h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); margin: 0 0 14px; }
-h3 { font-size: 1.18rem; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--sans); line-height: 1.25; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2rem, 4vw, 3.05rem); font-weight: 700; margin: 16px 0 14px; text-wrap: balance; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 600; margin: 0 0 14px; }
+h3 { font-size: 1.18rem; font-weight: 600; margin: 0 0 8px; }
 .lead {
   font-size: 1.18rem;
   line-height: 1.55;
@@ -273,8 +272,10 @@ h3 { font-size: 1.18rem; margin: 0 0 8px; }
 }
 .ship-strip-title {
   margin: 0 0 12px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 .ship-strip ul {
@@ -317,13 +318,14 @@ th, td {
 }
 tbody tr:last-child td { border-bottom: 0; }
 th {
-  background: var(--green);
-  color: #fff;
+  background: var(--bg-subtle);
+  color: var(--ink);
   font-size: 0.92rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 tr:nth-child(even) td { background: var(--bg-subtle); }
-.price { font-weight: 800; white-space: nowrap; }
+.price { font-weight: 700; white-space: nowrap; }
 table td:last-child a { white-space: nowrap; }
 
 .faq { display: grid; gap: 10px; }
@@ -385,11 +387,13 @@ table td:last-child a { white-space: nowrap; }
 
 .site-footer {
   margin-top: 48px;
-  background: #10261c;
-  color: #e8efe9;
+  background: var(--bg-subtle);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
   padding: 40px 0 36px;
 }
-.site-footer a { color: #d7eadc; }
+.site-footer a { color: var(--green); }
+.site-footer a:hover { color: var(--green-2); }
 .site-footer p { line-height: 1.7; }
 .footer-grid {
   display: grid;
@@ -409,7 +413,11 @@ table td:last-child a { white-space: nowrap; }
   gap: 8px;
   z-index: 15;
 }
-.mobile-cta .btn { flex: 1; }
+.mobile-cta .btn {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 0;
+}
 
 .cookie-banner {
   display: flex;
@@ -433,11 +441,12 @@ table td:last-child a { white-space: nowrap; }
   padding: 0;
   border: 0;
   background: none;
-  color: #d7eadc;
+  color: var(--green);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
 }
+.footer-cookie:hover { color: var(--green-2); }
 body.has-cookie-banner .hero,
 body.has-cookie-banner .page-hero { padding-top: 28px; }
 
