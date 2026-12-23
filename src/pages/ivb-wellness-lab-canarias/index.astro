@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import { ivbProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué IVB elijo si busco descanso o bajar el estrés?",
+    a: "Para descanso nocturno, Somnilove (glicina, pasiflora, melisa y L-teanina, sin melatonina) o Magnesio Total, que puede tomarse por la noche. Para el estrés del día, Stress OFF, con reishi, eleuterococo y schisandra. No mezcles fórmulas sin revisar cafeína, medicación y embarazo.",
+  },
+  {
+    q: "¿FemmeBalance, Myo-Inositol Plus o MenoMaster?",
+    a: "FemmeBalance está orientado al equilibrio hormonal femenino y no debe usarse en embarazo, lactancia ni búsqueda de embarazo. Myo-Inositol Plus aporta myo-inositol, NAC, zinc y cobre. MenoMaster está dirigido a peri y menopausia. El farmacéutico puede ayudarte a no duplicar activos.",
+  },
+  {
+    q: "¿SatiSens o Metabolic-Max?",
+    a: "SatiSens está pensado para saciedad y se toma 6-8 horas antes del pico de apetito. Metabolic-Max combina berberina fitosomada, gimnema, cardo mariano y cromo, con la comida principal. La ficha de Metabolic-Max desaconseja tomarlo junto a metformina en la misma toma y no lo recomienda con gliclazida, embarazo o lactancia.",
+  },
+  {
+    q: "¿Cómo tomo el hierro FerroPlus sin perder absorción?",
+    a: "1 cápsula al día, con o sin comida. Evita café, té, calcio y lácteos en la misma toma. No lo tomes junto con Magnesio Total. Uso mínimo recomendado de 3 meses. No usar en hemocromatosis.",
+  },
+  {
+    q: "¿TyroEnergy sustituye la medicación de tiroides?",
+    a: "No. Aporta yodo y selenio, que contribuyen a la función tiroidea normal, pero no sustituye la medicación. Está contraindicado o no recomendado en hipertiroidismo activo o con fármacos antitiroideos. Consulta si ya tomas tratamiento tiroideo.",
+  },
+  {
+    q: "¿Puedo combinar varios IVB a la vez?",
+    a: "A veces sí, pero hay incompatibilidades de horario: magnesio separado de hierro y zinc; hierro separado de café, té y calcio. Empieza por un objetivo y revisa la pauta con el farmacéutico, sobre todo si tomas medicación.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+  {
+    q: "¿Los complementos IVB son medicamentos?",
+    a: "No. Son complementos alimenticios. No sustituyen una dieta variada ni un tratamiento médico. En Farmacia Reig te orientamos sobre la ficha y las precauciones de cada envase.",
+  },
+];
+---
+
+<BaseLayout
+  title="Guía IVB Wellness Lab en Canarias | Cómo elegir cada fórmula"
+  description="Guía de suplementación IVB Wellness Lab en Canarias: descanso, equilibrio hormonal, saciedad, hierro, energía y tiroides. Pedidos desde Gran Canaria por Correos a las 8 islas, sin aduanas ni DUA."
+  path="/ivb-wellness-lab-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "IVB Wellness Lab", path: "/ivb-wellness-lab-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Guía de suplementación IVB Wellness Lab en Canarias: cómo elegir cada fórmula según tu objetivo",
+    dateModified: "2026-12-23",
+  }}
+>
+  <article class="wrap section">
+    <span class="kicker">Guía 3 · Complementos · Solo Canarias</span>
+    <h1>Guía de suplementación IVB Wellness Lab en Canarias: cómo elegir cada fórmula según tu objetivo</h1>
+    <p class="lead">
+      IVB Wellness Lab tiene muchas referencias. El error habitual es acumular botes con el mismo objetivo o tomarlos a la hora en que peor se absorben.
+      Esta matriz usa solo productos publicados en farmaciareig.net.
+    </p>
+
+    <div class="answer">
+      <strong>Respuesta rápida.</strong>
+      Descanso: Somnilove por la noche o Magnesio Total con comida, también por la noche.
+      Estrés diurno: Stress OFF.
+      Ciclo y equilibrio femenino: FemmeBalance o Myo-Inositol Plus, nunca en embarazo.
+      Menopausia: MenoMaster.
+      Saciedad: SatiSens. Metabolismo: Metabolic-Max con la comida principal.
+      Hierro: FerroPlus, lejos de café, té, calcio y magnesio.
+      Energía: Energy Up o TyroEnergy, este último no sustituye la medicación tiroidea.
+    </div>
+
+    <h2>Matriz por objetivo</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Objetivo</th>
+            <th>Fórmula IVB</th>
+            <th>Pauta práctica según ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Descanso</td>
+            <td>Somnilove; Magnesio Total</td>
+            <td>Somnilove: 6 g al día, fórmula sin melatonina. Magnesio: 2 cápsulas, juntas o 1 mañana y 1 noche, con comida.</td>
+          </tr>
+          <tr>
+            <td>Estrés</td>
+            <td>Stress OFF</td>
+            <td>Adaptógenos vegetales. Revisar medicación y embarazo con el farmacéutico.</td>
+          </tr>
+          <tr>
+            <td>Equilibrio hormonal femenino</td>
+            <td>FemmeBalance; Myo-Inositol Plus</td>
+            <td>FemmeBalance: 2 cápsulas con estómago lleno; 1 si pesas menos de 50 kg. No usar en embarazo, lactancia ni búsqueda de embarazo.</td>
+          </tr>
+          <tr>
+            <td>Peri y menopausia</td>
+            <td>MenoMaster</td>
+            <td>Isoflavonas de soja, valeriana, salvia y azafrán. Consultar si hay tratamiento hormonal.</td>
+          </tr>
+          <tr>
+            <td>Saciedad</td>
+            <td>SatiSens</td>
+            <td>2 cápsulas con agua, preferiblemente con comida, 6–8 h antes del pico de apetito. No abrir las cápsulas.</td>
+          </tr>
+          <tr>
+            <td>Metabolismo</td>
+            <td>Metabolic-Max</td>
+            <td>2 cápsulas con la comida principal. No abrir. Precauciones con metformina, gliclazida, embarazo y lactancia.</td>
+          </tr>
+          <tr>
+            <td>Hierro</td>
+            <td>FerroPlus</td>
+            <td>1 cápsula al día. Separar de café, té, calcio y magnesio. Mínimo 3 meses. No en hemocromatosis.</td>
+          </tr>
+          <tr>
+            <td>Energía y tiroides</td>
+            <td>TyroEnergy; Energy Up</td>
+            <td>TyroEnergy: 2 cápsulas con agua y comida. Energy Up: sin cafeína. TyroEnergy no sustituye medicación tiroidea.</td>
+          </tr>
+          <tr>
+            <td>Memoria y concentración</td>
+            <td>Memory-On</td>
+            <td>Citicolina, zinc y cobre. Separar el zinc de la toma de magnesio.</td>
+          </tr>
+          <tr>
+            <td>Vitamina C, zinc, D3+K2</td>
+            <td>Vita C 500; Zinc Plus; D3+K2</td>
+            <td>Vita C: 1 cápsula al día. D3+K2: 1 cápsula al día. Zinc: separar de magnesio y de café o té.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Mañana, noche y con comida</h2>
+    <ul class="clean">
+      <li><strong>Con comida:</strong> Magnesio Total, FemmeBalance, SatiSens, Metabolic-Max, TyroEnergy, Zerodol PEA.</li>
+      <li><strong>Noche:</strong> Somnilove; Magnesio Total si prefieres las 2 cápsulas por la noche.</li>
+      <li><strong>Separar:</strong> FerroPlus lejos de café, té, lácteos y Magnesio Total. Zinc Plus tampoco junto al magnesio.</li>
+      <li><strong>No abrir:</strong> SatiSens y Metabolic-Max, según sus fichas.</li>
+    </ul>
+
+    <h2>Combinaciones que conviene revisar</h2>
+    <p>
+      Un objetivo, una fórmula principal. Si además tomas medicación para diabetes, tiroides, tensión o coagulación, pregunta antes.
+      Metabolic-Max y un tratamiento antidiabético no se improvisan. TyroEnergy y un antitiroideo tampoco.
+      FemmeBalance no entra en embarazo ni en búsqueda de embarazo.
+    </p>
+
+    <h2>Referencias IVB verificadas</h2>
+    <ProductTable products={ivbProducts} campaign="ivb_wellness" guide="ivb_wellness" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda para elegir un complemento IVB Wellness Lab")}>
+        Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no deben utilizarse como sustituto de una dieta variada y equilibrada ni de un estilo de vida saludable.
+      No superes la dosis diaria recomendada. Mantén los envases fuera del alcance de los niños.
+      Si estás embarazada, en lactancia, tomas medicación o tienes una enfermedad diagnosticada, consulta a tu médico o farmacéutico antes de empezar.
+      Esta guía no publicita medicamentos sujetos a prescripción.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

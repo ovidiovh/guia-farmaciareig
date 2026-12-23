@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import { ISLANDS, SITE, utm, wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Quién está detrás de Farmacia Reig?",
+    a: "La titular es Beatriz Reig Schmidt, farmacéutica colegiada n.º 1003 del Colegio Oficial de Farmacéuticos de la Provincia de Las Palmas. La oficina de farmacia es la n.º 131, código SOE 35131. La web corporativa indica actividad desde 1971 y la ubicación actual, frente al Centro de Salud de Vecindario, desde 1997.",
+  },
+  {
+    q: "¿A qué islas enviáis?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a Gran Canaria, Tenerife, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa. No hay envío a la Península. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+  {
+    q: "¿Por qué un pedido local evita aduanas y DUA?",
+    a: "Porque el pedido sale de Gran Canaria por Correos. Un envío entre islas no espera aduanas ni DUA, a diferencia de un pedido que entra desde la Península. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.",
+  },
+  {
+    q: "¿Alquiláis ortopedia?",
+    a: "No. Ni alquilamos ni queremos alquilar. La ortopedia de Farmacia Reig es de venta.",
+  },
+  {
+    q: "¿Puedo consultar una prenda o una ayuda de ortopedia?",
+    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30. Te orienta el farmacéutico o el técnico ortopeda. Ni alquilamos ni queremos alquilar: la ortopedia es solo de venta directa.",
+  },
+  {
+    q: "¿Cómo se elaboran estas guías?",
+    a: "Los nombres, precios, horarios y condiciones se contrastan con farmaciareig.net. Si un precio no se puede verificar, la guía remite a la ficha. El contenido es orientativo y no sustituye el consejo sanitario.",
+  },
+];
+---
+
+<BaseLayout
+  title="Sobre Farmacia Reig | Autoridad, Vecindario y envíos a Canarias"
+  description="Quién es Farmacia Reig, dirección en Vecindario, horario, WhatsApp del farmacéutico o del técnico ortopeda y pedidos por Correos a las 8 Islas Canarias, sin aduanas ni DUA."
+  path="/sobre-farmacia-reig/"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Sobre Farmacia Reig", path: "/sobre-farmacia-reig/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Farmacia Reig: autoridad local, envíos a las 8 islas y criterio de compra",
+    dateModified: "2026-12-23",
+  }}
+>
+  <article class="wrap section">
+    <span class="kicker">E-E-A-T · Farmacia física · Solo Canarias</span>
+    <h1>Farmacia Reig: autoridad local, envíos a las 8 islas y criterio de compra</h1>
+    <p class="lead">
+      Estas guías las publica Farmacia Reig, farmacia, óptica y ortopedia en Vecindario, Santa Lucía de Tirajana, Gran Canaria.
+      El objetivo es ayudarte a comprar bien una referencia especializada del catálogo de Farmacia Reig. La disponibilidad se muestra en vivo en cada ficha.
+    </p>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Dónde estamos</h2>
+        <p>{SITE.address}</p>
+        <p>Frente al Centro de Salud y el CAE de Vecindario.</p>
+        <p>{SITE.hours}</p>
+        <p>
+          Teléfono: <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br />
+          WhatsApp: <a href={SITE.whatsapp}>{SITE.whatsappDisplay}</a><br />
+          Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={SITE.maps} rel="noopener">Google Maps</a>
+          <a class="btn btn-ghost" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}>WhatsApp</a>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Identificación</h2>
+        <p>Titular: {SITE.titular}</p>
+        <p>Oficina de farmacia n.º {SITE.pharmacyNumber} · SOE {SITE.soe}</p>
+        <p>{SITE.college}</p>
+        <p>
+          Desde 1971. En 1997 el equipo se instaló en la ubicación actual.
+          Beatriz Reig lidera el equipo desde 2003, según la página corporativa.
+        </p>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>Envío exclusivo a las 8 Islas Canarias</h2>
+      <p>
+        Los pedidos online salen de Gran Canaria por Correos. Solo enviamos a {ISLANDS.join(", ")}. No hay entrega en la Península.
+        El pedido no espera aduanas ni DUA como un envío peninsular hacia el archipiélago. El plazo de entrega depende del tránsito de Correos hasta cada isla.
+        Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+        También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      </p>
+      <ul class="clean">
+        <li>Envío a domicilio: 3,99 €. Gratuito en pedidos de más de 50 €.</li>
+        <li>Recogida en farmacia: sin coste de transporte. Si la farmacia está abierta, el pedido está listo prácticamente al momento.</li>
+        <li>Plazo de entrega: depende del tránsito de Correos hasta cada isla. No hay un plazo fijo garantizado.</li>
+        <li>Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.</li>
+        <li>Precios con IGIC incluido.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Qué encontrarás, y qué no</h2>
+      <ul class="clean">
+        <li>Parafarmacia, ortopedia de venta y complementos alimenticios.</li>
+        <li>Para una prenda o una ayuda de ortopedia, consulta con el farmacéutico o el técnico ortopeda. Solo venta directa.</li>
+        <li>Ni alquilamos ni queremos alquilar material ortopédico.</li>
+        <li>Estas guías no generan demanda de graduación de la vista ni de examen visual.</li>
+        <li>No se anuncian medicamentos de prescripción. La dispensación de medicamentos se hace en la oficina de farmacia, conforme a la normativa.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Política editorial</h2>
+      <p>
+        Cada producto enlazado procede del sitemap y de la ficha viva de farmaciareig.net.
+        Los precios de estas páginas se comprobaron el {SITE.verifiedOn}. Si un precio no se puede leer con claridad, se muestra “Ver precio actual en Farmacia Reig”.
+        No inventamos stock, horarios ni coberturas de envío.
+      </p>
+      <p>
+        El tono es de farmacia y ortopedia: práctico y sin promesas clínicas. Una guía no diagnostica, no pauta un postoperatorio y no sustituye a tu médico o cirujano.
+        Si necesitas orientación sobre una prenda de venta, el farmacéutico o el técnico ortopeda puede ayudarte por WhatsApp o en la farmacia.
+      </p>
+      <p>
+        Tienda: <a href={utm(SITE.store + "/", "sobre")}>farmaciareig.net</a>.
+        Instagram publicado en la web de la farmacia: <a href={SITE.instagram} rel="noopener">@beareigschmidt</a>.
+      </p>
+    </section>
+
+    <p class="disclaimer">
+      La información de guia.farmaciareig.net es orientativa. RD 1416/1994 y RD 870/2013 regulan la publicidad de medicamentos y productos sanitarios.
+      Aquí se habla de parafarmacia, productos sanitarios de ortopedia y complementos, con las precauciones de cada ficha.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

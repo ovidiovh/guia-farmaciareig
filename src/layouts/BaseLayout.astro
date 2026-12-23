@@ -1,0 +1,351 @@
+---
+import "../styles/global.css";
+import { SITE, abs } from "../data/site";
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  crumbs?: Crumb[];
+  faqs?: FaqItem[];
+  article?: {
+    headline: string;
+    dateModified: string;
+  };
+}
+
+const {
+  title,
+  description,
+  path,
+  type = "website",
+  crumbs = [],
+  faqs = [],
+  article,
+} = Astro.props;
+
+const canonical = abs(path);
+const pharmacyId = `${SITE.origin}/#pharmacy`;
+const orgId = `${SITE.origin}/#organization`;
+
+const pharmacy = {
+  "@type": ["Pharmacy", "Organization"],
+  "@id": pharmacyId,
+  name: "Farmacia Reig",
+  legalName: SITE.titular,
+  url: SITE.store,
+  logo: "https://farmaciareig.net/images/reig.png",
+  image: "https://farmaciareig.net/images/open-graph-1200x630.jpg",
+  email: SITE.email,
+  telephone: SITE.phoneDisplay,
+  sameAs: [SITE.store, SITE.instagram],
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Canarias" },
+    { "@type": "Place", name: "Gran Canaria" },
+    { "@type": "Place", name: "Tenerife" },
+    { "@type": "Place", name: "Lanzarote" },
+    { "@type": "Place", name: "Fuerteventura" },
+    { "@type": "Place", name: "La Palma" },
+    { "@type": "Place", name: "La Gomera" },
+    { "@type": "Place", name: "El Hierro" },
+    { "@type": "Place", name: "La Graciosa" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.street,
+    addressLocality: SITE.locality,
+    addressRegion: SITE.region,
+    postalCode: SITE.postalCode,
+    addressCountry: SITE.country,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: SITE.lat,
+    longitude: SITE.lng,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:30",
+      closes: "20:30",
+    },
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: SITE.whatsappDisplay,
+      contactType: "customer service",
+      availableLanguage: "Spanish",
+      areaServed: "IC",
+    },
+  ],
+};
+
+const graph: Record<string, unknown>[] = [
+  pharmacy,
+  {
+    "@type": "WebSite",
+    "@id": `${SITE.origin}/#website`,
+    url: `${SITE.origin}/`,
+    name: SITE.name,
+    inLanguage: "es-ES",
+    publisher: { "@id": pharmacyId },
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: "es-ES",
+    isPartOf: { "@id": `${SITE.origin}/#website` },
+    about: { "@id": pharmacyId },
+  },
+];
+
+if (crumbs.length) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: abs(crumb.path),
+    })),
+  });
+}
+
+if (article) {
+  graph.push({
+    "@type": ["Article", "MedicalWebPage"],
+    "@id": `${canonical}#article`,
+    headline: article.headline,
+    description,
+    inLanguage: "es-ES",
+    dateModified: article.dateModified,
+    author: { "@id": pharmacyId },
+    publisher: { "@id": pharmacyId },
+    mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    about: { "@id": pharmacyId },
+  });
+}
+
+if (faqs.length) {
+  graph.push({
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  });
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": graph,
+};
+
+const nav = [
+  { href: "/", label: "Inicio" },
+  { href: "/prendas-postoperatorias-voe-canarias/", label: "VOE" },
+  { href: "/diabetes-y-tension-en-casa-canarias/", label: "Glucosa y tensión" },
+  { href: "/ivb-wellness-lab-canarias/", label: "IVB" },
+  { href: "/sobre-farmacia-reig/", label: "Farmacia Reig" },
+];
+---
+
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index,follow" />
+    <meta name="author" content="Farmacia Reig" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og.jpg" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="topbar">
+      <div class="wrap">
+        <span>Envío exclusivo a las 8 Islas Canarias · Sin aduanas ni DUA</span>
+        <span>
+          <a href={SITE.whatsapp} data-whatsapp>WhatsApp {SITE.whatsappDisplay}</a>
+        </span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="/">
+          <img src="/brand/reig.png" alt="Farmacia Reig. Farmacia, óptica y ortopedia" width="128" height="72" />
+          <span>
+            <strong>Guías Farmacia Reig</strong>
+            <em>Vecindario · Gran Canaria · Solo Canarias</em>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Principal">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img class="footer-logo" src="/brand/reig-dark.png" alt="Farmacia Reig" width="143" height="81" />
+          <p>
+            {SITE.address}<br />
+            Frente al Centro de Salud de Vecindario.<br />
+            {SITE.hours}
+          </p>
+          <p>
+            <a href={SITE.maps} rel="noopener">Cómo llegar en Google Maps</a><br />
+            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br />
+            <a href={SITE.whatsapp}>WhatsApp {SITE.whatsappDisplay}</a>
+          </p>
+        </div>
+        <div>
+          <strong>Guías</strong>
+          <p>
+            <a href="/prendas-postoperatorias-voe-canarias/">Prendas VOE</a><br />
+            <a href="/diabetes-y-tension-en-casa-canarias/">Glucosa y tensión</a><br />
+            <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a><br />
+            <a href="/sobre-farmacia-reig/">Autoridad y envíos</a>
+          </p>
+        </div>
+        <div>
+          <strong>Tienda</strong>
+          <p>
+            <a href="https://farmaciareig.net/?utm_source=guia&utm_medium=seo&utm_campaign=footer">farmaciareig.net</a><br />
+            Solo enviamos a las 8 Islas Canarias.<br />
+            Ni alquilamos ni queremos alquilar material ortopédico.<br />
+            Parafarmacia, ortopedia y complementos. Sin medicamentos de prescripción en esta guía.<br />
+            <button type="button" class="footer-cookie" data-cookie-prefs>Cookies analíticas</button>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div id="cookie-banner" class="cookie-banner" hidden role="dialog" aria-labelledby="cookie-banner-text">
+      <p id="cookie-banner-text">Usamos Google Analytics para medir qué guías ayudan más en Canarias. ¿Aceptas cookies analíticas?</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-primary" data-consent="accepted">Aceptar</button>
+        <button type="button" class="btn btn-ghost" data-consent="essential">Solo esenciales</button>
+      </div>
+    </div>
+    <script is:inline define:vars={{ gaId: SITE.gaId }}>
+      (function () {
+        var KEY = "guia-cookie-consent";
+        var banner = document.getElementById("cookie-banner");
+        var loaded = false;
+
+        function readChoice() {
+          try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function saveChoice(value) {
+          try { localStorage.setItem(KEY, value); } catch (e) {}
+        }
+        function showBanner() {
+          banner.hidden = false;
+          document.body.classList.add("has-cookie-banner");
+        }
+        function hideBanner() {
+          banner.hidden = true;
+          document.body.classList.remove("has-cookie-banner");
+        }
+        function loadGa() {
+          if (loaded) return;
+          loaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", gaId);
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+          document.head.appendChild(script);
+        }
+
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest && event.target.closest("a");
+          if (!link || typeof window.gtag !== "function") return;
+          if (link.dataset.outboundProduct) {
+            window.gtag("event", "outbound_product_click", {
+              product_name: link.dataset.outboundProduct,
+              guide: link.dataset.guide || "",
+              link_url: link.href,
+            });
+          }
+          if (link.href.indexOf("whatsapp.com") !== -1 || link.href.indexOf("wa.me") !== -1) {
+            window.gtag("event", "whatsapp_click", {
+              link_url: link.href,
+              page_path: location.pathname,
+            });
+          }
+        });
+
+        banner.addEventListener("click", function (event) {
+          var button = event.target.closest && event.target.closest("[data-consent]");
+          if (!button) return;
+          var value = button.getAttribute("data-consent");
+          var previous = readChoice();
+          saveChoice(value);
+          hideBanner();
+          if (value === "accepted") loadGa();
+          else if (previous === "accepted") location.reload();
+        });
+
+        document.addEventListener("click", function (event) {
+          var prefs = event.target.closest && event.target.closest("[data-cookie-prefs]");
+          if (!prefs) return;
+          showBanner();
+        });
+
+        var choice = readChoice();
+        if (choice === "accepted") loadGa();
+        else if (choice !== "essential") showBanner();
+      })();
+    </script>
+    <div class="mobile-cta">
+      <a class="btn btn-primary" href={SITE.whatsapp}>WhatsApp</a>
+      <a class="btn btn-ghost" href="https://farmaciareig.net/?utm_source=guia&utm_medium=seo&utm_campaign=mobile_cta">Tienda</a>
+    </div>
+  </body>
+</html>
