@@ -554,6 +554,38 @@ ol.steps li, ul.clean li { margin: 0.4rem 0; }
   .mobile-cta { display: flex; }
   .site-footer { padding-bottom: 118px; }
   .table-hint { display: block; }
+  .table-wrap.product-table {
+    overflow: visible;
+    background: none;
+  }
+  .product-table table {
+    min-width: 0;
+  }
+  .product-table thead { display: none; }
+  .product-table table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+  .product-table tr {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 0 0 10px;
+    padding: 12px;
+    background: #ffffff;
+  }
+  .product-table tr:nth-child(even) td,
+  .product-table td {
+    background: transparent;
+    border: 0;
+    padding: 4px 0;
+  }
+  .product-table .product-cell { min-width: 0; }
+  .product-table .product-thumb { width: 64px; height: 64px; }
+  .product-table td:last-child { padding-top: 8px; }
+  .product-table td:last-child a { white-space: normal; }
   .table-wrap {
     background:
       linear-gradient(90deg, var(--bg-elev) 30%, rgba(255, 255, 255, 0)),
