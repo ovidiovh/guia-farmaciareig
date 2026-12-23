@@ -19,17 +19,34 @@ const { products, campaign, guide } = Astro.props;
     return (
       <article class="product-card">
         {image ? (
-          <img
-            class="product-card-photo"
-            src={image}
-            alt={product.name}
-            width="160"
-            height="160"
-            loading="lazy"
-          />
+          <a
+            class="product-card-photo-link"
+            href={href}
+            data-outbound-product={product.name}
+            data-guide={guide}
+            rel="noopener"
+          >
+            <img
+              class="product-card-photo"
+              src={image}
+              alt={product.name}
+              width="160"
+              height="160"
+              loading="lazy"
+            />
+          </a>
         ) : null}
         <div class="product-card-body">
-          <h3>{product.name}</h3>
+          <h3>
+            <a
+              href={href}
+              data-outbound-product={product.name}
+              data-guide={guide}
+              rel="noopener"
+            >
+              {product.name}
+            </a>
+          </h3>
           <p>{product.use}</p>
           {product.note && <p class="product-card-note">{product.note}</p>}
           <a
