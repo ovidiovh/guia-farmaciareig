@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import GuideFold from "../../components/GuideFold.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  nutralieArticulaciones,
+  nutralieDefensas,
+  nutralieEnergia,
+  nutralieHuesos,
+  nutralieMagnesio,
+  nutralieMujerVista,
+  nutralieOmega,
+  nutralieProducts,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Cómo se toma el magnesio de Nutralie?",
+    a: "Magnesium Complex: de 2 a 3 cápsulas al día con agua, preferiblemente por la noche con la cena. Combina citrato y bisglicinato de magnesio con vitaminas C, B5 y B6.",
+  },
+  {
+    q: "¿Qué diferencia hay entre Collagen Complex y Marine Collagen Complex?",
+    a: "Collagen Complex lleva colágeno hidrolizado de origen porcino con ácido hialurónico, vitaminas, biotina, zinc y coenzima Q10, 1 cápsula al día. Marine Collagen Complex lleva colágeno marino con ácido hialurónico, coenzima Q10, licopeno, vitaminas y zinc, de 1 a 2 cápsulas al día, y contiene pescado.",
+  },
+  {
+    q: "¿Cómo se toma la vitamina D3 + K2 de Nutralie?",
+    a: "1 cápsula cada 10 días con un vaso de agua. No está recomendada si sigues un tratamiento anticoagulante.",
+  },
+  {
+    q: "¿Puedo tomar varios complementos Nutralie a la vez?",
+    a: "A veces sí, pero revisa el zinc, el magnesio y la vitamina D, que se repiten en varias fórmulas. Consúltanos antes de combinarlos.",
+  },
+  {
+    q: "¿Ashwagandha Complex se toma por la mañana o por la noche?",
+    a: "Su ficha indica que puede tomarse por la mañana o por la noche, 1 cápsula al día.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+  {
+    q: "¿Los complementos Nutralie son medicamentos?",
+    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un tratamiento médico.",
+  },
+];
+
+const chips = [
+  { href: "#magnesio", label: "Magnesio" },
+  { href: "#energia", label: "Energía" },
+  { href: "#articulaciones", label: "Articulaciones" },
+  { href: "#defensas", label: "Defensas" },
+  { href: "#omega", label: "Omega 3" },
+  { href: "#huesos", label: "Huesos" },
+  { href: "#mujer", label: "Mujer y vista" },
+];
+---
+
+<BaseLayout
+  title="Nutralie: qué complemento elegir según tu objetivo | Farmacia Reig Canarias"
+  description="Guía de los complementos Nutralie de Farmacia Reig según tu objetivo: magnesio y descanso, estrés, articulaciones, colágeno, energía, memoria, defensas, microbiota, huesos y mujer. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
+  path="/nutralie-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Nutralie", path: "/nutralie-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Guía de complementos Nutralie en Canarias: cómo elegir cada uno según tu objetivo",
+    dateModified: "2026-12-23",
+  }}
+  items={nutralieProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero brand-guide">
+    <span class="kicker">Complementos · Solo Canarias</span>
+    <h1>Guía de complementos Nutralie en Canarias: cómo elegir cada uno según tu objetivo</h1>
+    <p class="lead">
+      Elige un objetivo y mira las fórmulas Complex de Farmacia Reig, con la pauta de cada envase.
+    </p>
+    <ObjectiveChips items={chips} />
+
+    <section class="guide-section" id="magnesio">
+      <h2>Magnesio, descanso y estrés</h2>
+      <p>Para el magnesio de la noche o el estrés del día. Ashwagandha Complex puede tomarse mañana o noche.</p>
+      <ProductCards products={nutralieMagnesio} campaign="nutralie" guide="nutralie" />
+    </section>
+
+    <section class="guide-section" id="energia">
+      <h2>Energía, memoria y concentración</h2>
+      <p>Para la concentración o la vitalidad. En Black Maca, sigue la dosis indicada en el envase.</p>
+      <ProductCards products={nutralieEnergia} campaign="nutralie" guide="nutralie" />
+    </section>
+
+    <section class="guide-section" id="articulaciones">
+      <h2>Articulaciones y colágeno</h2>
+      <p>Para articulaciones o colágeno. Varias fórmulas llevan zinc: no las combines sin revisarlo.</p>
+      <ProductCards products={nutralieArticulaciones} campaign="nutralie" guide="nutralie" />
+    </section>
+
+    <section class="guide-section" id="defensas">
+      <h2>Defensas y microbiota</h2>
+      <p>Para la microbiota o un aporte de zinc. No tomes a la vez otros complementos con zinc.</p>
+      <ProductCards products={nutralieDefensas} campaign="nutralie" guide="nutralie" />
+      <p>
+        Si buscas otras cepas o formatos, consulta la guía de
+        <a href="/probioticos-farmacia-canarias/">probióticos de farmacia</a>.
+      </p>
+    </section>
+
+    <section class="guide-section" id="omega">
+      <h2>Omega 3 y antioxidantes</h2>
+      <p>Para el omega 3 de pescado azul o un antioxidante de mañana.</p>
+      <ProductCards products={nutralieOmega} campaign="nutralie" guide="nutralie" />
+    </section>
+
+    <section class="guide-section" id="huesos">
+      <h2>Huesos y vitamina D</h2>
+      <p>Para calcio o vitamina D. La D3 + K2 no se recomienda con tratamiento anticoagulante.</p>
+      <ProductCards products={nutralieHuesos} campaign="nutralie" guide="nutralie" />
+      <p>
+        Si buscas orientación sobre alimentación en personas mayores, consulta la guía de
+        <a href="/nutricion-personas-mayores-canarias/">nutrición para personas mayores</a>.
+      </p>
+    </section>
+
+    <section class="guide-section" id="mujer">
+      <h2>Mujer y vista</h2>
+      <p>Para el complemento de mujer o el cuidado de la vista. Revisa embarazo, lactancia y otros complementos con astaxantina.</p>
+      <ProductCards products={nutralieMujerVista} campaign="nutralie" guide="nutralie" />
+    </section>
+
+    <div class="guide-folds">
+      <GuideFold title="Combinaciones que conviene revisar">
+        <ul class="clean">
+          <li><strong>Zinc repetido:</strong> Zinc, Marine Collagen Complex y Glucosamine Complex llevan zinc. Sus fichas piden no tomar a la vez otros complementos con zinc.</li>
+          <li><strong>Magnesio repetido:</strong> Magnesium Complex y Calcium + Magnesio + Vitamina D llevan magnesio.</li>
+          <li><strong>Vitamina D repetida:</strong> Vitamina D3 + K2, Omega 3 Complex, Calcium + Vitamina D, Collagen Complex y Biprotics aportan vitamina D.</li>
+          <li><strong>Astaxantina:</strong> Vision Complex no debe tomarse el mismo día que otros complementos con ésteres de astaxantina.</li>
+          <li><strong>Anticoagulantes:</strong> Vitamina D3 + K2 Complex no se recomienda con tratamiento anticoagulante; Brain Complex pide consultar al médico.</li>
+          <li>Glucosamine Complex no es apto para veganos ni para alérgicos a pescado o marisco.</li>
+          <li>Marine Collagen Complex contiene pescado. Collagen Complex es de origen porcino.</li>
+          <li>Women Complex no está recomendado en embarazo, lactancia, antecedentes de cáncer de mama, niños ni menores de 21 años.</li>
+          <li>Brain Complex no está recomendado en embarazo, lactancia, niños ni con tratamiento antidiabético o antidepresivo.</li>
+        </ul>
+        <p>
+          Si buscas otras fórmulas, consulta las guías de
+          <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a>,
+          <a href="/kobho-labs-canarias/">Kobho Labs</a>
+          y <a href="/hivital-canarias/">Hivital</a>.
+        </p>
+      </GuideFold>
+      <GuideFold title="Embarazo, lactancia y medicación">
+        <p>
+          Si tomas medicación, estás embarazada o en periodo de lactancia, pregunta antes al farmacéutico de Farmacia Reig.
+          El farmacéutico te ayuda a elegir y a no repetir ingredientes como el zinc.
+        </p>
+      </GuideFold>
+      <GuideFold title="Pautas de toma de cada envase">
+        <ul class="clean">
+          <li>Magnesium Complex: de 2 a 3 cápsulas al día, preferiblemente por la noche con la cena. Apto para veganos.</li>
+          <li>Ashwagandha Complex: 1 cápsula al día, por la mañana o por la noche.</li>
+          <li>Brain Complex: 2 cápsulas al día.</li>
+          <li>Black Maca Complex: sigue la dosis indicada en el envase. Para hombres y mujeres adultos.</li>
+          <li>Glucosamine Complex: 2 comprimidos al día con las comidas.</li>
+          <li>Collagen Complex: 1 cápsula al día. Marine Collagen Complex: de 1 a 2 cápsulas al día.</li>
+          <li>Biprotics: de 2 a 4 cápsulas al día, normalmente repartidas entre desayuno y cena.</li>
+          <li>Zinc: 1 cápsula al día, a mediodía o por la noche, después de las comidas.</li>
+          <li>Omega 3 Complex: 2 cápsulas blandas al día, preferiblemente por la noche y con la comida.</li>
+          <li>Trans-resveratrol y NAD+: 1 cápsula al día por la mañana.</li>
+          <li>Calcium + Magnesio + Vitamina D: 2 comprimidos al día. D3 + K2: 1 cápsula cada 10 días.</li>
+          <li>Women Complex: 3 cápsulas al día. Vision Complex: 1 cápsula al día.</li>
+        </ul>
+      </GuideFold>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un complemento Nutralie")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+    <p>
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no deben utilizarse como sustituto de una dieta variada y equilibrada ni de un estilo de vida saludable.
+      No superes la dosis diaria recomendada. Mantén los envases fuera del alcance de los niños.
+      Si estás embarazada, en lactancia, tomas medicación o tienes una enfermedad diagnosticada, consulta a tu médico o farmacéutico antes de empezar.
+      En esta página no se anuncian medicamentos sujetos a prescripción.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

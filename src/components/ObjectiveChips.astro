@@ -1,0 +1,16 @@
+---
+interface Chip {
+  href: string;
+  label: string;
+}
+interface Props {
+  items: Chip[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="objective-chips" aria-label="Ir a un objetivo">
+  {items.map((item) => (
+    <a href={item.href}>{item.label}</a>
+  ))}
+</nav>

@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CompactProductList from "../../components/CompactProductList.astro";
+import Faq from "../../components/Faq.astro";
+import GuideFold from "../../components/GuideFold.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  hivitalAllProducts,
+  hivitalAntioxidantesOtras,
+  hivitalArticulaciones,
+  hivitalColesterol,
+  hivitalColesterolOtras,
+  hivitalDeporteOtras,
+  hivitalDescanso,
+  hivitalDescansoOtras,
+  hivitalDigestionOtras,
+  hivitalEnergia,
+  hivitalEnergiaOtras,
+  hivitalHuesosOtras,
+  hivitalMetabolismo,
+  hivitalMetabolismoOtras,
+  hivitalMujerOtras,
+  hivitalVitaminas,
+  hivitalVitaminasOtras,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué Hivital elijo si me cuesta dormir?",
+    a: "Melatonina Complex, 1 cápsula 30 minutos antes de dormir, o GABA, 2 cápsulas 30 minutos antes de dormir. El Magnesio Bisglicinato se toma con la cena, y la L-Glicina es una opción en polvo. Si tomas antidepresivos, la Melatonina Complex no está recomendada: consúltanos.",
+  },
+  {
+    q: "¿Magnesio Bisglicinato o Magnesio Puro?",
+    a: "El Bisglicinato aporta 350 mg de magnesio por dosis (2 cápsulas) y se toma con la cena. El Magnesio Puro es citrato de magnesio, 200 mg por comprimido, 1 al día con una comida.",
+  },
+  {
+    q: "¿Puedo tomar la levadura roja de arroz si ya tomo pastillas para el colesterol?",
+    a: "No. Su ficha indica que no debe tomarse junto con medicación para reducir el colesterol ni con otros productos de levadura roja de arroz, y que hay que consultar al médico si se toman estatinas.",
+  },
+  {
+    q: "¿Qué diferencia hay entre el Multi Colágeno y el Colágeno Marino?",
+    a: "El Multi Colágeno combina colágeno bovino, membrana de cáscara de huevo y colágeno de pollo tipo II, con vitamina C. El Colágeno Marino lleva colágeno marino tipo 1 con ácido hialurónico, coenzima Q10, vitamina C y zinc.",
+  },
+  {
+    q: "¿La Bacopa de Hivital lleva cafeína?",
+    a: "Sí, 50 mg por cápsula, junto con bacopa y L-tirosina. Si eres sensible a la cafeína, tenlo en cuenta.",
+  },
+  {
+    q: "¿Puedo combinar varios complementos Hivital?",
+    a: "A veces sí, pero conviene no duplicar ingredientes y revisar la medicación. Empieza por un objetivo y pregúntanos.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+  {
+    q: "¿Los complementos Hivital son medicamentos?",
+    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un tratamiento médico.",
+  },
+];
+
+const chips = [
+  { href: "#descanso", label: "Descanso" },
+  { href: "#energia", label: "Energía" },
+  { href: "#metabolismo", label: "Metabolismo" },
+  { href: "#colesterol", label: "Colesterol" },
+  { href: "#articulaciones", label: "Articulaciones" },
+  { href: "#vitaminas", label: "Vitaminas" },
+  { href: "#digestion", label: "Digestión" },
+  { href: "#deporte", label: "Deporte" },
+  { href: "#mujer", label: "Mujer" },
+  { href: "#antioxidantes", label: "Antioxidantes" },
+];
+---
+
+<BaseLayout
+  title="Hivital: qué complemento elegir según tu objetivo | Farmacia Reig Canarias"
+  description="Guía de los complementos Hivital de Farmacia Reig según tu objetivo: descanso, estrés, energía, metabolismo, colesterol, articulaciones, colágeno, vitaminas y digestión. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
+  path="/hivital-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Hivital", path: "/hivital-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Guía de complementos Hivital en Canarias: cómo elegir cada uno según tu objetivo",
+    dateModified: "2026-12-23",
+  }}
+  items={hivitalAllProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero brand-guide">
+    <span class="kicker">Complementos · Solo Canarias</span>
+    <h1>Guía de complementos Hivital en Canarias: cómo elegir cada uno según tu objetivo</h1>
+    <p class="lead">
+      Empieza por lo que buscas y mira las fichas de ese objetivo, con la pauta de cada envase.
+    </p>
+    <ObjectiveChips items={chips} />
+
+    <section class="guide-section" id="descanso">
+      <h2>Descanso y sistema nervioso</h2>
+      <p>Para dormir mejor, el magnesio de la cena o el estrés del día. Si tomas antidepresivos, consúltanos.</p>
+      <ProductCards products={hivitalDescanso} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalDescansoOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="energia">
+      <h2>Energía y concentración</h2>
+      <p>Para el cansancio, las vitaminas del grupo B o la concentración. La Bacopa lleva cafeína.</p>
+      <ProductCards products={hivitalEnergia} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalEnergiaOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="metabolismo">
+      <h2>Metabolismo</h2>
+      <p>Para el metabolismo, empezando por la berberina con una comida. Si tomas medicación, consulta antes.</p>
+      <ProductCards products={hivitalMetabolismo} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalMetabolismoOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="colesterol">
+      <h2>Colesterol y corazón</h2>
+      <p>Para el colesterol o el omega 3. La levadura roja de arroz nunca va junto a medicación para el colesterol.</p>
+      <ProductCards products={hivitalColesterol} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalColesterolOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="articulaciones">
+      <h2>Articulaciones y colágeno</h2>
+      <p>Para articulaciones, piel o huesos. El Multi Colágeno lleva huevo; el Colágeno Marino, pescado.</p>
+      <ProductCards products={hivitalArticulaciones} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalHuesosOtras} campaign="hivital" guide="hivital" />
+        <p>
+          Si buscas orientación sobre alimentación y vitamina D en personas mayores, consulta la guía de
+          <a href="/nutricion-personas-mayores-canarias/">nutrición para personas mayores</a>.
+        </p>
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="vitaminas">
+      <h2>Vitaminas y minerales</h2>
+      <p>Para vitamina D o hierro. Ajusta la vitamina D con el médico o el farmacéutico.</p>
+      <ProductCards products={hivitalVitaminas} campaign="hivital" guide="hivital" />
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalVitaminasOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="digestion">
+      <h2>Digestión y defensas</h2>
+      <p>Para la microbiota o el confort digestivo. El probiótico se toma preferiblemente en ayunas.</p>
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalDigestionOtras} campaign="hivital" guide="hivital" />
+        <p>
+          Si buscas otras cepas o formatos, consulta la guía de
+          <a href="/probioticos-farmacia-canarias/">probióticos de farmacia</a>.
+        </p>
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="deporte">
+      <h2>Deporte</h2>
+      <p>Para el entrenamiento, con creatina en polvo. 3 g al día disueltos en 250 ml de líquido.</p>
+      <CompactProductList products={hivitalDeporteOtras} campaign="hivital" guide="hivital" />
+    </section>
+
+    <section class="guide-section" id="mujer">
+      <h2>Mujer y salud masculina</h2>
+      <p>Para menopausia, aceite de onagra o salud masculina. Consulta si sigues algún tratamiento.</p>
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalMujerOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <section class="guide-section" id="antioxidantes">
+      <h2>Antioxidantes</h2>
+      <p>Para un aporte antioxidante diario, con una comida.</p>
+      <GuideFold title="Ver más referencias de Hivital para este objetivo">
+        <CompactProductList products={hivitalAntioxidantesOtras} campaign="hivital" guide="hivital" />
+      </GuideFold>
+    </section>
+
+    <div class="guide-folds">
+      <GuideFold title="Combinaciones que conviene revisar">
+        <ul class="clean">
+          <li><strong>Un objetivo, un complemento principal.</strong> Si juntas varios botes, revisa que no repitas magnesio, zinc o vitamina D.</li>
+          <li><strong>Levadura roja de arroz:</strong> no se combina con medicación para el colesterol ni con otros productos de levadura roja de arroz. No consumir más de 3 mg de monacolinas al día. No recomendada en embarazo, lactancia, menores de 18 años ni mayores de 70.</li>
+          <li><strong>Cafeína:</strong> la Bacopa Monnieri lleva 50 mg de cafeína por cápsula.</li>
+          <li><strong>Anticoagulantes:</strong> precaución con el Omega 3 y con el Ginkgo Biloba.</li>
+          <li><strong>Antidepresivos:</strong> Melatonina Complex, Rhodiola y Ginkgo no se recomiendan con tratamiento antidepresivo.</li>
+          <li><strong>Hierro:</strong> separar de café, té, calcio y magnesio.</li>
+          <li>Melatonina Complex: no recomendada en embarazo, lactancia ni menores de 18 años.</li>
+          <li>Ashwagandha: consultar al médico en embarazo, lactancia o con medicación crónica.</li>
+        </ul>
+        <p>
+          Si buscas otras fórmulas, consulta las guías de
+          <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a>,
+          <a href="/kobho-labs-canarias/">Kobho Labs</a>
+          y <a href="/nutralie-canarias/">Nutralie</a>.
+        </p>
+      </GuideFold>
+      <GuideFold title="Embarazo, lactancia y medicación">
+        <p>
+          Si tomas medicación, estás embarazada o en periodo de lactancia, pregunta antes al farmacéutico de Farmacia Reig.
+          El farmacéutico te ayuda a elegir y a no duplicar ingredientes.
+        </p>
+      </GuideFold>
+      <GuideFold title="Pautas de toma de las fichas principales">
+        <ul class="clean">
+          <li>Melatonina Complex: 1 cápsula 30 minutos antes de dormir. 1 mg de melatonina, 5-HTP y extractos vegetales.</li>
+          <li>Magnesio Bisglicinato: 2 cápsulas al día con la cena. 350 mg de magnesio por dosis.</li>
+          <li>L-Glicina: 3 g al día en líquido frío, sin edulcorantes.</li>
+          <li>Ashwagandha: 1 cápsula al día. Extracto 15:1, 10 % de withanólidos.</li>
+          <li>Remolacha, NAD+ y Melena de León: 1 cápsula al día con una comida.</li>
+          <li>Vitamina B Complex: 1 cápsula al día con el desayuno.</li>
+          <li>Berberina: 2 cápsulas al día con una comida.</li>
+          <li>Levadura roja de arroz: 1 comprimido al día, preferiblemente antes de la cena.</li>
+          <li>Omega 3: 2 perlas al día con una comida. Contiene pescado.</li>
+          <li>Multi Colágeno: 3 cápsulas al día. Colágeno Marino: 2 cápsulas al día. Cúrcuma: 1 cápsula, preferiblemente en ayunas.</li>
+          <li>Vitamina D3: 1 cápsula al día si hay déficit y 1 cada 5 días como mantenimiento, según ficha.</li>
+          <li>Hierro: 1 cápsula al día con una comida.</li>
+        </ul>
+      </GuideFold>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un complemento Hivital")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+    <p>
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no deben utilizarse como sustituto de una dieta variada y equilibrada ni de un estilo de vida saludable.
+      No superes la dosis diaria recomendada. Mantén los envases fuera del alcance de los niños.
+      Si estás embarazada, en lactancia, tomas medicación o tienes una enfermedad diagnosticada, consulta a tu médico o farmacéutico antes de empezar.
+      En esta página no se anuncian medicamentos sujetos a prescripción.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

@@ -531,6 +531,156 @@ body.has-cookie-banner .page-hero { padding-top: 28px; }
 ol.steps, ul.clean { padding-left: 1.2rem; }
 ol.steps li, ul.clean li { margin: 0.4rem 0; }
 
+.objective-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 28px;
+}
+.objective-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+.objective-chips a:hover,
+.objective-chips a:focus-visible {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.brand-guide .lead { margin-bottom: 12px; }
+.guide-section {
+  margin: 0 0 28px;
+  scroll-margin-top: calc(var(--header-offset) + 12px);
+}
+.guide-section h2 { margin-bottom: 8px; }
+.guide-section > p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  max-width: 46rem;
+}
+
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.product-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 14px;
+}
+.product-card-photo {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.product-card-body h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.product-card-body p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.product-card-note { font-size: 0.88rem !important; }
+.product-card .btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+
+.guide-fold {
+  background: #fafafc;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 12px 0;
+  padding: 2px 16px 4px;
+}
+.guide-fold summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 28px 14px 0;
+  position: relative;
+  list-style: none;
+}
+.guide-fold summary::-webkit-details-marker { display: none; }
+.guide-fold summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(45deg);
+}
+.guide-fold[open] summary::after {
+  top: 24px;
+  transform: rotate(-135deg);
+}
+.guide-fold-body { padding: 0 0 12px; }
+.guide-fold-body p,
+.guide-fold-body li { color: var(--muted); }
+.guide-folds { display: grid; gap: 10px; margin: 8px 0 18px; }
+
+.compact-products {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 10px;
+}
+.compact-products li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 18px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+.compact-products p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.compact-ficha {
+  flex: 0 0 auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .compact-products li {
+    flex-direction: column;
+  }
+  .compact-ficha { white-space: normal; }
+}
+
 .measure {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -654,6 +804,15 @@ ol.steps li, ul.clean li { margin: 0.4rem 0; }
   .lead, .hero .lead, .page-hero .lead { max-width: none; font-size: 1.08rem; }
   .card-photo { height: 168px; }
   .cta-row .btn { flex: 1 1 auto; }
+  .product-cards { grid-template-columns: 1fr; }
+  .product-card {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .product-card-photo { width: 84px; height: 84px; }
+  .product-card .btn { width: 100%; }
+  .objective-chips a { font-size: 0.86rem; padding: 8px 12px; }
   .cookie-banner { margin-top: 10px; padding: 10px 12px; }
   .cookie-banner p { font-size: 0.9rem; }
   body.has-cookie-banner .hero,
