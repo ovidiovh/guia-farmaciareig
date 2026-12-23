@@ -70,11 +70,12 @@ a:hover { color: var(--green-2); }
 .topbar a { color: #ffffff; }
 
 .site-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 10;
+  overflow: visible;
 }
 .nav {
   display: flex;
@@ -140,16 +141,69 @@ a:hover { color: var(--green-2); }
 .nav-links {
   display: flex;
   gap: 16px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
+  position: relative;
 }
-.nav-links a {
+.nav-links > a,
+.nav-dropdown summary {
   text-decoration: none;
   color: var(--ink);
   font-weight: 600;
   font-size: 0.95rem;
+  white-space: nowrap;
 }
-.nav-links a[aria-current="page"] { color: var(--green); }
+.nav-links > a[aria-current="page"],
+.nav-dropdown summary.is-current { color: var(--green); }
+.nav-dropdown { position: relative; }
+.nav-dropdown summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.nav-dropdown summary::marker { content: ""; }
+.nav-chevron {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  transition: transform 0.16s ease;
+}
+.nav-dropdown[open] .nav-chevron { transform: rotate(180deg); }
+.nav-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  min-width: 280px;
+  max-width: min(340px, calc(100vw - 32px));
+  max-height: min(70vh, 28rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(16, 15, 15, 0.1);
+  padding: 8px;
+}
+.nav-dropdown-panel a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.nav-dropdown-panel a:hover { background: var(--green-soft); color: var(--green); }
+.nav-dropdown-panel a[aria-current="page"] {
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 600;
+}
 
 .btn {
   display: inline-flex;
@@ -312,7 +366,7 @@ h3 { font-size: 1.18rem; font-weight: 600; margin: 0 0 8px; }
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
+  min-width: 640px;
 }
 th, td {
   text-align: left;
@@ -329,7 +383,6 @@ th {
   white-space: nowrap;
 }
 tr:nth-child(even) td { background: var(--bg-subtle); }
-.price { font-weight: 700; white-space: nowrap; }
 table td:last-child a { white-space: nowrap; }
 
 .faq { display: grid; gap: 10px; }
@@ -475,17 +528,64 @@ ol.steps li, ul.clean li { margin: 0.4rem 0; }
 .panel p { margin: 0 0 10px; }
 
 @media (max-width: 860px) {
-  :root { --header-offset: 118px; }
+  :root { --header-offset: 108px; }
   .wrap { width: min(var(--max), calc(100% - 28px)); }
   .grid-3, .grid-2, .footer-grid, .measure, .ship-strip ul { grid-template-columns: 1fr; }
-  .nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 0; }
-  .nav-links { gap: 8px 10px; }
-  .nav-links a { font-size: 0.88rem; }
-  .brand img { width: 108px; }
+  .nav { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 0 10px; }
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-links > a,
+  .nav-dropdown summary { font-size: 0.86rem; }
+  .nav-dropdown { position: static; }
+  .nav-dropdown-panel {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    max-height: min(58vh, 22rem);
+  }
+  .brand img { width: 96px; }
+  .brand strong { font-size: 1.02rem; }
   .brand em { display: none; }
   .mobile-cta { display: flex; }
   .site-footer { padding-bottom: 118px; }
   .table-hint { display: block; }
+  .table-wrap.product-table {
+    overflow: visible;
+    background: none;
+  }
+  .product-table table {
+    min-width: 0;
+  }
+  .product-table thead { display: none; }
+  .product-table table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+  .product-table tr {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 0 0 10px;
+    padding: 12px;
+    background: #ffffff;
+  }
+  .product-table tr:nth-child(even) td,
+  .product-table td {
+    background: transparent;
+    border: 0;
+    padding: 4px 0;
+  }
+  .product-table .product-cell { min-width: 0; }
+  .product-table .product-thumb { width: 64px; height: 64px; }
+  .product-table td:last-child { padding-top: 8px; }
+  .product-table td:last-child a { white-space: normal; }
   .table-wrap {
     background:
       linear-gradient(90deg, var(--bg-elev) 30%, rgba(255, 255, 255, 0)),
