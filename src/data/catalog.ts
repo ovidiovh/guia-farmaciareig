@@ -517,13 +517,23 @@ export const frioCalorProducts: Product[] = [
     use: "Roll-on de efecto calor para masaje muscular. Aplicador de bola, 50 ml.",
   },
   {
-    name: "Fisiocrem Spray Active Ice 150 Ml",
-    url: "https://farmaciareig.net/es-es/product/fisiocrem-spray-active-ice-150-ml",
-    use: "Spray de efecto frío. Formato 150 ml para aplicación localizada.",
+    name: "Physiorelax Polar Spray Efecto Frío 150 ml",
+    url: "https://farmaciareig.net/es-es/product/physiorelax-polar-spray-efecto-frio-150-ml",
+    use: "Spray de masaje con efecto frío. Formato 150 ml para aplicación localizada.",
   },
   {
-    name: "Fisiocrem Crema 60 Ml",
-    url: "https://farmaciareig.net/es-es/product/fisiocrem-crema-60-ml",
-    use: "Crema de masaje Fisiocrem, 60 ml. Complemento de formato tópico.",
+    name: "Physiorelax Polar Crema Efecto Frío 75 ml",
+    url: "https://farmaciareig.net/es-es/product/physiorelax-polar-crema-efecto-frio-75-ml",
+    use: "Crema de masaje con efecto frío. Tubo de 75 ml.",
+  },
+  {
+    name: "Physiorelax Ultra Heat Calor 75 ml",
+    url: "https://farmaciareig.net/es-es/product/physiorelax-ultra-heat-calor-75-ml",
+    use: "Crema de masaje con efecto calor. Tubo de 75 ml.",
+  },
+  {
+    name: "Physiorelax Forte Plus Crema de Masaje 250 ml",
+    url: "https://farmaciareig.net/es-es/product/physiorelax-forte-plus-crema-de-masaje-250-ml",
+    use: "Crema de masaje para preparación y recuperación muscular. Formato 250 ml.",
   },
 ];
