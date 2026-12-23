@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { munequerasProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué muñequera se usa por la noche?",
+    a: "Las de férula pensadas para el descanso nocturno, que mantienen la muñeca en posición de reposo. Un ejemplo es la 3M Futuro Muñequera Ferula Soporte Nocturno.",
+  },
+  {
+    q: "¿Tengo que elegir mano derecha o izquierda?",
+    a: "En muchas férulas, sí. Compruébalo en la ficha antes de comprar. Hay modelos de mano derecha y de mano izquierda, y no son intercambiables.",
+  },
+  {
+    q: "¿Qué es una muñequera para rizartrosis?",
+    a: "Es una órtesis que estabiliza la base del pulgar, en la articulación trapeciometacarpiana. En Farmacia Reig están, entre otras, Orliman Manutec Fix Rizart Plus y Farmalastic Innova artrosis pulgar.",
+  },
+  {
+    q: "¿Puedo usar una muñequera elástica para hacer deporte?",
+    a: "Sí. Las elásticas graduables, como Orliman Sport OS6261, están pensadas para sujeción ligera y compresión ajustable en deporte o molestias leves.",
+  },
+  {
+    q: "¿Me ayudáis a elegir en la farmacia?",
+    a: "Sí. En la sección de ortopedia de Farmacia Reig te orienta el farmacéutico o el técnico ortopeda. WhatsApp 697 819 766, teléfono 928 122 044, o en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Tipos de muñequeras y cuándo usar cada una | Farmacia Reig Canarias"
+  description="Muñequera elástica, con férula palmar, nocturna, con pulgar o para rizartrosis: para qué sirve cada tipo, cómo elegir mano y talla. Farmacia Reig, Vecindario."
+  path="/tipos-de-munequeras-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Tipos de muñequeras", path: "/tipos-de-munequeras-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Tipos de muñequeras en Canarias: para qué se usa cada una, mano y talla",
+    dateModified: "2026-12-23",
+  }}
+  items={munequerasProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Tipos de muñequeras en Canarias: para qué se usa cada una, mano y talla</h1>
+    <p class="lead">
+      Una muñequera elástica no inmoviliza igual que una férula, y muchas férulas se venden por lado.
+      Te explicamos los tipos de Farmacia Reig según lo que describe cada ficha, sin indicar un tratamiento concreto.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Elástica: sujeción ligera. Metacarpiana: cubre muñeca y parte de la mano. Férula palmar: limita flexión y extensión.
+      Nocturna: mantiene la muñeca en reposo. Con pulgar: inmoviliza también el pulgar. Férula de pulgar: deja libre el resto de la mano.
+      Rizartrosis: estabiliza la base del pulgar. En muchas férulas hay que elegir mano derecha o izquierda.
+    </div>
+
+    <h2>Qué tipo de muñequera según su ficha</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Para qué se usa habitualmente</th>
+            <th>Ejemplo</th>
+            <th>Mano y talla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Elástica graduable</td>
+            <td>Sujeción ligera y compresión ajustable para deporte o molestias leves.</td>
+            <td>Orliman Sport OS6261</td>
+            <td>Talla única.</td>
+          </tr>
+          <tr>
+            <td>Metacarpiana elástica</td>
+            <td>Cubre muñeca y parte de la mano.</td>
+            <td>Prim Aqtivo Skin P704</td>
+            <td>Talla según la ficha.</td>
+          </tr>
+          <tr>
+            <td>Férula palmar</td>
+            <td>Limita el movimiento de flexión y extensión de la muñeca.</td>
+            <td>Orliman MF-D60</td>
+            <td>Hay que elegir mano y talla.</td>
+          </tr>
+          <tr>
+            <td>Férula nocturna</td>
+            <td>Mantiene la muñeca en posición de reposo durante la noche.</td>
+            <td>3M Futuro soporte nocturno</td>
+            <td>Talla única.</td>
+          </tr>
+          <tr>
+            <td>Férula palmar y de pulgar</td>
+            <td>Inmoviliza también el pulgar.</td>
+            <td>Orliman MFP-D80</td>
+            <td>Hay que elegir mano y talla.</td>
+          </tr>
+          <tr>
+            <td>Férula de pulgar</td>
+            <td>Sujeta el pulgar y deja libre el resto de la mano.</td>
+            <td>Essencial C800</td>
+            <td>Hay que elegir mano y talla.</td>
+          </tr>
+          <tr>
+            <td>Órtesis para rizartrosis</td>
+            <td>Estabiliza la articulación de la base del pulgar.</td>
+            <td>Orliman Manutec Fix Rizart Plus; Farmalastic Innova</td>
+            <td>Hay que elegir mano y talla.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Mano derecha o izquierda y talla</h2>
+    <p>
+      Muchas férulas se venden por lado. Revisa en la ficha si el modelo es de mano derecha o izquierda y mide según las instrucciones del fabricante.
+      Si dudas, lleva la medida o la mano a Farmacia Reig, o envía una foto y la medida por WhatsApp.
+      El farmacéutico o el técnico ortopeda te ayuda a no pedir el lado contrario.
+    </p>
+
+    <h2>Muñequeras de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas y lados en el catálogo.
+      La ortopedia es solo de venta. Si también buscas rodillera o frío y calor, consulta las guías de
+      <a href="/tipos-de-rodilleras-canarias/">rodilleras</a> y de
+      <a href="/frio-o-calor-dolor-muscular-canarias/">frío o calor</a>.
+    </p>
+    <ProductTable products={munequerasProducts} campaign="munequeras" guide="munequeras" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda o del farmacéutico para elegir una muñequera")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las muñequeras y férulas son productos sanitarios de ortopedia, solo de venta.
+      Esta guía describe para qué se usa cada tipo según su ficha. No diagnostica ni indica qué órtesis corresponde a una lesión concreta.
+      Consulta con tu médico, el farmacéutico o el técnico ortopeda.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { rodillerasProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué diferencia hay entre una rodillera elástica y una con flejes?",
+    a: "La elástica da sujeción suave y calor para molestias leves y actividad diaria. Los flejes añaden estabilidad lateral.",
+  },
+  {
+    q: "¿Qué es el rodete rotuliano?",
+    a: "Es un anillo que rodea la rótula para ayudarla a mantenerse centrada. Aparece, por ejemplo, en la Rodillera Prim Neoprair NP133 con rodete.",
+  },
+  {
+    q: "¿Cuándo se usa una rodillera articulada?",
+    a: "Cuando se necesita más control lateral, normalmente tras una lesión y por indicación del profesional. Un ejemplo es la Rodillera Prim Airtex T141 con articulación policéntrica.",
+  },
+  {
+    q: "¿Cómo sé mi talla de rodillera?",
+    a: "Mide el perímetro de la rodilla y consulta la tabla de la ficha. La 3M Futuro Comfort Fit es de talla única ajustable para un perímetro de 27,9 a 55,9 cm. Si dudas, el técnico ortopeda puede medirte en Farmacia Reig.",
+  },
+  {
+    q: "¿Puedo llevar rodillera con calor?",
+    a: "Sí, muchas rodilleras se usan en el día a día con el clima de Canarias. Si notas irritación o la rodilla se hincha, quítatela y consulta.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Tipos de rodilleras ortopédicas y cuándo usar cada una | Farmacia Reig Canarias"
+  description="Rodillera elástica, con rodete rotuliano, con flejes, articulada, postoperatoria o banda rotuliana: para qué sirve cada tipo y cómo elegir la talla. Farmacia Reig, Vecindario."
+  path="/tipos-de-rodilleras-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Tipos de rodilleras", path: "/tipos-de-rodilleras-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Tipos de rodilleras en Canarias: para qué se usa cada una y cómo elegir la talla",
+    dateModified: "2026-12-23",
+  }}
+  items={rodillerasProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Tipos de rodilleras en Canarias: para qué se usa cada una y cómo elegir la talla</h1>
+    <p class="lead">
+      No todas las rodilleras hacen lo mismo. Una elástica no sustituye a una articulada, y una postoperatoria no se elige por cuenta propia.
+      Aquí tienes los tipos que encontrarás en Farmacia Reig, según lo que describe cada ficha.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Elástica: sujeción suave. Con rodete: ayuda a centrar la rótula. Con flejes: más estabilidad lateral.
+      Articulada: control mediolateral. Postoperatoria ROM: limita o regula la flexión, siempre por indicación médica.
+      Banda rotuliana: presión sobre el tendón rotuliano.
+      Esta guía describe cada tipo. No diagnostica ni indica qué rodillera corresponde a una lesión concreta.
+    </div>
+
+    <h2>Qué tipo de rodillera según su ficha</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Para qué se usa habitualmente</th>
+            <th>Ejemplo</th>
+            <th>Cómo se talla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Elástica</td>
+            <td>Sujeción suave y calor para molestias leves y actividad diaria.</td>
+            <td>Prim Aqtivo Skin</td>
+            <td>Talla según perímetro de rodilla de la ficha.</td>
+          </tr>
+          <tr>
+            <td>Neopreno con rodete</td>
+            <td>Estabiliza y centra la rótula.</td>
+            <td>Prim Neoprair NP133 con rodete</td>
+            <td>Talla según perímetro de rodilla.</td>
+          </tr>
+          <tr>
+            <td>Rodete y flejes</td>
+            <td>Añade estabilidad lateral al centrado de la rótula.</td>
+            <td>Prim Neoprair NP133 rodete y flejes</td>
+            <td>Talla según perímetro de rodilla.</td>
+          </tr>
+          <tr>
+            <td>Estabilizadora ajustable</td>
+            <td>Sujeción firme con correas.</td>
+            <td>3M Futuro Comfort Fit</td>
+            <td>Talla única, perímetro 27,9–55,9 cm.</td>
+          </tr>
+          <tr>
+            <td>Flejes y cinchas</td>
+            <td>Estabiliza sin bloquear el movimiento.</td>
+            <td>Prim NP136</td>
+            <td>Talla según perímetro de rodilla.</td>
+          </tr>
+          <tr>
+            <td>Articulada</td>
+            <td>Control mediolateral, habitualmente tras una lesión.</td>
+            <td>Prim Airtex T141</td>
+            <td>Talla según perímetro de rodilla.</td>
+          </tr>
+          <tr>
+            <td>Postoperatoria ROM</td>
+            <td>Limita o regula el grado de flexión tras cirugía o traumatismo.</td>
+            <td>Prim ROM E-sense RS-3000</td>
+            <td>Talla única. Uso por indicación médica.</td>
+          </tr>
+          <tr>
+            <td>Banda rotuliana</td>
+            <td>Presión sobre el tendón rotuliano.</td>
+            <td>Farmalastic Advance Fix</td>
+            <td>Talla única.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo elegir la talla</h2>
+    <p>
+      Mide el perímetro de la rodilla siguiendo las instrucciones de cada ficha.
+      Una talla demasiado justa marca y una demasiado holgada no sujeta.
+      Si no estás seguro, el farmacéutico o el técnico ortopeda puede medirte en C. Guatiza, 10, Vecindario, o revisar la medida por WhatsApp al 697 819 766.
+    </p>
+
+    <h2>Rodilleras de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas en el catálogo.
+      La ortopedia es solo de venta. Si también te interesa la muñeca o el frío y el calor, consulta las guías de
+      <a href="/tipos-de-munequeras-canarias/">muñequeras</a> y de
+      <a href="/frio-o-calor-dolor-muscular-canarias/">frío o calor</a>.
+    </p>
+    <ProductTable products={rodillerasProducts} campaign="rodilleras" guide="rodilleras" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda o del farmacéutico para elegir una rodillera")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las rodilleras son productos sanitarios de ortopedia, solo de venta.
+      Esta guía describe para qué se usa cada tipo según su ficha. No diagnostica ni indica qué rodillera corresponde a una lesión concreta.
+      Consulta con tu médico, el farmacéutico o el técnico ortopeda.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>
