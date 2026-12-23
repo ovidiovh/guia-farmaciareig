@@ -1,0 +1,345 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  arturoAlbaFirmeza,
+  arturoAlbaLimpieza,
+  arturoAlbaManchas,
+  arturoAlbaProducts,
+  arturoAlbaReactivas,
+  arturoAlbaRenovacion,
+  arturoAlbaSolar,
+  arturoAlbaZonas,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Por dónde empiezo una rutina de Arturo Alba?",
+    a: "Por una buena limpieza y un objetivo principal. Añade un solo tratamiento nuevo cada vez y termina siempre con protección solar por el día.",
+  },
+  {
+    q: "¿Puedo usar a la vez la Fórmula Renovadora, la Solución Exfoliante Química y productos con retinol?",
+    a: "No conviene acumularlos la misma noche. La ficha de la Solución Exfoliante Química recomienda usarla en los días de descanso de otros renovadores como el retinol.",
+  },
+  {
+    q: "¿Qué Arturo Alba elijo para las manchas?",
+    a: "El Despigmentante Alta Potencia está pensado para manchas y tono irregular; por la mañana, el Antioxidante SOD-Ferúlico aporta luminosidad, y el Íride ayuda a unificar el tono con un acabado de color. El protector solar diario es imprescindible.",
+  },
+  {
+    q: "¿Qué uso si tengo rojeces o la piel reactiva?",
+    a: "La Solución Reguladora-AR está pensada para pieles sensibles, reactivas, con cuperosis y rojeces, y la Bruma Fitoactiva Calmante alivia la piel irritada. Si las rojeces persisten, consulta a tu médico.",
+  },
+  {
+    q: "¿Puedo usar Arturo Alba en el embarazo?",
+    a: "Depende del producto. El Despigmentante Alta Potencia no se recomienda en embarazo ni lactancia porque lleva retinol, y la Fórmula Renovadora pide precaución. Consulta con tu médico o con nuestro farmacéutico.",
+  },
+  {
+    q: "¿Cómo cuido el cuello y el escote?",
+    a: "Con la Fórmula Cuello y Escote, mañana y noche, y por la noche el Parche de Silicona Escote, que se coloca cuando la crema se ha absorbido.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Arturo Alba: cómo elegir tu rutina según tu piel | Farmacia Reig Canarias"
+  description="Guía para elegir los tratamientos de Arturo Alba según lo que necesita tu piel: limpieza, manchas y luminosidad, renovación, firmeza, rojeces, contorno de ojos, cuello y escote, y protección solar. Te asesoramos en Farmacia Reig, Vecindario."
+  path="/arturo-alba-rutina-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Arturo Alba", path: "/arturo-alba-rutina-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Guía de Arturo Alba en Canarias: cómo elegir tu rutina según tu piel",
+    dateModified: "2026-12-23",
+  }}
+  items={arturoAlbaProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Dermocosmética · Solo Canarias</span>
+    <h1>Guía de Arturo Alba en Canarias: cómo elegir tu rutina según tu piel</h1>
+    <p class="lead">
+      La gama de Arturo Alba tiene muchas fórmulas y cada una tiene su papel: limpiar, renovar, tratar manchas, reforzar la barrera, calmar rojeces o cuidar zonas concretas como el contorno de ojos o el escote.
+      Lo habitual es querer usar varias a la vez y acabar irritando la piel.
+    </p>
+    <p class="lead">
+      Aquí tienes los productos de Arturo Alba de Farmacia Reig ordenados según lo que buscas para tu piel, con el orden de uso que indica cada ficha.
+      Si tienes dudas sobre qué combinar, o estás embarazada o en periodo de lactancia, pregúntanos: el farmacéutico de Farmacia Reig te ayuda a montar una rutina sencilla.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Limpieza: Manteca de Primera Limpieza por la noche y Limpiadora Espumosa Recupera como segundo paso.
+      Renovación e imperfecciones: Fórmula Renovadora por la noche, Loción Ácida Exfoliante Global, y el sistema semanal de Paté Exfoliante Físico + Solución Exfoliante Química. Mascarilla Normo-Correctora para piel mixta o grasa.
+      Manchas y luminosidad: Despigmentante Alta Potencia (lleva retinol, solo de noche), Antioxidante y Luminosidad SOD-Ferúlico por la mañana, Íride para unificar el tono con color.
+      Firmeza y función barrera: Firmeza y Luminosidad DMAE-Ursólico, Infusión Absoluta Exo-Peptídica, crema Hidratante Regenerante Hidrolipídica y bálsamo Rapsodia.
+      Piel reactiva y rojeces: Solución Reguladora-AR en ampollas y Bruma Fitoactiva Calmante.
+      Zonas concretas: Contorno de Ojos 360, Pomada Fortalecedora de Pestañas y Cejas, Fórmula Cuello y Escote y Parche de Silicona Escote.
+      Protección solar: Barra Solar Triple Acción SPF 50+, cada día y para reaplicar.
+    </div>
+
+    <h2>Limpieza: la doble limpieza</h2>
+    <p>
+      Por la noche, la ficha de la manteca describe una doble limpieza.
+      Primero, la <strong>Manteca de Primera Limpieza y Desmaquillante</strong>, sobre la piel seca, para retirar maquillaje (incluso de ojos), exceso de sebo y restos de filtro solar.
+      Es una manteca fundente y autoemulsionante, con extracto de yacón, FOS prebióticos, ésteres de jojoba, ceras, resina de pimetón y manteca de karité. Se emulsiona con agua.
+      Después, el segundo paso al agua con la <strong>Limpiadora Espumosa Recupera</strong>, un bálsamo dermolimpiador espumoso pensado para pieles sensibles e intolerantes, con niacinamida, prebióticos de yacón, alantoína y ectoína.       Se puede usar de día y/o de noche.
+    </p>
+
+    <h2>Renovación e imperfecciones</h2>
+    <p>
+      La <strong>Fórmula Renovadora Envejecimiento e Imperfecciones</strong> es un sérum de noche con AHA (glicólico, málico y tartárico) y ácido salicílico, además de ácido dioico, urea, niacinamida, cafeína y centella.
+      Se aplican 4 gotas por la noche. La ficha avisa de que es normal un ligero enrojecimiento al principio y recomienda protección solar SPF 50 de día.
+      En el embarazo, indica precaución: solo 1–2 noches por semana.
+    </p>
+    <p>
+      La <strong>Loción Ácida Exfoliante Global</strong> combina cinco ácidos suaves, niacinamida, extractos vegetales y azufre fluido, para impurezas, poros visibles y puntos negros.
+      Se aplica tras la limpieza, en caso de necesidad.
+    </p>
+    <p>
+      Para una exfoliación más profunda, una vez por semana, está el sistema de noche:
+      el <strong>Paté Exfoliante Físico</strong> (partículas de 300 y 500 micras; el pack incluye 2 ampollas de solución química) como paso 1,
+      y la <strong>Solución Exfoliante Química</strong> (AHA libres al 17 %, ácido salicílico y tranexámico).
+      De esta última se usa 1 ampolla en cara, cuello y escote, de 1 a 3 veces por semana, en los días de descanso de otros renovadores como el retinol.
+    </p>
+    <p>
+      La <strong>Mascarilla Normo-Correctora</strong> lleva arcillas caolín y hectorita, niacinamida, tranexámico, cafeína y hongo agárico blanco.
+      Está pensada para piel mixta, grasa o con tendencia acneica: 20 minutos en el rostro o 10 minutos en el contorno de ojos.
+    </p>
+
+    <h2>Manchas y luminosidad</h2>
+    <p>
+      El <strong>Despigmentante Alta Potencia</strong> combina ácido tranexámico, retinol 0,15 %, niacinamida, arbutina y vitamina C estabilizada, junto con pycnogenol, ácido azelaico, ácido tióctico, regaliz y centella.
+      Se aplican 4 gotas por la noche. No debe usarse en embarazo ni lactancia.
+    </p>
+    <p>
+      El <strong>Antioxidante y Luminosidad SOD-Ferúlico</strong> lleva SOD, ácido ferúlico, lúcuma y ácido cítrico.
+      Se aplican 4 gotas por la mañana, antes de la protección solar.
+    </p>
+    <p>
+      El <strong>Íride Tono Radiante y Luminosidad</strong> es un cremigel con pigmentos minerales que se adaptan al tono, con karité, cuatro tipos de ácido hialurónico, lúcuma, agárico blanco y colágeno soluble.
+      Se usa de día, después de los sérums y del protector solar.
+    </p>
+
+    <h2>Firmeza y función barrera</h2>
+    <p>
+      El sérum <strong>Firmeza y Luminosidad DMAE-Ursólico</strong> lleva DMAE, ácido ursólico, silicio orgánico, centella, ácido hialurónico y péptidos tensores.
+      Se aplican 4 gotas. Por la noche, se alterna con los retexturizantes y se termina con una crema barrera. Por la mañana, puede usarse solo o después del antioxidante.
+    </p>
+    <p>
+      La <strong>Infusión Absoluta Exo-Peptídica</strong> combina exosomas y tres péptidos biomiméticos (incluye acetil hexapéptido-8), con niacinamida, centella, gluconolactona y ácido salicílico.
+      Es el primer paso del tratamiento: 4–6 gotas, mañana y/o noche.
+    </p>
+    <p>
+      La crema <strong>Hidratante Regenerante Hidrolipídica</strong> lleva polinucleótidos, ceramidas NP, omega 3, 6 y 9, niacinamida y ácido hialurónico.
+      Sirve para restaurar la barrera, sola o después de los sérums, mañana y/o noche.
+    </p>
+    <p>
+      El bálsamo <strong>Rapsodia Alta Recuperación</strong> es nutritivo, con factores de crecimiento GM-CSF, mantecas de mango y karité, aceites de rosa mosqueta, argán, marula y camelina, y vitamina E.
+      Se aplica de noche, después del retinoide, según la ficha.
+    </p>
+
+    <h2>Piel reactiva y rojeces</h2>
+    <p>
+      La <strong>Solución Reguladora-AR</strong> son 20 ampollas de 1 ml con derivado del ácido azelaico y MSM, además de glicerina y glucósidos de rosmarinilo, cafeílo y galilo.
+      Está pensada para pieles sensibles, reactivas, con cuperosis y rojeces. Se aplica una ampolla sobre la piel limpia.
+    </p>
+    <p>
+      La <strong>Bruma Fitoactiva Calmante</strong> alivia irritaciones y enrojecimientos. Lleva ácido hialurónico hidrolizado y extractos vegetales de algodón, romero, pomelo, pepino, hamamelis, cilantro, oliva y papaya.
+      Se aplican dos pulverizaciones a 15 cm.
+    </p>
+
+    <h2>Zonas concretas: ojos, pestañas, cuello y escote</h2>
+    <p>
+      El <strong>Contorno de Ojos Alta Eficacia 360</strong> combina retinol liposomado, péptidos tensores, DMAE, ácido tranexámico, vitamina K-óxido, cafeína y karité. Se usa mañana y noche.
+      Contiene retinol: si la piel es sensible, introdúcelo poco a poco.
+    </p>
+    <p>
+      La <strong>Pomada Fortalecedora de Pestañas y Cejas</strong> lleva miristoil pentapéptido-17, glucógeno marino, ricino, DMAE y vitamina E.
+      Se aplica por la noche, en la raíz de las pestañas y en las cejas.
+    </p>
+    <p>
+      La <strong>Fórmula Cuello y Escote</strong> combina retinol, DMAE, ectoína, elastina marina y silicio orgánico. Se usa mañana y noche, con protección solar de día porque lleva retinol.
+      El <strong>Parche de Silicona Escote</strong> es de silicona de grado médico y reutilizable unos 3 meses.       Se coloca por la noche, después de la Fórmula Cuello y Escote, y puede dejarse toda la noche o una hora.
+    </p>
+
+    <h2>Protección solar</h2>
+    <p>
+      La <strong>Barra Solar Triple Acción Acabado Zero SPF 50+</strong> es un stick SPF 50+ PA++++, de acabado invisible, resistente al agua y al sudor, con vitamina E, bisabolol, centella y ácido hialurónico.
+      Sirve para el día y para reaplicar, incluso sobre el maquillaje. Es el cierre de cualquier rutina con renovadores.
+      En Canarias, esa protección diaria importa todavía más si usas ácidos o retinol.
+    </p>
+
+    <h2>Cómo combinar los activos con cabeza</h2>
+    <ul class="clean">
+      <li><strong>Orden básico:</strong> limpieza → sérum o tratamiento → crema → protector solar de día. La Infusión Absoluta y el SOD-Ferúlico se aplican como primer paso del tratamiento; el DMAE-Ursólico va por la mañana solo o después del antioxidante.</li>
+      <li><strong>No acumular renovadores la misma noche:</strong> la Solución Exfoliante Química se usa en los días de descanso de otros renovadores como el retinol. El DMAE-Ursólico se alterna por la noche con los retexturizantes.</li>
+      <li><strong>Después de renovar, reparar:</strong> la crema Hidratante Regenerante y el bálsamo Rapsodia se aplican solos o tras los sérums retexturizantes; Rapsodia, después del retinoide.</li>
+      <li><strong>Protector solar todos los días</strong> si usas renovadores: lo indican las fichas de la Fórmula Renovadora, la Infusión Absoluta y la Fórmula Cuello y Escote.</li>
+      <li><strong>Introduce poco a poco</strong> los productos con retinol o ácidos; si aparece irritación, espacia el uso. Lo dicen las fichas del Despigmentante y de la Fórmula Renovadora.</li>
+      <li><strong>Embarazo y lactancia:</strong> según las fichas, el Despigmentante Alta Potencia no debe usarse en embarazo ni lactancia por su contenido en retinol; la Fórmula Renovadora indica precaución en el embarazo (solo 1–2 noches por semana); el Contorno de Ojos 360 no se indica como apto en embarazo. En caso de duda, consulta al médico o al farmacéutico.</li>
+    </ul>
+
+    <h2>Qué buscas y qué elegir</h2>
+    <div class="table-wrap summary-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Qué buscas</th>
+            <th>Producto Arturo Alba</th>
+            <th>Cuándo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desmaquillar y primera limpieza</td>
+            <td>Manteca de Primera Limpieza</td>
+            <td>Noche</td>
+          </tr>
+          <tr>
+            <td>Limpieza suave para piel sensible</td>
+            <td>Limpiadora Espumosa Recupera</td>
+            <td>Día y/o noche</td>
+          </tr>
+          <tr>
+            <td>Renovar la piel e imperfecciones</td>
+            <td>Fórmula Renovadora</td>
+            <td>Noche</td>
+          </tr>
+          <tr>
+            <td>Poros, puntos negros, piel apagada</td>
+            <td>Loción Ácida Exfoliante Global</td>
+            <td>Tras la limpieza, si hace falta</td>
+          </tr>
+          <tr>
+            <td>Exfoliación profunda semanal</td>
+            <td>Paté Exfoliante Físico + Solución Exfoliante Química</td>
+            <td>1–3 veces por semana</td>
+          </tr>
+          <tr>
+            <td>Piel mixta o grasa</td>
+            <td>Mascarilla Normo-Correctora</td>
+            <td>Mascarilla</td>
+          </tr>
+          <tr>
+            <td>Manchas</td>
+            <td>Despigmentante Alta Potencia</td>
+            <td>Noche</td>
+          </tr>
+          <tr>
+            <td>Luminosidad y antioxidante</td>
+            <td>Antioxidante SOD-Ferúlico</td>
+            <td>Mañana</td>
+          </tr>
+          <tr>
+            <td>Unificar el tono con color</td>
+            <td>Íride</td>
+            <td>Día</td>
+          </tr>
+          <tr>
+            <td>Firmeza</td>
+            <td>DMAE-Ursólico</td>
+            <td>Mañana y/o noche</td>
+          </tr>
+          <tr>
+            <td>Piel madura o con signos de fatiga</td>
+            <td>Infusión Absoluta Exo-Peptídica</td>
+            <td>Mañana y/o noche</td>
+          </tr>
+          <tr>
+            <td>Barrera cutánea, piel sensible</td>
+            <td>Hidratante Regenerante Hidrolipídica</td>
+            <td>Mañana y/o noche</td>
+          </tr>
+          <tr>
+            <td>Piel muy seca o agredida</td>
+            <td>Rapsodia</td>
+            <td>Noche</td>
+          </tr>
+          <tr>
+            <td>Rojeces, cuperosis</td>
+            <td>Solución Reguladora-AR</td>
+            <td>Según ficha</td>
+          </tr>
+          <tr>
+            <td>Piel irritada</td>
+            <td>Bruma Fitoactiva Calmante</td>
+            <td>Cuando haga falta</td>
+          </tr>
+          <tr>
+            <td>Contorno de ojos</td>
+            <td>Contorno de Ojos 360</td>
+            <td>Mañana y noche</td>
+          </tr>
+          <tr>
+            <td>Pestañas y cejas</td>
+            <td>Pomada Fortalecedora</td>
+            <td>Noche</td>
+          </tr>
+          <tr>
+            <td>Cuello y escote</td>
+            <td>Fórmula Cuello y Escote + Parche de Silicona</td>
+            <td>Mañana y noche / noche</td>
+          </tr>
+          <tr>
+            <td>Protección solar</td>
+            <td>Barra Solar SPF 50+</td>
+            <td>Día, reaplicar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Productos Arturo Alba de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net.
+      El farmacéutico puede orientarte sobre la rutina en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+    <h3>Limpieza</h3>
+    <ProductTable products={arturoAlbaLimpieza} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Renovación e imperfecciones</h3>
+    <ProductTable products={arturoAlbaRenovacion} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Manchas y luminosidad</h3>
+    <ProductTable products={arturoAlbaManchas} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Firmeza y función barrera</h3>
+    <ProductTable products={arturoAlbaFirmeza} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Piel reactiva y rojeces</h3>
+    <ProductTable products={arturoAlbaReactivas} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Ojos, pestañas, cuello y escote</h3>
+    <ProductTable products={arturoAlbaZonas} campaign="arturo_alba" guide="arturo_alba" showFooter={false} />
+    <h3>Protección solar</h3>
+    <ProductTable products={arturoAlbaSolar} campaign="arturo_alba" guide="arturo_alba" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir una rutina de Arturo Alba")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <p class="disclaimer">
+      Este contenido es orientativo y de uso de producto. Sigue el modo de empleo de cada envase.
+      Los productos con retinol o ácidos se introducen poco a poco.
+      Si estás embarazada, en periodo de lactancia o tienes dudas sobre combinaciones, consulta a tu médico o al farmacéutico.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

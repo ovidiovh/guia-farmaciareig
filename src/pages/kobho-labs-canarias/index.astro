@@ -1,0 +1,280 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  kobhoAntioxidantes,
+  kobhoApetito,
+  kobhoDeporte,
+  kobhoDescanso,
+  kobhoDigestion,
+  kobhoMenopausia,
+  kobhoPiel,
+  kobhoProducts,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Qué Kobho elijo para dormir mejor?",
+    a: "Neuro Sleep combina melatonina, ashwagandha, triptófano, magnesio y glicina, y se toma con la cena en ciclos de 28 días. Trimagnesium aporta magnesio y puede tomarse antes de dormir. Si tomas medicación, consúltanos antes.",
+  },
+  {
+    q: "¿Qué diferencia hay entre el Pre-Post Probiótico de 60 y el de 90 cápsulas?",
+    a: "Es la misma fórmula 3 en 1 (prebiótico, probióticos y postbiótico); solo cambia el número de cápsulas. Se toman 2 cápsulas al día.",
+  },
+  {
+    q: "¿Cómo se toma el colágeno de Kobho?",
+    a: "1 vial al día, preferiblemente por la mañana, solo o diluido en agua o zumo. La ficha recomienda tomarlo de forma continuada, al menos 3–6 meses.",
+  },
+  {
+    q: "¿Qué proteína Kobho elijo?",
+    a: "Las whey aisladas son de suero de leche (vainilla, cacao o neutra). La proteína vegana es de guisante y no lleva lactosa. Todas llevan enzimas digestivas y no tienen azúcares añadidos.",
+  },
+  {
+    q: "¿Kobho GLP es un medicamento?",
+    a: "No. Es un complemento alimenticio pensado para apoyar el control del apetito. No sustituye una dieta equilibrada ni ningún tratamiento. Si tomas medicación, consulta a tu médico o farmacéutico.",
+  },
+  {
+    q: "¿Puedo combinar varios complementos Kobho?",
+    a: "A veces sí, pero conviene no duplicar ingredientes y revisar la medicación. Empieza por un objetivo y pregúntanos.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+  {
+    q: "¿Los complementos Kobho son medicamentos?",
+    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un tratamiento médico.",
+  },
+];
+---
+
+<BaseLayout
+  title="Kobho Labs: qué complemento elegir según tu objetivo | Farmacia Reig Canarias"
+  description="Guía de los complementos Kobho Labs de Farmacia Reig según tu objetivo: descanso, magnesio, digestión, piel, defensas, deporte, control del apetito y menopausia. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
+  path="/kobho-labs-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Kobho Labs", path: "/kobho-labs-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Guía de Kobho Labs en Canarias: cómo elegir cada complemento según tu objetivo",
+    dateModified: "2026-12-23",
+  }}
+  items={kobhoProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Complementos · Solo Canarias</span>
+    <h1>Guía de Kobho Labs en Canarias: cómo elegir cada complemento según tu objetivo</h1>
+    <p class="lead">
+      Kobho Labs es una marca de complementos alimenticios fabricados en España, con fórmulas pensadas para objetivos concretos: descansar mejor, cuidar la piel desde dentro, mantener la microbiota, acompañar el entrenamiento o pasar mejor la menopausia.
+    </p>
+    <p class="lead">
+      Aquí tienes los complementos Kobho Labs de Farmacia Reig ordenados por objetivo, con la pauta que indica cada envase.
+      Si tomas medicación, estás embarazada o en periodo de lactancia, pregúntanos antes de empezar: el farmacéutico de Farmacia Reig te ayuda a elegir.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Descanso: Neuro Sleep (1 cápsula + 1 vial con la cena, ciclos de 28 días).
+      Magnesio: Trimagnesium (3 cápsulas al día, en el desayuno o antes de dormir).
+      Digestión y microbiota: Pre-Post Probiótico, en 60 o 90 cápsulas.
+      Piel desde dentro: Colágeno + Ácido Hialurónico en viales.
+      Antioxidantes y defensas: Vitamina C Liposomal + Reishi; Astaxanthin + CoQ10.
+      Deporte y proteína: Creatine +; Proteína Whey Aislada (vainilla, cacao), Whey Isolate Neutra y Proteína Vegana Aislada.
+      Control del apetito: GLP (3 cápsulas + 1 vial al día).
+      Menopausia: W-Balance.
+    </div>
+
+    <h2>Qué complemento Kobho según tu objetivo</h2>
+    <div class="table-wrap summary-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Objetivo</th>
+            <th>Complemento Kobho</th>
+            <th>Pauta del envase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Descanso</td>
+            <td>Neuro Sleep 28 viales + 28 cápsulas</td>
+            <td>1 cápsula + 1 vial con la cena, 28 días; descansar 2 días y seguir.</td>
+          </tr>
+          <tr>
+            <td>Magnesio</td>
+            <td>Trimagnesium 90 cápsulas</td>
+            <td>3 cápsulas al día, en el desayuno o antes de dormir.</td>
+          </tr>
+          <tr>
+            <td>Digestión y microbiota</td>
+            <td>Pre-Post Probiótico 60 o 90 cápsulas</td>
+            <td>2 cápsulas al día, media hora antes de una comida principal o dos horas después.</td>
+          </tr>
+          <tr>
+            <td>Piel desde dentro</td>
+            <td>Colágeno + Ácido Hialurónico 20 viales</td>
+            <td>1 vial al día, preferiblemente por la mañana.</td>
+          </tr>
+          <tr>
+            <td>Antioxidante</td>
+            <td>Astaxanthin + CoQ10 60 cápsulas</td>
+            <td>1 cápsula al día, con una comida que lleve grasas.</td>
+          </tr>
+          <tr>
+            <td>Vitamina C y defensas</td>
+            <td>Vitamina C Liposomal + Reishi 60 cápsulas</td>
+            <td>1 cápsula al día con una comida.</td>
+          </tr>
+          <tr>
+            <td>Entrenamiento</td>
+            <td>Creatine + 240 g</td>
+            <td>1 cazo (aprox. 4 g) al día en 250 ml de agua.</td>
+          </tr>
+          <tr>
+            <td>Aporte de proteína</td>
+            <td>Proteínas Whey y Vegana</td>
+            <td>1 cazo (aprox. 35 g) en 250 ml de líquido.</td>
+          </tr>
+          <tr>
+            <td>Control del apetito</td>
+            <td>GLP 30 viales + 90 cápsulas</td>
+            <td>3 cápsulas + 1 vial al inicio de una comida.</td>
+          </tr>
+          <tr>
+            <td>Menopausia</td>
+            <td>W-Balance 60 cápsulas</td>
+            <td>2 cápsulas al día con una comida.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Descanso y magnesio</h2>
+    <p>
+      <strong>Neuro Sleep</strong> combina 1 mg de melatonina por cápsula con ashwagandha, valeriana, pasiflora, amapola de California, GABA, triptófano, glicina y magnesio (75 mg por vial).
+      El envase trae 28 viales y 28 cápsulas.
+    </p>
+    <p>
+      <strong>Trimagnesium</strong> aporta 250 mg de magnesio elemental por dosis (3 cápsulas) en tres formas: bisglicinato, taurinato y malato, con D-ribosa, selenio y vitamina B6.
+      Es vegano. El formato de 90 cápsulas cubre un mes.
+    </p>
+    <p>
+      Neuro Sleep lleva melatonina, ashwagandha y extractos vegetales. Si tomas medicación, consulta antes al farmacéutico.
+      Si ya tomas Trimagnesium, revisad juntos que no dupliquéis el magnesio.
+    </p>
+
+    <h2>Digestión y microbiota</h2>
+    <p>
+      El <strong>Pre-Post Probiótico</strong> es una fórmula 3 en 1 con prebiótico (inulina), 19 cepas probióticas y postbiótico (tributirina CoreBiome®), más zinc. Es vegano.
+      Se presenta en 60 o 90 cápsulas: cambia el tamaño del envase, no la fórmula.
+      El uso máximo recomendado es de 6 meses.
+      Si buscas otras cepas o formatos, también puedes consultar la guía de
+      <a href="/probioticos-farmacia-canarias/">probióticos de farmacia</a>.
+    </p>
+
+    <h2>Piel desde dentro</h2>
+    <p>
+      El <strong>Colágeno + Ácido Hialurónico 20 viales</strong> aporta colágeno Verisol® 2.500 mg y ácido hialurónico por vial, con vitamina C, zinc, biotina, vitamina A, selenio, Q10 y resveratrol.
+      Cada vial es de 25 ml, sabor frutas del bosque.       La ficha recomienda tomarlo de forma continuada, un mínimo de 3–6 meses.
+    </p>
+
+    <h2>Antioxidantes, vitamina C y defensas</h2>
+    <p>
+      <strong>Astaxanthin + CoQ10</strong> lleva coenzima Q10 100 mg y astaxantina 4 mg por cápsula, en aceite de oliva virgen extra. Son 60 perlas.
+      No es apto para veganos, porque la cápsula es de gelatina bovina.
+    </p>
+    <p>
+      <strong>Vitamina C Liposomal + Reishi</strong> aporta 325 mg de vitamina C por cápsula en forma liposomada y 50 mg de extracto de reishi.       Es vegano.
+    </p>
+
+    <h2>Deporte y proteína</h2>
+    <p>
+      <strong>Creatine + 240 g</strong> combina creatina monohidrato Creavitalis® (3 g de creatina neta por dosis), L-arginina, ácido R-alfa lipoico, té verde (EGCG) y enzimas Digezyme®.
+      Es vegano y sin sabor.
+    </p>
+    <p>
+      La <strong>Proteína Whey Aislada</strong> (vainilla y cacao, 525 g) es aislado de suero grass fed, con unos 28 g de proteína por toma, DigeZyme® y vitamina E. Unos 15 servicios por envase.
+      La <strong>Proteína Whey Isolate Neutra 600 g</strong> no lleva sabor y aporta unos 27–28 g de proteína por toma; contiene proteína de leche.
+      La <strong>Proteína Vegana Aislada Vainilla 525 g</strong> es aislado de guisante PISANE®, con unos 26 g de proteína por toma, y no lleva lactosa.
+    </p>
+
+    <h2>Control del apetito</h2>
+    <p>
+      <strong>GLP</strong> es un pack mensual de 30 viales y 90 cápsulas. Los viales llevan spirulina y L-carnitina; las cápsulas, Berbevis®, café verde, té verde, coleus y ginseng, además de cromo.
+      Es vegano, sabor maracuyá.
+      Es un complemento alimenticio para apoyar el control del apetito. No sustituye una dieta equilibrada ni ningún tratamiento.
+      Si tomas medicación para la diabetes o para el control del peso, consulta antes al médico o al farmacéutico.
+    </p>
+
+    <h2>Menopausia</h2>
+    <p>
+      <strong>W-Balance 60 cápsulas</strong> reúne 10 compuestos, entre ellos GABA, jalea real, Cimicifuga racemosa, Pycnogenol®, triptófano y resveratrol, con vitaminas E, D y B6.
+      Según la ficha, no lleva compuestos con actividad estrogénica. Está formulado con la Dra. Isabel Castaño, ginecóloga-obstetra.
+      El envase cubre un mes. Si hay tratamiento hormonal, consulta antes.
+    </p>
+
+    <h2>Cómo tomarlos y combinaciones que conviene revisar</h2>
+    <ul class="clean">
+      <li><strong>Con comida:</strong> Astaxanthin + CoQ10, Vitamina C Liposomal + Reishi, W-Balance, GLP y Neuro Sleep (con la cena).</li>
+      <li><strong>Antes de comer:</strong> Pre-Post Probiótico.</li>
+      <li><strong>Por la mañana:</strong> Colágeno + Ácido Hialurónico.</li>
+      <li><strong>Un objetivo, un complemento principal.</strong> Si tomas varios complementos o medicación, revisa con el farmacéutico que no dupliques activos (por ejemplo, magnesio en Neuro Sleep y en Trimagnesium).</li>
+    </ul>
+    <p>
+      Si buscas otras fórmulas de complementos, puedes consultar la guía de
+      <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a>.
+      Si tu objetivo no está entre los de esta página, pregunta al farmacéutico por otras opciones de la farmacia.
+    </p>
+
+    <h2>Complementos Kobho Labs de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net.
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+    <h3>Descanso y magnesio</h3>
+    <ProductTable products={kobhoDescanso} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Digestión y microbiota</h3>
+    <ProductTable products={kobhoDigestion} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Piel desde dentro</h3>
+    <ProductTable products={kobhoPiel} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Antioxidantes, vitamina C y defensas</h3>
+    <ProductTable products={kobhoAntioxidantes} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Deporte y proteína</h3>
+    <ProductTable products={kobhoDeporte} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Control del apetito</h3>
+    <ProductTable products={kobhoApetito} campaign="kobho_labs" guide="kobho_labs" showFooter={false} />
+    <h3>Menopausia</h3>
+    <ProductTable products={kobhoMenopausia} campaign="kobho_labs" guide="kobho_labs" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un complemento Kobho Labs")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <p class="disclaimer">
+      Los complementos alimenticios no deben utilizarse como sustituto de una dieta variada y equilibrada ni de un estilo de vida saludable.
+      No superes la dosis diaria recomendada. Mantén los envases fuera del alcance de los niños.
+      Si estás embarazada, en lactancia, tomas medicación o tienes una enfermedad diagnosticada, consulta a tu médico o farmacéutico antes de empezar.
+      En esta página no se anuncian medicamentos sujetos a prescripción.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>
