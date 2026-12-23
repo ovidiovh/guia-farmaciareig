@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { herniaUmbilicalProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿Cómo sé mi talla de faja para hernia umbilical?",
+    a: "Mide el contorno de cintura a la altura del ombligo y compáralo con la tabla de la ficha. En el Orliman O-105, la talla 1 cubre 70–95 cm, la talla 2 95–125 cm y la talla 3 125–150 cm.",
+  },
+  {
+    q: "¿Es lo mismo una faja umbilical que un braguero umbilical?",
+    a: "Son nombres distintos para la cincha con almohadilla que contiene la hernia umbilical. En Farmacia Reig están, entre otras, la Faja Hernia Umbilical Bort T-3 y el braguero Orliman O-105.",
+  },
+  {
+    q: "¿Sirve una faja umbilical para una hernia inguinal?",
+    a: "No. El braguero inguinal tiene una almohadilla específica y puede ser derecho o izquierdo. En esta guía aparecen el D-111 derecho y el I-112 izquierdo.",
+  },
+  {
+    q: "¿Me ayudáis a elegirla?",
+    a: "Sí. El equipo de ortopedia de Farmacia Reig te ayuda con la talla y la colocación en C. Guatiza, 10, Vecindario, o por WhatsApp al 697 819 766.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Faja para hernia umbilical: tipos, tallas y uso | Farmacia Reig Canarias"
+  description="Qué es una faja o braguero para hernia umbilical, cómo elegir la talla según el contorno de cintura y en qué se diferencia de un braguero inguinal. Te asesoramos en Farmacia Reig, Vecindario."
+  path="/faja-hernia-umbilical-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Faja para hernia umbilical", path: "/faja-hernia-umbilical-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Faja para hernia umbilical: tipos, tallas y cómo colocarla",
+    dateModified: "2026-12-23",
+  }}
+  items={herniaUmbilicalProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Faja para hernia umbilical: tipos, tallas y cómo colocarla</h1>
+    <p class="lead">
+      La faja o braguero umbilical es una cincha con almohadilla sobre el ombligo. No es lo mismo que un braguero inguinal, ni que una faja lumbar.
+      Te explicamos los modelos de Farmacia Reig según lo que describe cada ficha.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      La faja o braguero umbilical es una cincha elástica con una almohadilla que presiona sobre la zona del ombligo.
+      Se usa en hernias reducibles y siempre siguiendo la indicación del médico.
+      El técnico ortopeda de Farmacia Reig te ayuda con la talla y la colocación. La ortopedia es solo de venta.
+    </div>
+
+    <h2>Faja o braguero umbilical</h2>
+    <p>
+      En Farmacia Reig están la Faja Hernia Umbilical Bort T-3 y el braguero Orliman O-105 en tres tallas.
+      Ambos llevan almohadilla anatómica, refuerzos laterales y una altura de unos 13 cm.
+      La Bort T-3 es un cinturón elástico transpirable con velcro, almohadilla cóncava y dos pletinas laterales.
+      El O-105 lleva almohadilla intercambiable y refuerzos semirrígidos laterales.
+    </p>
+
+    <h2>Tallas</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Talla de esta guía</th>
+            <th>Medida de la ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Orliman O-105</td>
+            <td>Talla 1</td>
+            <td>Cintura 70–95 cm</td>
+          </tr>
+          <tr>
+            <td>Orliman O-105</td>
+            <td>Talla 2</td>
+            <td>Cintura 95–125 cm</td>
+          </tr>
+          <tr>
+            <td>Orliman O-105</td>
+            <td>Talla 3</td>
+            <td>Cintura 125–150 cm</td>
+          </tr>
+          <tr>
+            <td>Bort T-3</td>
+            <td>Talla 3</td>
+            <td>Corresponde a los contornos más amplios. Confirma la medida en la ficha.</td>
+          </tr>
+          <tr>
+            <td>Braguero inguinal D-111 derecho</td>
+            <td>Talla 8</td>
+            <td>Cadera 78–86 cm</td>
+          </tr>
+          <tr>
+            <td>Braguero inguinal I-112 izquierdo</td>
+            <td>Talla 10</td>
+            <td>Cadera 94–102 cm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Mide el contorno de cintura a la altura del ombligo, de pie y sin apretar.
+      El braguero inguinal se talla por perímetro de cadera, no por cintura.
+    </p>
+
+    <h2>Braguero inguinal</h2>
+    <p>
+      Si la hernia es inguinal, hace falta un braguero específico: derecho (D-111) o izquierdo (I-112).
+      Lleva almohadillas anatómicas y tirantes bajo los glúteos.
+      La ficha indica no usarlo en hernia encarcelada o estrangulada.
+      Por motivos de higiene, estos bragueros no admiten cambio ni devolución.
+    </p>
+
+    <h2>Cómo colocarla</h2>
+    <p>
+      Ajusta el cinturón al contorno abdominal y coloca la almohadilla sobre la zona del ombligo, según indica la ficha.
+      La sujeción debe ser firme, sin marcar en exceso. El técnico ortopeda puede enseñarte a colocarla en la farmacia.
+    </p>
+
+    <h2>Cuidado</h2>
+    <p>
+      Las fichas indican lavar a mano o a máximo 30º con jabón neutro y secar al aire.
+      Revisa que la almohadilla siga centrada y que el velcro cierre bien.
+    </p>
+
+    <h2>Cuándo consultar</h2>
+    <p>
+      Si la hernia duele, cambia de aspecto o no se puede reducir, acude a tu médico.
+      Esta guía no sustituye esa valoración. Para elegir talla y modelo, pregunta al técnico ortopeda.
+    </p>
+
+    <h2>Fajas y bragueros de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas en el catálogo.
+      La ortopedia es solo de venta.
+    </p>
+    <ProductTable products={herniaUmbilicalProducts} campaign="hernia_umbilical" guide="hernia_umbilical" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda para elegir una faja para hernia umbilical")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las fajas umbilicales y los bragueros son productos sanitarios de ortopedia, solo de venta.
+      Se usan siguiendo la indicación del médico. Esta guía no diagnostica ni indica un tratamiento.
+      Consulta con tu médico o con el técnico ortopeda.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

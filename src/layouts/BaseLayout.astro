@@ -172,17 +172,26 @@ const jsonLd = {
   "@graph": graph,
 };
 
-const guides = [
+const ortopediaGuides = [
   { href: "/prendas-postoperatorias-voe-canarias/", label: "Prendas postoperatorias VOE" },
   { href: "/medias-compresion-medi-medidas-canarias/", label: "Medias de compresión medi" },
   { href: "/tipos-de-rodilleras-canarias/", label: "Tipos de rodilleras" },
   { href: "/tipos-de-munequeras-canarias/", label: "Tipos de muñequeras" },
-  { href: "/frio-o-calor-dolor-muscular-canarias/", label: "Frío o calor para dolores musculares" },
-  { href: "/diabetes-y-tension-en-casa-canarias/", label: "Diabetes y tensión en casa" },
+  { href: "/tipos-de-tobilleras-canarias/", label: "Tipos de tobilleras" },
+  { href: "/tipos-de-fajas-lumbares-canarias/", label: "Tipos de fajas lumbares" },
+  { href: "/faja-hernia-umbilical-canarias/", label: "Faja para hernia umbilical" },
+  { href: "/bota-walker-canarias/", label: "Bota walker" },
+  { href: "/plantillas-juanetes-fascitis-canarias/", label: "Plantillas, juanetes y talón" },
+];
+const farmaciaGuides = [
+  { href: "/diabetes-y-tension-en-casa-canarias/", label: "Glucosa y tensión en casa" },
+  { href: "/ivb-wellness-lab-canarias/", label: "IVB Wellness Lab" },
   { href: "/probioticos-farmacia-canarias/", label: "Probióticos de farmacia" },
   { href: "/nutricion-personas-mayores-canarias/", label: "Nutrición para personas mayores" },
-  { href: "/ivb-wellness-lab-canarias/", label: "IVB Wellness Lab" },
+  { href: "/frio-o-calor-dolor-muscular-canarias/", label: "Frío o calor para dolores musculares" },
+  { href: "/cicatrices-gel-parches-silicona-canarias/", label: "Cuidado de cicatrices" },
 ];
+const guides = [...ortopediaGuides, ...farmaciaGuides];
 const onGuide = guides.some((guide) => guide.href === path);
 ---
 
@@ -249,9 +258,18 @@ const onGuide = guides.some((guide) => guide.href === path);
               </svg>
             </summary>
             <div class="nav-dropdown-panel">
-              {guides.map((guide) => (
-                <a href={guide.href} aria-current={path === guide.href ? "page" : undefined}>{guide.label}</a>
-              ))}
+              <div class="nav-dropdown-group">
+                <p class="nav-dropdown-heading">Ortopedia</p>
+                {ortopediaGuides.map((guide) => (
+                  <a href={guide.href} aria-current={path === guide.href ? "page" : undefined}>{guide.label}</a>
+                ))}
+              </div>
+              <div class="nav-dropdown-group">
+                <p class="nav-dropdown-heading">Farmacia</p>
+                {farmaciaGuides.map((guide) => (
+                  <a href={guide.href} aria-current={path === guide.href ? "page" : undefined}>{guide.label}</a>
+                ))}
+              </div>
             </div>
           </details>
           <a href="/sobre-farmacia-reig/" aria-current={path === "/sobre-farmacia-reig/" ? "page" : undefined}>Farmacia Reig</a>
@@ -286,15 +304,23 @@ const onGuide = guides.some((guide) => guide.href === path);
         <div>
           <strong>Guías</strong>
           <p>
+            <strong class="footer-group">Ortopedia</strong><br />
             <a href="/prendas-postoperatorias-voe-canarias/">Prendas VOE</a><br />
             <a href="/medias-compresion-medi-medidas-canarias/">Medias de compresión medi</a><br />
             <a href="/tipos-de-rodilleras-canarias/">Tipos de rodilleras</a><br />
             <a href="/tipos-de-munequeras-canarias/">Tipos de muñequeras</a><br />
-            <a href="/frio-o-calor-dolor-muscular-canarias/">Frío o calor</a><br />
+            <a href="/tipos-de-tobilleras-canarias/">Tipos de tobilleras</a><br />
+            <a href="/tipos-de-fajas-lumbares-canarias/">Tipos de fajas lumbares</a><br />
+            <a href="/faja-hernia-umbilical-canarias/">Faja para hernia umbilical</a><br />
+            <a href="/bota-walker-canarias/">Bota walker</a><br />
+            <a href="/plantillas-juanetes-fascitis-canarias/">Plantillas, juanetes y talón</a><br />
+            <strong class="footer-group">Farmacia</strong><br />
             <a href="/diabetes-y-tension-en-casa-canarias/">Glucosa y tensión</a><br />
+            <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a><br />
             <a href="/probioticos-farmacia-canarias/">Probióticos de farmacia</a><br />
             <a href="/nutricion-personas-mayores-canarias/">Nutrición para mayores</a><br />
-            <a href="/ivb-wellness-lab-canarias/">IVB Wellness Lab</a><br />
+            <a href="/frio-o-calor-dolor-muscular-canarias/">Frío o calor</a><br />
+            <a href="/cicatrices-gel-parches-silicona-canarias/">Cuidado de cicatrices</a><br />
             <a href="/sobre-farmacia-reig/">Sobre Farmacia Reig</a>
           </p>
         </div>

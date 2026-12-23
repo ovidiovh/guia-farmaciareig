@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Faq from "../../components/Faq.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { walkerProducts } from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const faqs = [
+  {
+    q: "¿La bota walker sirve para el pie derecho y el izquierdo?",
+    a: "Sí. Los modelos de esta guía son bilaterales. Confirma la talla en la ficha según tu número de calzado.",
+  },
+  {
+    q: "¿Cómo sé mi talla?",
+    a: "Por tu número de calzado, según la tabla de cada ficha. Ejemplos: Prim W201 talla S, calzado 34–38; Orliman EST-087 talla 3, 42–46; Indesmed, del 37 al 46.",
+  },
+  {
+    q: "¿Qué diferencia hay entre una walker corta y una alta?",
+    a: "La alta sube por la tibia y da más sujeción a la pierna. La corta cubre pie y tobillo. La indica el médico; el técnico ortopeda ayuda con la talla y el ajuste.",
+  },
+  {
+    q: "¿Vendéis botas walker en Canarias?",
+    a: "Sí. En Farmacia Reig se venden, no se alquilan. Puedes recoger en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, o pedir envío por Correos a todas las islas.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+---
+
+<BaseLayout
+  title="Bota walker: tipos, tallas y cuidados | Farmacia Reig Canarias"
+  description="Diferencias entre bota walker corta y alta, fija y articulada, cómo elegir la talla según tu número de calzado y para qué sirven las alzas. Venta en Farmacia Reig, Vecindario, con envío a todas las islas."
+  path="/bota-walker-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Bota walker", path: "/bota-walker-canarias/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Bota walker: corta o alta, fija o articulada, y cómo elegir la talla",
+    dateModified: "2026-12-23",
+  }}
+  items={walkerProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Ortopedia · Solo Canarias</span>
+    <h1>Bota walker: corta o alta, fija o articulada, y cómo elegir la talla</h1>
+    <p class="lead">
+      La bota walker inmoviliza el pie y el tobillo y permite caminar gracias a su suela de balancín.
+      La indica el médico. En Farmacia Reig se vende, y el técnico ortopeda ayuda con la talla y el ajuste.
+    </p>
+
+    <div class="answer">
+      <strong>En resumen.</strong>
+      Hay walkers cortas y altas, fijas y articuladas. La talla se elige por el número de calzado.
+      Los modelos de esta guía sirven para ambos pies. En Farmacia Reig la bota walker es solo de venta, nunca de alquiler.
+    </div>
+
+    <h2>Corta o alta</h2>
+    <p>
+      La walker corta cubre pie y tobillo. Un ejemplo es la Prim W201, de polipropileno, con dos tutores laterales fijos y suela de balancín antideslizante.
+      La alta cubre la tibia o la pantorrilla. La Emo W110 inmoviliza a 90º, con tutores laterales amplios y botín almohadillado.
+      La Orliman EST-087 es fija y alta, de unos 42 cm, con pletinas metálicas laterales moldeables.
+    </p>
+
+    <h2>Fija o articulada</h2>
+    <p>
+      La walker fija mantiene el tobillo en una posición estable. La articulada Orliman EST-086 regula la flexo-extensión de 0 a 40º.
+      El rango de movimiento lo marca el profesional que indica la bota, no se improvisa.
+    </p>
+
+    <h2>Modelo universal</h2>
+    <p>
+      La Bota Walker Indesmed Universal Prim se ajusta en largo, ancho y alto, cubre calzado del 37 al 46 y se puede convertir de corta a larga.
+      La ficha indica un peso aproximado de 1,2 kg.
+    </p>
+
+    <h2>Tallas según el número de calzado</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Talla de esta guía</th>
+            <th>Calzado según la ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prim Walker Protect W201</td>
+            <td>Talla S</td>
+            <td>34–38</td>
+          </tr>
+          <tr>
+            <td>Walker Fijo Corto Prim W201</td>
+            <td>Talla L</td>
+            <td>Consulta la tabla de la ficha</td>
+          </tr>
+          <tr>
+            <td>Orliman Walker Fijo Alto EST-087</td>
+            <td>Talla 3</td>
+            <td>42–46</td>
+          </tr>
+          <tr>
+            <td>Bota Walker Indesmed Universal Prim</td>
+            <td>Universal</td>
+            <td>37–46</td>
+          </tr>
+          <tr>
+            <td>Alzas Orliman AW01</td>
+            <td>Talla M</td>
+            <td>39–42</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Lleva tu número de calzado habitual y, si puedes, el zapato que usarás en el otro pie.
+      El técnico ortopeda puede comprobar el ajuste en Farmacia Reig.
+    </p>
+
+    <h2>Ambos pies</h2>
+    <p>
+      Los modelos de esta guía son bilaterales: sirven para el pie derecho y el izquierdo.
+      Aun así, confirma en la ficha la talla y el lado de las alzas si las necesitas.
+    </p>
+
+    <h2>Alzas para walker</h2>
+    <p>
+      Las Alzas Para Walker Orliman AW01 incluyen tres alzas de 2 cm y una talonera estabilizadora.
+      Sirven para reducir de forma progresiva la diferencia de altura al caminar con la bota.
+      La ficha describe el paso de 22º a 0º en etapas de 22º, 16º, 10º y 0º. El ritmo lo indica el especialista.
+    </p>
+
+    <h2>Consejos de uso</h2>
+    <ul class="clean">
+      <li>Revisa las cinchas cada día: deben sujetar sin cortar la circulación.</li>
+      <li>Mantén seco el interior. Si se moja, sécalo al aire antes de volver a usarla.</li>
+      <li>Sigue siempre la pauta del médico sobre el tiempo de uso y si puedes apoyar el pie.</li>
+      <li>Si aparecen rozaduras, hinchazón o dolor que aumenta, quítatela y consulta.</li>
+    </ul>
+
+    <h2>Botas walker de Farmacia Reig</h2>
+    <p>
+      Cada producto enlaza con su ficha en farmaciareig.net. Hay más tallas en el catálogo.
+      La ortopedia es solo de venta: la bota walker no se alquila.
+      Si buscas una sujeción más ligera de tobillo, consulta la guía de
+      <a href="/tipos-de-tobilleras-canarias/">tipos de tobilleras</a>.
+    </p>
+    <ProductTable products={walkerProducts} campaign="walker" guide="walker" />
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, necesito ayuda del técnico ortopeda para elegir una bota walker")}>
+        <WhatsAppIcon />Consultar con el técnico ortopeda
+      </a>
+    </div>
+
+    <p class="note">
+      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
+      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+    </p>
+
+    <p class="disclaimer">
+      Las botas walker son productos sanitarios de ortopedia, solo de venta.
+      El modelo, la talla y el tiempo de uso los marca tu médico. El técnico ortopeda ayuda a elegir y ajustar.
+      Esta guía no diagnostica ni indica un tratamiento.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>
