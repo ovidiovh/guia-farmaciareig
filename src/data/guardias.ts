@@ -1,5 +1,5 @@
 import csvRaw from "./guardias-vecindario-2027.csv?raw";
-import { formatDateEs } from "./site";
+import { SITE, formatDateEs } from "./site";
 
 const SCHEMA_DAYS = [
   "https://schema.org/Sunday",
@@ -36,6 +36,7 @@ export interface GuardiaShift extends GuardiaRecord {
   monthKey: string;
   monthLabel: string;
   telHref: string;
+  mapsHref: string;
   isReig: boolean;
   note: string;
 }
@@ -156,6 +157,22 @@ function telHref(phone: string): string {
   return `tel:+34${digits}`;
 }
 
+const MAPS_SEARCH_PREFIX = "https://www.google.com/maps/search/?api=1&query=";
+
+function addressMentionsLocality(direccion: string): boolean {
+  return /santa\s+luc[ií]a|vecindario/i.test(direccion);
+}
+
+export function mapsHrefForGuardia(
+  record: Pick<GuardiaRecord, "direccion" | "es_farmacia_reig">,
+): string {
+  if (record.es_farmacia_reig === "SI") return SITE.mapsSearch;
+  const suffix = addressMentionsLocality(record.direccion)
+    ? ", Gran Canaria, Las Palmas"
+    : ", Santa Lucía de Tirajana, Las Palmas";
+  return `${MAPS_SEARCH_PREFIX}${encodeURIComponent(`Farmacia ${record.direccion}${suffix}`)}`;
+}
+
 function toShift(record: GuardiaRecord): GuardiaShift {
   const startIso = record.fecha;
   const endIso = record.hasta.slice(0, 10);
@@ -170,6 +187,7 @@ function toShift(record: GuardiaRecord): GuardiaShift {
     monthKey: startIso.slice(0, 7),
     monthLabel: monthLabel(startIso),
     telHref: telHref(record.telefono),
+    mapsHref: mapsHrefForGuardia(record),
     isReig: record.es_farmacia_reig === "SI",
     note: record.cambio_o_nota.trim(),
   };
@@ -264,6 +282,7 @@ export function clientShiftPayload(shifts: GuardiaShift[] = GUARDIA_SHIFTS) {
     direccion: shift.direccion,
     telefono: shift.telefono,
     telHref: shift.telHref,
+    mapsHref: shift.mapsHref,
     isReig: shift.isReig,
     note: shift.note,
   }));
