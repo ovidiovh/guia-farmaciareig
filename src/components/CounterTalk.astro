@@ -1,0 +1,31 @@
+---
+interface Item {
+  q: string;
+  a: string;
+  html?: string;
+}
+interface Props {
+  items: Item[];
+  intro?: string;
+}
+const { items, intro } = Astro.props;
+---
+
+<section class="counter-talk" aria-labelledby="preguntas-mostrador">
+  <h2 id="preguntas-mostrador">Lo que nos preguntan en el mostrador</h2>
+  {intro && <p class="counter-talk-intro">{intro}</p>}
+  <div class="counter-talk-list">
+    {items.map((item) => (
+      <article class="counter-talk-item">
+        <p class="counter-talk-q">
+          <span class="counter-talk-who">Tú preguntas</span>
+          {item.q}
+        </p>
+        <div class="counter-talk-a">
+          <span class="counter-talk-who">Te respondemos</span>
+          {item.html ? <p set:html={item.html} /> : <p>{item.a}</p>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
