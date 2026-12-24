@@ -5,7 +5,7 @@ import HoursNote from "../components/HoursNote.astro";
 import ShippingStrip from "../components/ShippingStrip.astro";
 import PhoneIcon from "../components/PhoneIcon.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
-import { SITE, utm, wa } from "../data/site";
+import { SITE, wa } from "../data/site";
 
 const faqs = [
   {
@@ -50,7 +50,7 @@ const faqs = [
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href={wa("Hola, quiero consultar con el farmacéutico o el técnico ortopeda de Farmacia Reig")}><WhatsAppIcon />Hablar por WhatsApp</a>
-      <a class="btn btn-ghost" href={utm(SITE.store + "/", "home")}>Ir a Farmaciareig.net</a>
+      <a class="btn btn-ghost" href={SITE.store + "/"}>Ir a Farmaciareig.net</a>
     </div>
     <p class="hero-call">
       ¿Tienes alguna duda? Llámanos al <a href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
@@ -230,7 +230,7 @@ const faqs = [
       </p>
       <p>
         Consulta directa con el farmacéutico o el técnico ortopeda por WhatsApp en el {SITE.whatsappDisplay}.
-        Catálogo online en <a href={utm(SITE.store + "/", "home")}>farmaciareig.net</a>.
+        Catálogo online en <a href={SITE.store + "/"}>farmaciareig.net</a>.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href={SITE.maps} rel="noopener">Abrir Google Maps</a>

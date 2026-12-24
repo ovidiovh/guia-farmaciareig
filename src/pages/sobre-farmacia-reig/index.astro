@@ -4,7 +4,7 @@ import Faq from "../../components/Faq.astro";
 import HoursNote from "../../components/HoursNote.astro";
 import PhoneIcon from "../../components/PhoneIcon.astro";
 import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
-import { ISLANDS, SITE, utm, wa } from "../../data/site";
+import { ISLANDS, SITE, wa } from "../../data/site";
 
 const faqs = [
   {
@@ -133,7 +133,7 @@ const faqs = [
         Si necesitas orientación sobre una prenda de venta, el farmacéutico o el técnico ortopeda puede ayudarte por WhatsApp o en la farmacia.
       </p>
       <p>
-        Tienda: <a href={utm(SITE.store + "/", "sobre")}>farmaciareig.net</a>.
+        Tienda: <a href={SITE.store + "/"}>farmaciareig.net</a>.
         Instagram: <a href={SITE.instagram} rel="noopener">@beareigschmidt</a>.
       </p>
     </section>

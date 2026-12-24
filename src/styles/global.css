@@ -745,6 +745,8 @@ body.has-cookie-banner .page-hero { padding-top: 28px; }
 
 ol.steps, ul.clean { padding-left: 1.2rem; }
 ol.steps li, ul.clean li { margin: 0.4rem 0; }
+ul.sources { margin-top: 8px; }
+ul.sources a { overflow-wrap: anywhere; }
 
 .objective-chips {
   display: flex;

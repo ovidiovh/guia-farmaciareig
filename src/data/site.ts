@@ -52,11 +52,6 @@ export const ISLANDS = [
   "La Graciosa",
 ] as const;
 
-export function utm(url: string, campaign: string): string {
-  const join = url.includes("?") ? "&" : "?";
-  return `${url}${join}utm_source=guia&utm_medium=seo&utm_campaign=${campaign}`;
-}
-
 export function wa(text?: string): string {
   if (!text) return SITE.whatsapp;
   return `${SITE.whatsapp}&text=${encodeURIComponent(text)}`;
