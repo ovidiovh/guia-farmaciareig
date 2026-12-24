@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { SITE, utm, wa } from "../data/site";
+import {
+  GUARDIA_STARTS_2027,
+  NEXT_GUARDIA_2026,
+  formatGuardiaRange,
+  guardiaRows,
+} from "../data/guardias";
+
+const nextGuardiaLabel = formatGuardiaRange(NEXT_GUARDIA_2026, false);
+const rows = guardiaRows(GUARDIA_STARTS_2027);
+
+const faqs = [
+  {
+    q: "¿A qué hora empieza y acaba la guardia?",
+    a: "Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.",
+  },
+  {
+    q: "¿Está abierta toda la noche?",
+    a: "Sí. De noche se atiende por la ventanilla de la farmacia.",
+  },
+  {
+    q: "¿Qué farmacia está de guardia otros días?",
+    a: "Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos (coflp.org).",
+  },
+  {
+    q: "¿Dónde está?",
+    a: "C/ Guatiza, 10, 35110 Vecindario. Teléfono 928 122 044.",
+  },
+];
+---
+
+<BaseLayout
+  title="Farmacia de guardia en Vecindario 2027 · Farmacia Reig"
+  description="Fechas de guardia de Farmacia Reig en Vecindario (Santa Lucía de Tirajana) en 2027. Cada guardia dura 24 horas: de las 9:00 del día de guardia a las 9:00 del día siguiente."
+  path="/farmacia-de-guardia-vecindario/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Farmacia de guardia en Vecindario", path: "/farmacia-de-guardia-vecindario/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Farmacia de guardia en Vecindario: calendario 2027",
+    dateModified: "2026-12-24",
+  }}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Guardias · Vecindario · Santa Lucía de Tirajana</span>
+    <h1>Farmacia de guardia en Vecindario: calendario 2027</h1>
+    <p class="lead">
+      Farmacia Reig (C/ Guatiza, 10, Vecindario) está de guardia los días de esta lista. Cada guardia va de las 9:00 del día indicado a las 9:00 del día siguiente, sin cerrar. Por la noche, con la puerta cerrada, se atiende por la ventanilla.
+    </p>
+
+    <div class="answer guardia-next">
+      <strong>Próxima guardia de 2026:</strong>
+      {nextGuardiaLabel}.
+    </div>
+
+    <p>
+      Estas fechas corresponden al turno 5 de Santa Lucía de Tirajana del
+      <a href="https://www.coflp.org" rel="noopener noreferrer">Colegio Oficial de Farmacéuticos de Las Palmas</a>.
+      El resto de días, el calendario de turnos del Colegio indica qué farmacia de la zona está de guardia.
+    </p>
+
+    <h2>Calendario de guardias 2027</h2>
+    <p>
+      Cada fila indica el inicio y el final de la guardia, con las dos fechas y las dos horas.
+    </p>
+    <div class="table-wrap summary-table guardia-table">
+      <table>
+        <caption class="visually-hidden">
+          Guardias de Farmacia Reig en 2027. Cada guardia va de las 9:00 del día de inicio a las 9:00 del día siguiente.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Desde las 9:00 del…</th>
+            <th scope="col">Hasta las 9:00 del…</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <td>
+                <span class="guardia-cell-label">Desde las 9:00 del…</span>
+                {row.fromLabel}
+              </td>
+              <td>
+                <span class="guardia-cell-label">Hasta las 9:00 del…</span>
+                {row.toLabel}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details>
+        <summary>¿A qué hora empieza y acaba la guardia?</summary>
+        <p>Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.</p>
+      </details>
+      <details>
+        <summary>¿Está abierta toda la noche?</summary>
+        <p>Sí. De noche se atiende por la ventanilla de la farmacia.</p>
+      </details>
+      <details>
+        <summary>¿Qué farmacia está de guardia otros días?</summary>
+        <p>
+          Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos
+          (<a href="https://www.coflp.org" rel="noopener noreferrer">coflp.org</a>).
+        </p>
+      </details>
+      <details>
+        <summary>¿Dónde está?</summary>
+        <p>
+          C/ Guatiza, 10, 35110 Vecindario. Teléfono
+          <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>.
+        </p>
+      </details>
+    </div>
+
+    <section class="section">
+      <h2>Contacto y cómo llegar</h2>
+      <p>
+        Farmacia Reig está en C/ Guatiza, 10, 35110 Vecindario, frente al Centro de Salud.
+        En horario habitual abrimos de lunes a viernes, de 8:30 a 20:30. En los días de esta lista, la guardia cubre las 24 horas.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
+        <a class="btn btn-ghost" href={wa("Hola, quiero consultar el horario de guardia de Farmacia Reig")}><WhatsAppIcon />WhatsApp 697 819 766</a>
+        <a class="btn btn-ghost" href={SITE.maps} rel="noopener">Google Maps</a>
+        <a class="btn btn-ghost" href={utm(SITE.store + "/", "guardias")}>Ir a Farmaciareig.net</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

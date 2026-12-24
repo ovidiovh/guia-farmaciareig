@@ -13,6 +13,7 @@
 - WhatsApp: +34 697 819 766 (https://api.whatsapp.com/send?phone=34697819766)
 - Correo: gracias@farmaciareig.net
 - Horario: lunes a viernes, 8:30–20:30. Sábado, domingo y festivos cerrado, salvo días de guardia: en días de guardia también abrimos sábados, domingos y festivos (turnos de guardia de Santa Lucía de Tirajana). Consulta el turno en Google Maps de Farmacia Reig (https://www.google.com/maps/search/?api=1&query=Farmacia+Reig+C+Guatiza+10+Vecindario) y en el COF de Las Palmas (https://www.coflaspalmas.es/).
+- Farmacia de guardia en Vecindario: https://guia.farmaciareig.net/farmacia-de-guardia-vecindario/ — Cada guardia dura 24 horas, de las 9:00 del día de guardia a las 9:00 del día siguiente. Por la noche se atiende por la ventanilla. Turno 5 de Santa Lucía de Tirajana (COF de Las Palmas). Próxima guardia: sábado 26 de diciembre de 2026, 9:00 → domingo 27 de diciembre de 2026, 9:00.
 - Tienda: https://farmaciareig.net
 - Mapas: https://maps.app.goo.gl/hsJKGDTtZYUdBAu99
 - Instagram publicado en la web: https://www.instagram.com/beareigschmidt
@@ -53,6 +54,7 @@
 - Kobho Labs (actualizado 2026-12-24): https://guia.farmaciareig.net/kobho-labs-canarias/ — Qué complemento elegir según descanso, magnesio, digestión, piel, antioxidantes, deporte, apetito y menopausia.
 - Hivital (actualizado 2026-12-24): https://guia.farmaciareig.net/hivital-canarias/ — Cómo elegir cada complemento según descanso, energía, omega 3, articulaciones, colágeno, vitaminas y digestión.
 - Nutralie (actualizado 2026-12-24): https://guia.farmaciareig.net/nutralie-canarias/ — Cómo elegir cada complemento según magnesio, articulaciones, colágeno, energía, microbiota, huesos y mujer.
+- Farmacia de guardia en Vecindario (actualizado 2026-12-24): https://guia.farmaciareig.net/farmacia-de-guardia-vecindario/ — Calendario 2027 del turno 5. Cada guardia va de las 9:00 a las 9:00 del día siguiente, con ventanilla nocturna. Próxima guardia: sábado 26 de diciembre de 2026, 9:00 → domingo 27 de diciembre de 2026, 9:00.
 - Autoridad y envíos: https://guia.farmaciareig.net/sobre-farmacia-reig/
 
 ## Tienda principal
