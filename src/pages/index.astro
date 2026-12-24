@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "../components/Faq.astro";
+import HoursNote from "../components/HoursNote.astro";
 import ShippingStrip from "../components/ShippingStrip.astro";
 import PhoneIcon from "../components/PhoneIcon.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
@@ -21,7 +22,7 @@ const faqs = [
   },
   {
     q: "¿Puedo consultar con el farmacéutico o el técnico ortopeda antes de comprar?",
-    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30. Para parafarmacia y complementos te orienta el farmacéutico. Para una prenda o una ayuda de ortopedia, el farmacéutico o el técnico ortopeda. La ortopedia es solo de venta. La información de estas guías no sustituye el consejo de tu médico o cirujano.",
+    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia de Santa Lucía de Tirajana. Consulta el turno en Google Maps de Farmacia Reig o en el COF de Las Palmas. Para parafarmacia y complementos te orienta el farmacéutico. Para una prenda o una ayuda de ortopedia, el farmacéutico o el técnico ortopeda. La ortopedia es solo de venta. La información de estas guías no sustituye el consejo de tu médico o cirujano.",
   },
   {
     q: "¿Alquiláis material ortopédico?",
@@ -38,7 +39,7 @@ const faqs = [
   faqs={faqs}
   article={{
     headline: "Guías clínicas y de compra de Farmacia Reig",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
 >
   <section class="hero wrap">
@@ -54,7 +55,7 @@ const faqs = [
     <p class="hero-call">
       ¿Tienes alguna duda? Llámanos al <a href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
       o escríbenos por WhatsApp al <a href={SITE.whatsapp}><WhatsAppIcon />697 819 766</a>
-      (lunes a viernes, de 8:30 a 20:30).
+      (lunes a viernes, de 8:30 a 20:30; en días de guardia también abrimos sábados, domingos y festivos).
     </p>
   </section>
 
@@ -141,7 +142,7 @@ const faqs = [
         <a class="cover" href="/ivb-wellness-lab-canarias/">
           <img class="card-photo" src="/products/ivb-magnesio-total-180-capsulas.webp" alt="IVB Magnesio Total 180 cápsulas de Farmacia Reig" width="400" height="400" />
           <h3>IVB Wellness Lab</h3>
-          <p>Qué fórmula encaja según descanso, ciclo, saciedad, hierro o energía, con las pautas de toma de cada envase.</p>
+          <p>Qué fórmula consultar según descanso, ciclo, apetito, hierro o energía, con las pautas de toma de cada envase.</p>
         </a>
       </article>
       <article class="card">
@@ -183,21 +184,21 @@ const faqs = [
         <a class="cover" href="/kobho-labs-canarias/">
           <img class="card-photo" src="/products/kobho-colageno-acido-hialuronico-20-viales-2.webp" alt="Kobho Colágeno + Ácido Hialurónico de Farmacia Reig" width="400" height="400" />
           <h3>Kobho Labs</h3>
-          <p>Qué complemento elegir según descanso, magnesio, digestión, piel, defensas, deporte, apetito o menopausia.</p>
+          <p>Qué complemento consultar según descanso, magnesio, digestión, piel, deporte, apetito o menopausia.</p>
         </a>
       </article>
       <article class="card">
         <a class="cover" href="/hivital-canarias/">
           <img class="card-photo" src="/products/hivital-magnesio-bisglicinato-350-mg-240-capsulas.webp" alt="Hivital Magnesio Bisglicinato de Farmacia Reig" width="400" height="400" />
           <h3>Hivital</h3>
-          <p>Cómo elegir cada complemento según descanso, energía, metabolismo, colesterol, colágeno, vitaminas o digestión.</p>
+          <p>Cómo elegir cada complemento según descanso, energía, omega 3, colágeno, vitaminas o digestión.</p>
         </a>
       </article>
       <article class="card">
         <a class="cover" href="/nutralie-canarias/">
           <img class="card-photo" src="/products/nutralie-magnesium-complex-120-capsulas.webp" alt="Nutralie Magnesium Complex de Farmacia Reig" width="400" height="400" />
           <h3>Nutralie</h3>
-          <p>Cómo elegir cada complemento según magnesio, estrés, articulaciones, colágeno, energía, defensas, huesos o mujer.</p>
+          <p>Cómo elegir cada complemento según magnesio, articulaciones, colágeno, energía, microbiota, huesos o mujer.</p>
         </a>
       </article>
     </div>
@@ -212,7 +213,13 @@ const faqs = [
       <h2>Farmacia física en Vecindario</h2>
       <p>
         Farmacia Reig está en {SITE.address}, frente al Centro de Salud. Titular: {SITE.titular}.
-        Oficina de farmacia n.º {SITE.pharmacyNumber}. {SITE.hours}
+        Oficina de farmacia n.º {SITE.pharmacyNumber}.
+      </p>
+      <HoursNote />
+      <p>
+        Las guías de esta web las revisa{" "}
+        <a href={SITE.reviewer.linkedin} rel="noopener noreferrer">{SITE.reviewer.name}</a>,
+        farmacéutico adjunto en Farmacia Reig (colegiado nº {SITE.reviewer.collegeNumber}).
       </p>
       <p>
         Consulta directa con el farmacéutico o el técnico ortopeda por WhatsApp en el {SITE.whatsappDisplay}.

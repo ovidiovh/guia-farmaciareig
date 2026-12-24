@@ -235,6 +235,26 @@ a:hover { color: var(--green-2); }
 }
 .btn-ghost:hover { background: var(--green-soft); color: var(--green); }
 
+.reviewer-byline {
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.reviewer-byline a {
+  font-weight: 600;
+}
+.hours-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.site-footer .hours-note {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
 .hero,
 .page-hero {
   padding: 44px 0 20px;

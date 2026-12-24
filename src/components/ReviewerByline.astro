@@ -1,0 +1,17 @@
+---
+import { SITE, formatDateEs } from "../data/site";
+
+interface Props {
+  dateModified: string;
+}
+
+const { dateModified } = Astro.props;
+const formattedDate = formatDateEs(dateModified);
+---
+
+<p class="reviewer-byline wrap">
+  Revisado por{" "}
+  <a href={SITE.reviewer.linkedin} rel="noopener noreferrer">{SITE.reviewer.name}</a>,
+  farmacéutico adjunto en Farmacia Reig (colegiado nº {SITE.reviewer.collegeNumber})
+  · Actualizado el {formattedDate}
+</p>

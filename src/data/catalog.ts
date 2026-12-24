@@ -170,7 +170,7 @@ export const ivbProducts: Product[] = [
   {
     name: "IVB FemmeBalance 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-femmebalance-60-capsulas",
-    use: "Equilibrio hormonal femenino. 2 cápsulas al día con el estómago lleno.",
+    use: "Fórmula que se consulta en relación con el ciclo femenino. 2 cápsulas al día con el estómago lleno.",
   },
   {
     name: "IVB Myo-Inositol Plus 144 g",
@@ -180,17 +180,17 @@ export const ivbProducts: Product[] = [
   {
     name: "IVB MenoMaster 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-menomaster-60-capsulas",
-    use: "Peri y menopausia. Isoflavonas de soja, valeriana, salvia y azafrán.",
+    use: "Fórmula que se consulta en peri y menopausia. Isoflavonas de soja, valeriana, salvia y azafrán.",
   },
   {
     name: "IVB SatiSens 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-satisens-60-capsulas",
-    use: "Saciedad. 2 cápsulas al día, 6–8 h antes del pico de apetito.",
+    use: "Complemento que se consulta cuando se busca una fórmula relacionada con el apetito. 2 cápsulas al día, 6–8 h antes del pico de apetito.",
   },
   {
     name: "IVB Metabolic-Max 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-metabolic-max-60-capsulas",
-    use: "Metabolismo. Berberina fitosomada, gimnema, cardo mariano y cromo.",
+    use: "Berberina fitosomada, gimnema, cardo mariano y cromo. Consultar si tomas medicación.",
   },
   {
     name: "IVB FerroPlus 90 Cápsulas",
@@ -200,7 +200,7 @@ export const ivbProducts: Product[] = [
   {
     name: "IVB TyroEnergy 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-tyroenergy-60-capsulas",
-    use: "Energía y función tiroidea normal. Rhodiola, yodo, selenio, Q10. Con comida.",
+    use: "Rhodiola, yodo, selenio y Q10. Con comida. No sustituye la medicación tiroidea.",
   },
   {
     name: "IVB Energy Up 60 Cápsulas",
@@ -210,7 +210,7 @@ export const ivbProducts: Product[] = [
   {
     name: "IVB Memory-On 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-memory-on-60-capsulas",
-    use: "Memoria y concentración. Citicolina Cognizin, zinc y cobre.",
+    use: "Citicolina Cognizin, zinc y cobre. Fórmula que se consulta para memoria y concentración.",
   },
   {
     name: "IVB Vita C 500 60 Cápsulas",
@@ -240,7 +240,7 @@ export const ivbProducts: Product[] = [
   {
     name: "IVB Circudren 60 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/ivb-circudren-60-capsulas",
-    use: "Piernas cansadas. Extractos vegetales orientados a microcirculación y drenaje.",
+    use: "Extractos vegetales. Fórmula que se consulta cuando se habla de piernas cansadas.",
   },
 ];
 
@@ -408,12 +408,12 @@ export const probioticosProducts: Product[] = [
   {
     name: "Alflorex 30 Cápsulas Probiótico Bifidobacterium Longum 35624",
     url: "https://farmaciareig.net/es-es/product/alflorex-30-capsulas-probiotico-bifidobacterium-longum-35624",
-    use: "Cápsulas con Bifidobacterium longum 35624, para el cuidado de la microbiota intestinal. 1 cápsula al día.",
+    use: "Cápsulas con Bifidobacterium longum 35624. 1 cápsula al día.",
   },
   {
     name: "Donacilus Probiótico Vaginal 30 Cápsulas",
     url: "https://farmaciareig.net/es-es/product/donacilus-probiotico-vaginal-30-capsulas",
-    use: "Probiótico oral para la salud genitourinaria de la mujer. Liofilizado: no necesita nevera.",
+    use: "Probiótico oral con Lactobacillus rhamnosus GR-1 y Lactobacillus reuteri RC-14. Liofilizado: no necesita nevera.",
   },
   {
     name: "Hivital Probiótico 20 Cepas 40 Mil Millones Ufc 120 Cápsulas",
@@ -893,7 +893,7 @@ export const arturoAlbaReactivas: Product[] = [
   {
     name: "Arturo Alba Bruma Fitoactiva Calmante 125 Ml",
     url: "https://farmaciareig.net/es-es/product/arturo-alba-bruma-fitoactiva-calmante-125-ml",
-    use: "Bruma para aliviar irritaciones y enrojecimientos. Dos pulverizaciones a 15 cm.",
+    use: "Bruma de uso sobre piel irritada o con enrojecimiento. Dos pulverizaciones a 15 cm.",
   },
 ];
 
@@ -968,7 +968,7 @@ export const kobhoPiel: Product[] = [
   {
     name: "Kobho Colageno + Acido Hialuronico 20 Viales",
     url: "https://farmaciareig.net/es-es/product/kobho-colageno-acido-hialuronico-20-viales-2",
-    use: "Cuidado de la piel desde dentro. 1 vial al día, preferiblemente por la mañana.",
+    use: "Colágeno y ácido hialurónico en viales. 1 vial al día, preferiblemente por la mañana.",
   },
 ];
 
@@ -1017,7 +1017,7 @@ export const kobhoApetito: Product[] = [
   {
     name: "Kobho Glp 30 Viales + 90 Capsulas",
     url: "https://farmaciareig.net/es-es/product/kobho-glp-30-viales-90-capsulas-2",
-    use: "Complemento para apoyar el control del apetito. 3 cápsulas + 1 vial al inicio de una comida.",
+    use: "Complemento que se consulta en relación con el apetito. 3 cápsulas + 1 vial al inicio de una comida.",
   },
 ];
 
@@ -1025,7 +1025,7 @@ export const kobhoMenopausia: Product[] = [
   {
     name: "Kobho W-balance 60 Capsulas",
     url: "https://farmaciareig.net/es-es/product/kobho-w-balance-60-capsulas-2",
-    use: "Complemento para la menopausia. 2 cápsulas al día con una comida.",
+    use: "Fórmula que se consulta en peri y menopausia. 2 cápsulas al día con una comida.",
   },
 ];
 

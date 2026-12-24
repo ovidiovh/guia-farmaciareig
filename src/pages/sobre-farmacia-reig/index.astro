@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Faq from "../../components/Faq.astro";
+import HoursNote from "../../components/HoursNote.astro";
 import PhoneIcon from "../../components/PhoneIcon.astro";
 import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 import { ISLANDS, SITE, utm, wa } from "../../data/site";
@@ -8,7 +9,7 @@ import { ISLANDS, SITE, utm, wa } from "../../data/site";
 const faqs = [
   {
     q: "¿Quién está detrás de Farmacia Reig?",
-    a: "La titular es Beatriz Reig Schmidt, farmacéutica colegiada n.º 1003 del Colegio Oficial de Farmacéuticos de la Provincia de Las Palmas. La oficina de farmacia es la n.º 131, código SOE 35131. La farmacia desarrolla su actividad desde 1971 y está en la ubicación actual, frente al Centro de Salud de Vecindario, desde 1997.",
+    a: "La titular es Beatriz Reig Schmidt, farmacéutica colegiada n.º 1003 del Colegio Oficial de Farmacéuticos de la Provincia de Las Palmas. Ovidio Vidal, farmacéutico adjunto colegiado n.º 1248, revisa las guías de esta web. La oficina de farmacia es la n.º 131, código SOE 35131. La farmacia desarrolla su actividad desde 1971 y está en la ubicación actual, frente al Centro de Salud de Vecindario, desde 1997.",
   },
   {
     q: "¿A qué islas enviáis?",
@@ -24,7 +25,7 @@ const faqs = [
   },
   {
     q: "¿Puedo consultar una prenda o una ayuda de ortopedia?",
-    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30. Te orienta el farmacéutico o el técnico ortopeda. Ni alquilamos ni queremos alquilar: la ortopedia es solo de venta directa.",
+    a: "Sí. Escribe por WhatsApp al +34 697 819 766 o llama al 928 122 044, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia de Santa Lucía de Tirajana. Consulta el turno en Google Maps de Farmacia Reig o en el COF de Las Palmas. Te orienta el farmacéutico o el técnico ortopeda. Ni alquilamos ni queremos alquilar: la ortopedia es solo de venta directa.",
   },
   {
     q: "¿Dónde consulto el precio y el stock de un producto?",
@@ -44,7 +45,7 @@ const faqs = [
   faqs={faqs}
   article={{
     headline: "Farmacia Reig: farmacia de Vecindario y envíos a las 8 islas",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
 >
   <article class="wrap page-hero">
@@ -53,6 +54,7 @@ const faqs = [
     <p class="lead">
       Estas guías las publica Farmacia Reig, farmacia, óptica y ortopedia en Vecindario, Santa Lucía de Tirajana, Gran Canaria.
       El objetivo es ayudarte a elegir bien cada referencia especializada de Farmacia Reig, con el respaldo de nuestro equipo en Vecindario.
+      Las revisa Ovidio Vidal, farmacéutico adjunto (colegiado nº 1248).
     </p>
 
     <div class="grid-2">
@@ -60,7 +62,7 @@ const faqs = [
         <h2>Dónde estamos</h2>
         <p>{SITE.address}</p>
         <p>Frente al Centro de Salud y el CAE de Vecindario.</p>
-        <p>{SITE.hours}</p>
+        <HoursNote />
         <p>
           Teléfono: <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />{SITE.phoneDisplay}</a><br />
           WhatsApp: <a class="contact-link" href={SITE.whatsapp}><WhatsAppIcon />{SITE.whatsappDisplay}</a><br />
@@ -76,6 +78,11 @@ const faqs = [
         <p>Titular: {SITE.titular}</p>
         <p>Oficina de farmacia n.º {SITE.pharmacyNumber} · SOE {SITE.soe}</p>
         <p>{SITE.college}</p>
+        <p>
+          Revisión de las guías:{" "}
+          <a href={SITE.reviewer.linkedin} rel="noopener noreferrer">{SITE.reviewer.name}</a>,
+          farmacéutico adjunto, colegiado nº {SITE.reviewer.collegeNumber}.
+        </p>
         <p>
           Desde 1971. En 1997 el equipo se instaló en la ubicación actual.
           Beatriz Reig lidera el equipo desde 2003.
