@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "¿Los complementos Nutralie son medicamentos?",
-    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un tratamiento médico.",
+    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.",
   },
 ];
 
@@ -52,7 +52,7 @@ const chips = [
   { href: "#magnesio", label: "Magnesio" },
   { href: "#energia", label: "Energía" },
   { href: "#articulaciones", label: "Articulaciones" },
-  { href: "#defensas", label: "Defensas" },
+  { href: "#defensas", label: "Microbiota" },
   { href: "#omega", label: "Omega 3" },
   { href: "#huesos", label: "Huesos" },
   { href: "#mujer", label: "Mujer y vista" },
@@ -61,7 +61,7 @@ const chips = [
 
 <BaseLayout
   title="Nutralie: qué complemento elegir según tu objetivo | Farmacia Reig Canarias"
-  description="Guía de los complementos Nutralie de Farmacia Reig según tu objetivo: magnesio y descanso, estrés, articulaciones, colágeno, energía, memoria, defensas, microbiota, huesos y mujer. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
+  description="Guía de los complementos Nutralie de Farmacia Reig según tu objetivo: magnesio y descanso, articulaciones, colágeno, energía, microbiota, huesos y mujer. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
   path="/nutralie-canarias/"
   type="article"
   crumbs={[
@@ -71,7 +71,7 @@ const chips = [
   faqs={faqs}
   article={{
     headline: "Guía de complementos Nutralie en Canarias: cómo elegir cada uno según tu objetivo",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
   items={nutralieProducts.map((product) => ({ name: product.name, url: product.url }))}
 >
@@ -80,12 +80,13 @@ const chips = [
     <h1>Guía de complementos Nutralie en Canarias: cómo elegir cada uno según tu objetivo</h1>
     <p class="lead">
       Elige un objetivo y mira las fórmulas Complex de Farmacia Reig, con la pauta de cada envase.
+      Son complementos alimenticios: no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.
     </p>
     <ObjectiveChips items={chips} />
 
     <section class="guide-section" id="magnesio">
       <h2>Magnesio, descanso y estrés</h2>
-      <p>Para el magnesio de la noche o el estrés del día. Ashwagandha Complex puede tomarse mañana o noche.</p>
+      <p>Fórmulas de magnesio o ashwagandha. Ashwagandha Complex puede tomarse mañana o noche.</p>
       <ProductCards products={nutralieMagnesio} campaign="nutralie" guide="nutralie" />
     </section>
 
@@ -102,8 +103,8 @@ const chips = [
     </section>
 
     <section class="guide-section" id="defensas">
-      <h2>Defensas y microbiota</h2>
-      <p>Para la microbiota o un aporte de zinc. No tomes a la vez otros complementos con zinc.</p>
+      <h2>Microbiota y zinc</h2>
+      <p>Fórmulas de microbiota o un aporte de zinc. No tomes a la vez otros complementos con zinc.</p>
       <ProductCards products={nutralieDefensas} campaign="nutralie" guide="nutralie" />
       <p>
         Si buscas otras cepas o formatos, consulta la guía de
@@ -129,7 +130,7 @@ const chips = [
 
     <section class="guide-section" id="mujer">
       <h2>Mujer y vista</h2>
-      <p>Para el complemento de mujer o el cuidado de la vista. Revisa embarazo, lactancia y otros complementos con astaxantina.</p>
+      <p>Fórmulas que se consultan como complemento de mujer, o con luteína, astaxantina y zeaxantina. Revisa embarazo, lactancia y otros complementos con astaxantina.</p>
       <ProductCards products={nutralieMujerVista} campaign="nutralie" guide="nutralie" />
     </section>
 
@@ -183,14 +184,14 @@ const chips = [
       </a>
     </div>
     <p>
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
       por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
     </p>
 
     <p class="note">
       Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
       El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
-      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
       Si la farmacia está abierta, la recogida está lista prácticamente al momento.
       Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>

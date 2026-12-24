@@ -19,8 +19,8 @@ import { wa } from "../../data/site";
 
 const faqs = [
   {
-    q: "¿Qué Kobho elijo para dormir mejor?",
-    a: "Neuro Sleep combina melatonina, ashwagandha, triptófano, magnesio y glicina, y se toma con la cena en ciclos de 28 días. Trimagnesium aporta magnesio y puede tomarse antes de dormir. Si tomas medicación, consúltanos antes.",
+    q: "¿Qué Kobho elijo si busco una fórmula de descanso nocturno?",
+    a: "Neuro Sleep combina melatonina, ashwagandha, triptófano, magnesio y glicina, y se toma con la cena en ciclos de 28 días. Trimagnesium aporta magnesio y puede tomarse antes de dormir. Si tomas medicación, consúltanos antes. Los complementos no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.",
   },
   {
     q: "¿Qué diferencia hay entre el Pre-Post Probiótico de 60 y el de 90 cápsulas?",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "¿Kobho GLP es un medicamento?",
-    a: "No. Es un complemento alimenticio pensado para apoyar el control del apetito. No sustituye una dieta equilibrada ni ningún tratamiento. Si tomas medicación, consulta a tu médico o farmacéutico.",
+    a: "No. Es un complemento alimenticio que se consulta en relación con el apetito. No sustituye una dieta variada, un diagnóstico ni ningún tratamiento. Si tomas medicación, consulta a tu médico o farmacéutico.",
   },
   {
     q: "¿Puedo combinar varios complementos Kobho?",
@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "¿Los complementos Kobho son medicamentos?",
-    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un tratamiento médico.",
+    a: "No. Son complementos alimenticios y no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.",
   },
 ];
 
@@ -56,7 +56,7 @@ const chips = [
   { href: "#descanso", label: "Descanso" },
   { href: "#digestion", label: "Digestión" },
   { href: "#piel", label: "Piel" },
-  { href: "#defensas", label: "Defensas" },
+  { href: "#defensas", label: "Antioxidantes" },
   { href: "#deporte", label: "Deporte" },
   { href: "#apetito", label: "Apetito" },
   { href: "#menopausia", label: "Menopausia" },
@@ -65,7 +65,7 @@ const chips = [
 
 <BaseLayout
   title="Kobho Labs: qué complemento elegir según tu objetivo | Farmacia Reig Canarias"
-  description="Guía de los complementos Kobho Labs de Farmacia Reig según tu objetivo: descanso, magnesio, digestión, piel, defensas, deporte, control del apetito y menopausia. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
+  description="Guía de los complementos Kobho Labs de Farmacia Reig según tu objetivo: descanso, magnesio, digestión, piel, antioxidantes, deporte, apetito y menopausia. Te asesoramos en Vecindario y enviamos a todas las islas de Canarias."
   path="/kobho-labs-canarias/"
   type="article"
   crumbs={[
@@ -75,7 +75,7 @@ const chips = [
   faqs={faqs}
   article={{
     headline: "Guía de Kobho Labs en Canarias: cómo elegir cada complemento según tu objetivo",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
   items={kobhoProducts.map((product) => ({ name: product.name, url: product.url }))}
 >
@@ -84,12 +84,13 @@ const chips = [
     <h1>Guía de Kobho Labs en Canarias: cómo elegir cada complemento según tu objetivo</h1>
     <p class="lead">
       Elige un objetivo y mira las fórmulas Kobho de Farmacia Reig, con la pauta de cada envase.
+      Son complementos alimenticios: no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.
     </p>
     <ObjectiveChips items={chips} />
 
     <section class="guide-section" id="descanso">
       <h2>Descanso y magnesio</h2>
-      <p>Para el descanso nocturno o un aporte de magnesio. Si tomas medicación, consulta antes.</p>
+      <p>Fórmulas que se consultan para el descanso nocturno o un aporte de magnesio. Si tomas medicación, consulta antes.</p>
       <ProductCards products={kobhoDescanso} campaign="kobho_labs" guide="kobho_labs" />
     </section>
 
@@ -105,12 +106,12 @@ const chips = [
 
     <section class="guide-section" id="piel">
       <h2>Piel</h2>
-      <p>Para cuidar la piel desde dentro, con colágeno y ácido hialurónico en viales.</p>
+      <p>Colágeno y ácido hialurónico en viales. Consulta la pauta de cada envase.</p>
       <ProductCards products={kobhoPiel} campaign="kobho_labs" guide="kobho_labs" />
     </section>
 
     <section class="guide-section" id="defensas">
-      <h2>Defensas</h2>
+      <h2>Antioxidantes y vitamina C</h2>
       <p>Para un aporte antioxidante o de vitamina C, según lo que indique cada envase.</p>
       <ProductCards products={kobhoAntioxidantes} campaign="kobho_labs" guide="kobho_labs" />
     </section>
@@ -123,13 +124,13 @@ const chips = [
 
     <section class="guide-section" id="apetito">
       <h2>Apetito</h2>
-      <p>Complemento para apoyar el control del apetito. No sustituye una dieta ni un tratamiento.</p>
+      <p>Complemento que se consulta en relación con el apetito. No sustituye una dieta variada ni un diagnóstico o tratamiento médico.</p>
       <ProductCards products={kobhoApetito} campaign="kobho_labs" guide="kobho_labs" />
     </section>
 
     <section class="guide-section" id="menopausia">
       <h2>Menopausia</h2>
-      <p>Para la menopausia. Si hay tratamiento hormonal, consulta antes al médico o al farmacéutico.</p>
+      <p>Fórmula que se consulta en peri y menopausia. Si hay tratamiento hormonal, consulta antes al médico o al farmacéutico.</p>
       <ProductCards products={kobhoMenopausia} campaign="kobho_labs" guide="kobho_labs" />
     </section>
 
@@ -165,14 +166,14 @@ const chips = [
       </a>
     </div>
     <p>
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
       por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
     </p>
 
     <p class="note">
       Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
       El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
-      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
       Si la farmacia está abierta, la recogida está lista prácticamente al momento.
       Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>

@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
+import HoursNote from "../components/HoursNote.astro";
 import PhoneIcon from "../components/PhoneIcon.astro";
+import ReviewerByline from "../components/ReviewerByline.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import { SITE, abs } from "../data/site";
 
@@ -39,7 +41,17 @@ const {
 
 const canonical = abs(path);
 const pharmacyId = `${SITE.origin}/#pharmacy`;
-const orgId = `${SITE.origin}/#organization`;
+const reviewerId = `${SITE.origin}/#ovidio-vidal`;
+
+const reviewer = {
+  "@type": "Person",
+  "@id": reviewerId,
+  name: SITE.reviewer.name,
+  jobTitle: SITE.reviewer.jobTitle,
+  identifier: SITE.reviewer.identifier,
+  sameAs: SITE.reviewer.linkedin,
+  worksFor: { "@id": pharmacyId },
+};
 
 const pharmacy = {
   "@type": ["Pharmacy", "Organization"],
@@ -76,6 +88,8 @@ const pharmacy = {
     latitude: SITE.lat,
     longitude: SITE.lng,
   },
+  description:
+    "Horario habitual de lunes a viernes de 8:30 a 20:30. En días de guardia de Santa Lucía de Tirajana también abre sábados, domingos y festivos.",
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -97,6 +111,7 @@ const pharmacy = {
 
 const graph: Record<string, unknown>[] = [
   pharmacy,
+  reviewer,
   {
     "@type": "WebSite",
     "@id": `${SITE.origin}/#website`,
@@ -114,6 +129,8 @@ const graph: Record<string, unknown>[] = [
     inLanguage: "es-ES",
     isPartOf: { "@id": `${SITE.origin}/#website` },
     about: { "@id": pharmacyId },
+    reviewedBy: { "@id": reviewerId },
+    ...(article ? { dateModified: article.dateModified } : {}),
   },
 ];
 
@@ -137,7 +154,8 @@ if (article) {
     description,
     inLanguage: "es-ES",
     dateModified: article.dateModified,
-    author: { "@id": pharmacyId },
+    author: { "@id": reviewerId },
+    reviewedBy: { "@id": reviewerId },
     publisher: { "@id": pharmacyId },
     mainEntityOfPage: { "@id": `${canonical}#webpage` },
     about: { "@id": pharmacyId },
@@ -208,7 +226,7 @@ const onGuide = guides.some((guide) => guide.href === path);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="index,follow" />
-    <meta name="author" content="Farmacia Reig" />
+    <meta name="author" content="Ovidio Vidal, Farmacia Reig" />
     <meta name="msvalidate.01" content="4773DE08082BB59947C175C0FBA80912" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content={type} />
@@ -288,6 +306,7 @@ const onGuide = guides.some((guide) => guide.href === path);
       </div>
     </div>
     <main id="contenido">
+      {article && <ReviewerByline dateModified={article.dateModified} />}
       <slot />
     </main>
     <footer class="site-footer">
@@ -301,9 +320,9 @@ const onGuide = guides.some((guide) => guide.href === path);
           <p>
             <a href={SITE.maps} rel="noopener">Cómo llegar en Google Maps</a><br />
             <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
-            · <a class="contact-link" href={SITE.whatsapp}><WhatsAppIcon />WhatsApp 697 819 766</a><br />
-            lunes a viernes, de 8:30 a 20:30. Sábado y domingo cerrado.
+            · <a class="contact-link" href={SITE.whatsapp}><WhatsAppIcon />WhatsApp 697 819 766</a>
           </p>
+          <HoursNote />
         </div>
         <div>
           <strong>Guías</strong>

@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "¿Qué uso si tengo rojeces o la piel reactiva?",
-    a: "La Solución Reguladora-AR está pensada para pieles sensibles, reactivas, con cuperosis y rojeces, y la Bruma Fitoactiva Calmante alivia la piel irritada. Si las rojeces persisten, consulta a tu médico.",
+    a: "La Solución Reguladora-AR está pensada para pieles sensibles, reactivas, con cuperosis y rojeces, y la Bruma Fitoactiva Calmante se usa sobre piel irritada. Si las rojeces persisten, consulta a tu médico.",
   },
   {
     q: "¿Puedo usar Arturo Alba en el embarazo?",
@@ -71,7 +71,7 @@ const chips = [
   faqs={faqs}
   article={{
     headline: "Guía de Arturo Alba en Canarias: cómo elegir tu rutina según tu piel",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
   items={arturoAlbaProducts.map((product) => ({ name: product.name, url: product.url }))}
 >
@@ -80,6 +80,10 @@ const chips = [
     <h1>Guía de Arturo Alba en Canarias: cómo elegir tu rutina según tu piel</h1>
     <p class="lead">
       Elige un objetivo, mira las fichas de ese bloque y añade un solo tratamiento nuevo cada vez.
+    </p>
+    <p class="note">
+      Evita el contacto directo con los ojos. No apliques ácidos exfoliantes ni retinoides sobre el párpado móvil ni el borde ocular.
+      Introduce retinoides y ácidos de forma progresiva y usa fotoprotección todos los días.
     </p>
     <ObjectiveChips items={chips} />
 
@@ -115,7 +119,7 @@ const chips = [
 
     <section class="guide-section" id="contorno">
       <h2>Contorno y escote</h2>
-      <p>Para ojos, pestañas, cejas, cuello y escote, con cuidado extra si el producto lleva retinol.</p>
+      <p>Para el contorno, pestañas, cejas, cuello y escote, con cuidado extra si el producto lleva retinol. Evita el contacto directo con los ojos y no apliques ácidos ni retinoides de renovación sobre el párpado móvil ni el borde ocular.</p>
       <ProductCards products={arturoAlbaZonas} campaign="arturo_alba" guide="arturo_alba" />
     </section>
 
@@ -133,6 +137,8 @@ const chips = [
           <li><strong>Después de renovar, reparar:</strong> la crema Hidratante Regenerante y el bálsamo Rapsodia se aplican solos o tras los sérums; Rapsodia, después del retinoide.</li>
           <li><strong>Protector solar todos los días</strong> si usas renovadores, como indican las fichas de la Fórmula Renovadora, la Infusión Absoluta y la Fórmula Cuello y Escote.</li>
           <li><strong>Introduce poco a poco</strong> los productos con retinol o ácidos; si aparece irritación, espacia el uso.</li>
+          <li><strong>Ojos:</strong> evita el contacto directo. No apliques ácidos exfoliantes ni retinoides sobre el párpado móvil ni el borde ocular.</li>
+          <li><strong>Fotoprotección diaria</strong> si usas renovadores, también para reaplicar durante el día.</li>
         </ul>
       </GuideFold>
       <GuideFold title="Embarazo, lactancia y precauciones">
@@ -168,21 +174,22 @@ const chips = [
       </a>
     </div>
     <p>
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30,
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
       por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
     </p>
 
     <p class="note">
       Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
       El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
-      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30.
+      También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
       Si la farmacia está abierta, la recogida está lista prácticamente al momento.
       Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
 
     <p class="disclaimer">
       Este contenido es orientativo y de uso de producto. Sigue el modo de empleo de cada envase.
-      Los productos con retinol o ácidos se introducen poco a poco.
+      Evita el contacto directo con los ojos y no apliques ácidos exfoliantes ni retinoides sobre el párpado móvil ni el borde ocular.
+      Introduce retinoides y ácidos de forma progresiva y usa fotoprotección diaria.
       Si estás embarazada, en periodo de lactancia o tienes dudas sobre combinaciones, consulta a tu médico o al farmacéutico.
     </p>
 
