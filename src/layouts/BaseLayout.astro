@@ -5,6 +5,7 @@ import PhoneIcon from "../components/PhoneIcon.astro";
 import ReviewerByline from "../components/ReviewerByline.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import { SITE, abs } from "../data/site";
+import { specialOpeningHoursSpecification } from "../data/guardias";
 
 interface Crumb {
   name: string;
@@ -98,6 +99,7 @@ const pharmacy = {
       closes: "20:30",
     },
   ],
+  specialOpeningHoursSpecification: specialOpeningHoursSpecification(),
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -272,6 +274,7 @@ const onGuide = guides.some((guide) => guide.href === path);
         </a>
         <nav class="nav-links" aria-label="Principal">
           <a href="/" aria-current={path === "/" ? "page" : undefined}>Inicio</a>
+          <a href="/farmacia-de-guardia-vecindario/" aria-current={path === "/farmacia-de-guardia-vecindario/" ? "page" : undefined}>Guardias</a>
           <details class="nav-dropdown">
             <summary class={onGuide ? "is-current" : undefined}>
               Guías
@@ -348,6 +351,7 @@ const onGuide = guides.some((guide) => guide.href === path);
             <a href="/kobho-labs-canarias/">Kobho Labs</a><br />
             <a href="/hivital-canarias/">Hivital</a><br />
             <a href="/nutralie-canarias/">Nutralie</a><br />
+            <a href="/farmacia-de-guardia-vecindario/">Farmacia de guardia en Vecindario</a><br />
             <a href="/sobre-farmacia-reig/">Sobre Farmacia Reig</a>
           </p>
         </div>

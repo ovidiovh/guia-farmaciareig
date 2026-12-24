@@ -1,0 +1,368 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { SITE, utm, wa } from "../data/site";
+import {
+  DISCLAIMER_BANNER,
+  GUARDIA_MONTHS,
+  GUARDIA_SHIFTS,
+  REIG_SHIFTS,
+  SOURCE_BANNER,
+  clientShiftPayload,
+} from "../data/guardias";
+
+const faqs = [
+  {
+    q: "¿A qué hora empieza y acaba la guardia?",
+    a: "Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.",
+  },
+  {
+    q: "¿Está abierta toda la noche?",
+    a: "Sí. De noche se atiende por la ventanilla de la farmacia.",
+  },
+  {
+    q: "¿Qué farmacia está de guardia otros días?",
+    a: "Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos (coflp.org). Puede haber cambios de guardia de última hora entre farmacias.",
+  },
+  {
+    q: "¿Dónde está?",
+    a: "C/ Guatiza, 10, 35110 Vecindario. Teléfono 928 122 044.",
+  },
+];
+
+const shiftsByMonth = GUARDIA_MONTHS.map((month) => ({
+  ...month,
+  shifts: GUARDIA_SHIFTS.filter((shift) => shift.monthKey === month.key),
+}));
+const clientShifts = clientShiftPayload();
+---
+
+<BaseLayout
+  title="Farmacia de guardia en Vecindario hoy y calendario 2027 · Farmacia Reig"
+  description="Consulta qué farmacia está de guardia hoy en Vecindario y Santa Lucía de Tirajana (24 horas, de 9:00 a 9:00 del día siguiente) y el calendario completo de 2027 con teléfonos y direcciones."
+  path="/farmacia-de-guardia-vecindario/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Farmacia de guardia en Vecindario", path: "/farmacia-de-guardia-vecindario/" },
+  ]}
+  faqs={faqs}
+  article={{
+    headline: "Farmacia de guardia en Vecindario: hoy y calendario 2027",
+    dateModified: "2026-12-24",
+  }}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Guardias · Vecindario · Santa Lucía de Tirajana</span>
+    <h1>Farmacia de guardia en Vecindario: hoy y calendario 2027</h1>
+    <p class="lead">
+      En la zona de Vecindario y Santa Lucía de Tirajana, cada guardia dura 24 horas seguidas: empieza a las 9:00 del día de turno y acaba a las 9:00 del día siguiente. Por la noche, con la puerta cerrada, se atiende por la ventanilla de la farmacia que esté de guardia.
+    </p>
+
+    <aside class="guardia-banner" aria-label="Fuente y aviso">
+      <p>{SOURCE_BANNER}</p>
+      <p>
+        Calendario oficial:
+        <a href="https://www.coflp.org" rel="noopener noreferrer">coflp.org</a>
+      </p>
+      <p>{DISCLAIMER_BANNER}</p>
+    </aside>
+
+    <section class="section" id="hoy">
+      <h2>Hoy está de guardia en Vecindario</h2>
+      <div class="guardia-today" id="guardia-today">
+        <p class="guardia-fallback">
+          Consulta el calendario completo de esta página para ver qué farmacia está de guardia.
+          Cada turno va de las 9:00 de un día a las 9:00 del día siguiente, hora de Canarias.
+          Si ahora son menos de las 9:00, sigue vigente la guardia que empezó ayer a las 9:00.
+        </p>
+      </div>
+      <div class="guardia-next-card" id="guardia-next" hidden></div>
+    </section>
+
+    <section class="section" id="semana">
+      <h2>Esta semana en Vecindario</h2>
+      <p>Los siete turnos a partir de la guardia vigente, con las dos fechas y las dos horas de cada uno.</p>
+      <div id="guardia-week">
+        <p class="guardia-fallback">
+          El listado de esta semana se actualiza con la hora de Canarias. Mientras tanto, usa el calendario completo más abajo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="nuestras-guardias">
+      <h2>Próximas guardias de Farmacia Reig (turno 5)</h2>
+      <p>
+        Farmacia Reig, C/ Guatiza, 10, Vecindario, cubre el turno 5. Cada fila indica el inicio y el final de la guardia.
+      </p>
+      <ol class="guardia-reig-list">
+        {REIG_SHIFTS.map((shift) => (
+          <li class="guardia-reig-item" data-fecha={shift.startIso} data-reig="SI">
+            <p class="guardia-range">{shift.rangeLabel}</p>
+            <p>
+              Desde las 9:00 del {shift.fromLabel.replace(", 9:00", "")} hasta las 9:00 del {shift.toLabel.replace(", 9:00", "")}.
+            </p>
+            <p>{shift.farmacia_titular}</p>
+            <p>{shift.direccion}</p>
+            <p>
+              Teléfono
+              <a class="contact-link" href={shift.telHref}><PhoneIcon />{shift.telefono}</a>
+            </p>
+            {shift.note && <p class="guardia-note">{shift.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section" id="calendario">
+      <h2>Calendario completo de guardias 2027 (zona Vecindario – Santa Lucía)</h2>
+      <p>
+        El calendario publicado cubre del 24 de diciembre de 2026 al 31 de diciembre de 2027.
+        Cada fila muestra las dos fechas, las dos horas, la farmacia, la dirección y el teléfono.
+      </p>
+
+      <div class="guardia-filters">
+        <label>
+          Mes
+          <select id="guardia-month">
+            <option value="all">Todos los meses</option>
+            {GUARDIA_MONTHS.map((month) => (
+              <option value={month.key}>{month.label}</option>
+            ))}
+          </select>
+        </label>
+        <label class="guardia-toggle">
+          <input type="checkbox" id="guardia-reig-only" />
+          Solo Farmacia Reig
+        </label>
+      </div>
+
+      {shiftsByMonth.map((month) => (
+        <section class="guardia-month" data-month={month.key} id={`mes-${month.key}`}>
+          <h3>{month.label}</h3>
+          <ol class="guardia-full-list">
+            {month.shifts.map((shift) => (
+              <li
+                class:list={["guardia-full-item", shift.isReig && "is-reig"]}
+                data-fecha={shift.startIso}
+                data-month={shift.monthKey}
+                data-reig={shift.isReig ? "SI" : "NO"}
+              >
+                <p class="guardia-range">{shift.rangeLabel}</p>
+                <p class="guardia-range-detail">
+                  Desde las 9:00 del {shift.fromLabel.replace(", 9:00", "")} hasta las 9:00 del {shift.toLabel.replace(", 9:00", "")}.
+                </p>
+                <p class="guardia-pharmacy">
+                  {shift.farmacia_titular}
+                  {shift.isReig && <span class="guardia-badge">Farmacia Reig</span>}
+                </p>
+                <p>{shift.direccion}</p>
+                <p>
+                  Teléfono
+                  <a class="contact-link" href={shift.telHref}><PhoneIcon />{shift.telefono}</a>
+                </p>
+                {shift.note && <p class="guardia-note">{shift.note}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <aside class="guardia-banner" aria-label="Fuente y aviso">
+        <p>{SOURCE_BANNER}</p>
+        <p>
+          Calendario oficial:
+          <a href="https://www.coflp.org" rel="noopener noreferrer">coflp.org</a>
+        </p>
+        <p>{DISCLAIMER_BANNER}</p>
+      </aside>
+    </section>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details>
+        <summary>¿A qué hora empieza y acaba la guardia?</summary>
+        <p>Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.</p>
+      </details>
+      <details>
+        <summary>¿Está abierta toda la noche?</summary>
+        <p>Sí. De noche se atiende por la ventanilla de la farmacia.</p>
+      </details>
+      <details>
+        <summary>¿Qué farmacia está de guardia otros días?</summary>
+        <p>
+          Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos
+          (<a href="https://www.coflp.org" rel="noopener noreferrer">coflp.org</a>).
+          Puede haber cambios de guardia de última hora entre farmacias.
+        </p>
+      </details>
+      <details>
+        <summary>¿Dónde está?</summary>
+        <p>
+          C/ Guatiza, 10, 35110 Vecindario. Teléfono
+          <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>.
+        </p>
+      </details>
+    </div>
+
+    <section class="section">
+      <h2>Contacto y cómo llegar</h2>
+      <p>
+        Farmacia Reig está en C/ Guatiza, 10, 35110 Vecindario, frente al Centro de Salud.
+        En horario habitual abrimos de lunes a viernes, de 8:30 a 20:30. En los días de guardia de esta lista, el turno cubre las 24 horas.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
+        <a class="btn btn-ghost" href={wa("Hola, quiero consultar el horario de guardia de Farmacia Reig")}><WhatsAppIcon />WhatsApp 697 819 766</a>
+        <a class="btn btn-ghost" href={SITE.maps} rel="noopener">Google Maps</a>
+        <a class="btn btn-ghost" href={utm(SITE.store + "/", "guardias")}>Ir a Farmaciareig.net</a>
+      </div>
+    </section>
+  </article>
+
+  <script type="application/json" id="guardia-data" set:html={JSON.stringify({
+    shifts: clientShifts,
+    maps: SITE.maps,
+    whatsapp: SITE.whatsapp,
+  })} />
+  <script>
+    type Shift = {
+      fecha: string;
+      endIso: string;
+      rangeLabel: string;
+      rangeSentence: string;
+      farmacia_titular: string;
+      direccion: string;
+      telefono: string;
+      telHref: string;
+      isReig: boolean;
+      note: string;
+    };
+
+    const dataEl = document.getElementById("guardia-data");
+    const todayEl = document.getElementById("guardia-today");
+    const nextEl = document.getElementById("guardia-next");
+    const weekEl = document.getElementById("guardia-week");
+    const monthSelect = document.getElementById("guardia-month") as HTMLSelectElement | null;
+    const reigOnly = document.getElementById("guardia-reig-only") as HTMLInputElement | null;
+
+    function canaryParts(date = new Date()) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Atlantic/Canary",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        hourCycle: "h23",
+      }).formatToParts(date);
+      const read = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+      return {
+        iso: `${read("year")}-${read("month")}-${read("day")}`,
+        hour: Number(read("hour")),
+      };
+    }
+
+    function addDaysIso(isoDate: string, days: number) {
+      const [year, month, day] = isoDate.split("-").map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day + days));
+      return date.toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(value: string) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function shiftCard(shift: Shift, maps: string, whatsapp: string, heading?: string) {
+      const badge = shift.isReig ? `<span class="guardia-badge">Farmacia Reig</span>` : "";
+      const note = shift.note ? `<p class="guardia-note">${escapeHtml(shift.note)}</p>` : "";
+      const reigLinks = shift.isReig
+        ? `<p class="cta-row">
+            <a class="btn btn-ghost" href="${maps}" rel="noopener">Google Maps</a>
+            <a class="btn btn-ghost" href="${whatsapp}">WhatsApp</a>
+          </p>`
+        : "";
+      return `
+        ${heading ? `<p class="guardia-card-kicker">${heading}</p>` : ""}
+        <p class="guardia-pharmacy">${escapeHtml(shift.farmacia_titular)} ${badge}</p>
+        <p class="guardia-range">${escapeHtml(shift.rangeSentence)}</p>
+        <p>${escapeHtml(shift.direccion)}</p>
+        <p>Teléfono <a class="contact-link" href="${shift.telHref}">${escapeHtml(shift.telefono)}</a></p>
+        ${note}
+        ${reigLinks}
+      `;
+    }
+
+    if (dataEl && todayEl && nextEl && weekEl) {
+      const payload = JSON.parse(dataEl.textContent || "{}") as {
+        shifts: Shift[];
+        maps: string;
+        whatsapp: string;
+      };
+      const byDate = new Map(payload.shifts.map((shift) => [shift.fecha, shift]));
+      const now = canaryParts();
+      const activeStart = now.hour < 9 ? addDaysIso(now.iso, -1) : now.iso;
+      const active = byDate.get(activeStart);
+      const next = active ? byDate.get(addDaysIso(active.fecha, 1)) : undefined;
+
+      const renderWeek = (fromFecha: string) => {
+        const week = payload.shifts.filter((shift) => shift.fecha >= fromFecha).slice(0, 7);
+        weekEl.innerHTML = `<ol class="guardia-week-list">${week
+          .map(
+            (shift) => `
+              <li class="guardia-week-item${shift.isReig ? " is-reig" : ""}" data-fecha="${shift.fecha}">
+                <p class="guardia-range">${escapeHtml(shift.rangeLabel)}</p>
+                <p class="guardia-pharmacy">${escapeHtml(shift.farmacia_titular)}${shift.isReig ? ` <span class="guardia-badge">Farmacia Reig</span>` : ""}</p>
+                <p>${escapeHtml(shift.direccion)}</p>
+                <p>Teléfono <a class="contact-link" href="${shift.telHref}">${escapeHtml(shift.telefono)}</a></p>
+                ${shift.note ? `<p class="guardia-note">${escapeHtml(shift.note)}</p>` : ""}
+              </li>`,
+          )
+          .join("")}</ol>`;
+      };
+
+      if (active) {
+        todayEl.classList.toggle("is-reig", active.isReig);
+        todayEl.innerHTML = shiftCard(active, payload.maps, payload.whatsapp);
+        if (next) {
+          nextEl.hidden = false;
+          nextEl.classList.toggle("is-reig", next.isReig);
+          nextEl.innerHTML = shiftCard(next, payload.maps, payload.whatsapp, "Siguiente guardia");
+        }
+        renderWeek(active.fecha);
+      } else {
+        const upcoming = payload.shifts.find((shift) => shift.fecha >= now.iso) ?? payload.shifts[0];
+        todayEl.innerHTML = `<p class="guardia-fallback">Si ahora son menos de las 9:00, sigue vigente la guardia que empezó ayer a las 9:00. El calendario publicado en esta página empieza el 24 de diciembre de 2026 a las 9:00, así que ese turno anterior no aparece aquí. Consulta el calendario completo más abajo.</p>`;
+        if (upcoming) {
+          nextEl.hidden = false;
+          nextEl.classList.toggle("is-reig", upcoming.isReig);
+          nextEl.innerHTML = shiftCard(upcoming, payload.maps, payload.whatsapp, "Siguiente guardia publicada");
+          renderWeek(upcoming.fecha);
+        }
+      }
+    }
+
+    function applyFilters() {
+      const month = monthSelect?.value ?? "all";
+      const onlyReig = Boolean(reigOnly?.checked);
+      document.querySelectorAll<HTMLElement>(".guardia-month").forEach((section) => {
+        let visible = 0;
+        section.querySelectorAll<HTMLElement>(".guardia-full-item").forEach((item) => {
+          const monthOk = month === "all" || item.dataset.month === month;
+          const reigOk = !onlyReig || item.dataset.reig === "SI";
+          const show = monthOk && reigOk;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        section.hidden = visible === 0;
+      });
+    }
+
+    monthSelect?.addEventListener("change", applyFilters);
+    reigOnly?.addEventListener("change", applyFilters);
+  </script>
+</BaseLayout>
