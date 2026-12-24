@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "¿Cómo elijo un sujetador postoperatorio VOE?",
-    a: "Necesitas contorno bajo pecho y copa. En el modelo 2012-VF, según la ficha oficial del fabricante (VOE), 90 = S, 95 = M y 100 = L, con gama de la 80 a la 105. Elige cremallera frontal si no puedes levantar bien los brazos. Confirma copa, talla y color con el farmacéutico o el técnico ortopeda antes de comprar.",
+    a: "Necesitas contorno bajo pecho y copa. En el modelo 2012-VF, según la ficha oficial del fabricante (VOE), 90 = S, 95 = M y 100 = L, con gama de la 80 a la 105. Elige cremallera frontal si no puedes levantar bien los brazos. Lo habitual es llegar ya con la talla que te ha previsto el cirujano para después de la intervención. Confirma copa, talla y color con el farmacéutico o el técnico ortopeda antes de comprar.",
   },
   {
     q: "¿Qué faja pido después de una liposucción o de un BBL?",
@@ -33,7 +33,11 @@ const faqs = [
   },
   {
     q: "¿Por qué pedirla desde stock en Canarias?",
-    a: "Si la cirugía tiene fecha, un envío desde la Península puede quedar retenido en aduanas o pendiente de DUA. Los pedidos de Farmacia Reig salen de Gran Canaria por Correos hacia las 8 Islas Canarias, sin ese trámite. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la fecha es ajustada, confirma stock y plazo por WhatsApp o recoge la prenda en Vecindario: si la farmacia está abierta, está lista prácticamente al momento.",
+    a: "Si la cirugía tiene fecha, un envío desde la Península puede quedar retenido en aduanas o pendiente de DUA. Los pedidos de Farmacia Reig salen de Gran Canaria por Correos hacia las 8 Islas Canarias, sin ese trámite. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la fecha de cirugía es muy justa, en mostrador recomendamos primero confirmar stock por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766, dejar la prenda reservada y, si puedes acercarte a Vecindario, recogerla en farmacia. Una vez sale el pedido con Correos, la farmacia no tiene control sobre el tránsito.",
+  },
+  {
+    q: "¿Hace falta cita para que me tomen las medidas?",
+    a: "No. En nuestra ortopedia en Vecindario tomamos las medidas sobre la marcha, sin necesidad de cita previa, de lunes a viernes de 8:30 a 20:30. Si traes la talla de otra marca, tomamos medidas nuevas: cada casa comercial trabaja con tablas y medidas diferentes.",
   },
   {
     q: "¿Puedo devolver una faja o un sujetador postoperatorio?",
@@ -62,12 +66,14 @@ const faqs = [
     <h1>Prendas postoperatorias VOE en Canarias: cómo elegir talla y compresión (mentonera, sujetador y faja)</h1>
     <p class="lead">
       La prenda correcta es la que indica tu cirujano, en la talla que corresponde a tus centímetros.
+      En nuestra ortopedia en Vecindario, las prendas VOE que más se piden son fajas y sujetadores postoperatorios.
       Te ayudamos a medir, a comparar modelos y a saber cuándo hay que volver a consultar. Cada enlace abre la ficha correspondiente en farmaciareig.net.
     </p>
 
     <div class="answer">
       <strong>En resumen.</strong>
       Mide en centímetros, no a ojo. Mentonera: contorno de cuello. Sujetador: contorno bajo pecho y copa. Faja: cintura, cadera y, si baja de la rodilla, muslo.
+      En mostrador, lo habitual es llegar ya con la talla que te ha previsto el cirujano para después de la intervención.
       Compra el modelo que te hayan pautado, lava a mano y pide desde stock en Gran Canaria. El pedido sale por Correos, sin aduanas ni DUA, y la entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas.
       Si dudas, envía las medidas por WhatsApp al 697 819 766. Te orienta el farmacéutico o el técnico ortopeda.
     </div>
@@ -113,10 +119,31 @@ const faqs = [
       Confirma siempre la talla en la ficha actual antes de comprar.
     </p>
 
+    <h2>En nuestra ortopedia en Vecindario</h2>
+    <p>
+      Las prendas VOE que más se piden en mostrador son fajas y sujetadores postoperatorios.
+      En la práctica habitual, las pacientes llegan ya orientadas por su cirujano con la talla prevista para después de la intervención, tanto si es de mama como de abdomen o de liposucción.
+      Cuando se sigue esa indicación quirúrgica, es raro equivocarse de talla.
+    </p>
+    <p>
+      Las medidas de ortopedia las tomamos en la farmacia sobre la marcha, sin necesidad de cita previa, en nuestro horario habitual: lunes a viernes, de 8:30 a 20:30.
+      Si traes la talla de otra marca, nunca conviene trasladarla tal cual. Siempre tomamos medidas nuevas, porque cada casa comercial trabaja con tablas y medidas diferentes.
+    </p>
+    <p>
+      Si la fecha de cirugía es muy justa, en mostrador recomendamos primero confirmar stock por teléfono en el
+      <a href="tel:+34928122044">928 122 044</a>
+      o por WhatsApp en el
+      <a href={wa("Hola, necesito confirmar stock de una prenda postoperatoria VOE porque la fecha de cirugía es muy justa")}>697 819 766</a>,
+      dejar la prenda reservada y, si puedes acercarte a Vecindario, recogerla en farmacia.
+      Una vez sale el pedido con Correos, la farmacia no tiene control sobre el tránsito.
+    </p>
+
     <h2>Cómo elegir la talla</h2>
     <ul class="clean">
       <li><strong>Empieza por el modelo pautado.</strong> La talla se elige dentro de esa prenda. Una mentonera, un sujetador y una faja no se tallan igual.</li>
+      <li><strong>Si el cirujano ya te ha indicado una talla,</strong> sigue esa indicación. En mostrador es lo habitual, y es raro equivocarse cuando se respeta.</li>
       <li><strong>Usa los centímetros, no la talla de vestir.</strong> Una S de mentonera no equivale a una S de faja.</li>
+      <li><strong>Si traes la talla de otra marca,</strong> no la traslades. Tomamos medidas nuevas, porque cada casa comercial trabaja con tablas y medidas diferentes.</li>
       <li><strong>Si una medida queda en el límite de dos tallas,</strong> no bajes de talla para “apretar más”. Anota el valor y confirma con la tabla de esa ficha.</li>
       <li><strong>Si dos medidas apuntan a tallas distintas,</strong> no promedies. Consulta al farmacéutico o al técnico ortopeda con todas las cifras.</li>
       <li><strong>La compresión no se elige por intuición.</strong> Una prenda más justa no es mejor. El modelo, la zona y el tiempo de uso los marca el cirujano.</li>
@@ -127,7 +154,7 @@ const faqs = [
     <ul class="clean">
       <li>Elegir una talla más pequeña pensando que más apretado es mejor. Una prenda demasiado justa puede marcar la piel, doler o dificultar la circulación.</li>
       <li>Medir después de un día de pie, o con la zona ya hinchada, y comprar esa talla como si fuera la definitiva.</li>
-      <li>Copiar la talla de otra persona, de otra marca o de una faja de vestir.</li>
+      <li>Copiar la talla de otra persona, de otra marca o de una faja de vestir. Cada casa comercial trabaja con tablas y medidas diferentes, así que siempre conviene tomar medidas nuevas.</li>
       <li>Medir sobre un jersey, un vendaje grueso o un apósito, o hundir la cinta para “ganar” centímetros.</li>
       <li>Comprar una faja abdominal cuando el cirujano pidió cobertura de muslo, o una mentonera estándar cuando pidió más compresión.</li>
       <li>Subir la prenda a tirones, dejar arrugas sobre la cicatriz o doblar el borde para que “sujete más”.</li>
@@ -138,6 +165,7 @@ const faqs = [
     <h2>Comparativa de prendas VOE</h2>
     <p>
       El tipo de prenda lo marca la zona operada. Esta comparativa orienta; no sustituye la indicación del cirujano.
+      En nuestra ortopedia, las prendas VOE más solicitadas son las fajas y los sujetadores postoperatorios.
     </p>
     <ul class="clean">
       <li><strong>Mentón, papada, cuello o lifting cervicofacial.</strong> Mentonera. Estándar 1003, reforzada 1002 o sin costuras 1006, según la compresión y el roce que indique el cirujano.</li>
@@ -193,7 +221,8 @@ const faqs = [
       Una faja o una mentonera no admite improvisar el día anterior. Un pedido que sale de la Península hacia Canarias puede retrasarse en aduanas o quedar pendiente de DUA.
       Farmacia Reig prepara el pedido en Vecindario y lo envía por Correos solo a las 8 Islas Canarias, sin ese trámite. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas.
       Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
-      Si la fecha de cirugía es ajustada, confirma stock y plazo por WhatsApp o recoge la prenda en la C. Guatiza, 10. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Si la fecha de cirugía es muy justa, en mostrador recomendamos primero confirmar stock por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766, dejar la prenda reservada y, si puedes acercarte a Vecindario, recogerla en farmacia, en la C. Guatiza, 10.
+      Una vez sale el pedido con Correos, la farmacia no tiene control sobre el tránsito.
       Ni alquilamos ni queremos alquilar: la prenda se compra.
     </p>
 
