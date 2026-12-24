@@ -645,6 +645,21 @@ h3 { font-size: 1.18rem; font-weight: 600; margin: 0 0 8px; }
   margin: 20px 0 8px;
 }
 .answer strong { color: var(--green); }
+.answer p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.answer p:last-child { margin-bottom: 0; }
+.answer ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.answer li {
+  margin: 0.32rem 0;
+  line-height: 1.45;
+}
+.answer li:last-child { margin-bottom: 0; }
+.measure p + p { margin-top: 8px; }
 
 .note, .disclaimer {
   background: var(--bg-subtle);
@@ -1245,6 +1260,8 @@ ul.sources a { overflow-wrap: anywhere; }
   .hero,
   .page-hero { padding-top: 32px; }
   .lead, .hero .lead, .page-hero .lead { max-width: none; font-size: 1.08rem; }
+  .answer { padding: 16px 16px 16px 14px; }
+  .answer li { margin: 0.38rem 0; }
   .card-photo { height: 168px; }
   .cta-row .btn { flex: 1 1 auto; }
   .product-cards { grid-template-columns: 1fr; }

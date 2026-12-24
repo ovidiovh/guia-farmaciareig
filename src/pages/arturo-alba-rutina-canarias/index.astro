@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "¿Cómo llega el pedido a mi isla?",
-    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
   },
 ];
 
@@ -81,6 +81,16 @@ const chips = [
     <p class="lead">
       Elige un objetivo, mira las fichas de ese bloque y añade un solo tratamiento nuevo cada vez.
     </p>
+    <div class="answer">
+      <p><strong>En resumen.</strong> Un objetivo principal y un solo tratamiento nuevo cada vez.</p>
+      <ul>
+        <li><strong>Empieza:</strong> por una buena limpieza.</li>
+        <li><strong>Renovación:</strong> siempre con protector solar de día.</li>
+        <li><strong>Manchas:</strong> despigmentante, antioxidante e Íride, con solar diario.</li>
+        <li><strong>No acumular:</strong> ácidos y retinol la misma noche.</li>
+        <li><strong>Embarazo:</strong> el Despigmentante Alta Potencia lleva retinol. Consulta antes.</li>
+      </ul>
+    </div>
     <p class="note">
       Evita el contacto directo con los ojos. No apliques ácidos exfoliantes ni retinoides sobre el párpado móvil ni el borde ocular.
       Introduce retinoides y ácidos de forma progresiva y usa fotoprotección todos los días.
@@ -119,7 +129,8 @@ const chips = [
 
     <section class="guide-section" id="contorno">
       <h2>Contorno y escote</h2>
-      <p>Para el contorno, pestañas, cejas, cuello y escote, con cuidado extra si el producto lleva retinol. Evita el contacto directo con los ojos y no apliques ácidos ni retinoides de renovación sobre el párpado móvil ni el borde ocular.</p>
+      <p>Para el contorno, pestañas, cejas, cuello y escote, con cuidado extra si el producto lleva retinol.</p>
+      <p>Evita el contacto directo con los ojos y no apliques ácidos ni retinoides de renovación sobre el párpado móvil ni el borde ocular.</p>
       <ProductCards products={arturoAlbaZonas} campaign="arturo_alba" guide="arturo_alba" />
     </section>
 
@@ -144,8 +155,12 @@ const chips = [
       <GuideFold title="Embarazo, lactancia y precauciones">
         <p>
           El Despigmentante Alta Potencia no debe usarse en embarazo ni lactancia porque lleva retinol.
+        </p>
+        <p>
           La Fórmula Renovadora indica precaución en el embarazo: solo 1–2 noches por semana.
           El Contorno de Ojos 360 no se indica como apto en embarazo.
+        </p>
+        <p>
           Si tienes dudas, consulta a tu médico o al farmacéutico de Farmacia Reig.
         </p>
       </GuideFold>
@@ -174,14 +189,21 @@ const chips = [
       </a>
     </div>
     <p>
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
-      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
+    </p>
+    <p>
+      Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
 
     <p class="note">
-      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
-      La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA.
+      La entrega estimada es de 48 a 72 horas laborables.
+    </p>
+    <p class="note">
+      Los pedidos de viernes o fin de semana salen en los siguientes días laborables.
       También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
+    </p>
+    <p class="note">
       Si la farmacia está abierta, la recogida está lista prácticamente al momento.
       Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>

@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "¿Cómo llega el pedido a mi isla?",
-    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
   },
   {
     q: "¿Los complementos Nutralie son medicamentos?",
@@ -82,6 +82,15 @@ const chips = [
       Elige un objetivo y mira las fórmulas Complex de Farmacia Reig, con la pauta de cada envase.
       Son complementos alimenticios: no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.
     </p>
+    <div class="answer">
+      <p><strong>En resumen.</strong> Elige un objetivo y revisa zinc, magnesio y vitamina D.</p>
+      <ul>
+        <li><strong>Magnesio:</strong> Magnesium Complex, preferiblemente por la noche con la cena.</li>
+        <li><strong>D3 + K2:</strong> 1 cápsula cada 10 días. No se recomienda con tratamiento anticoagulante.</li>
+        <li><strong>Zinc:</strong> se repite en varias fórmulas. No las combines sin revisarlo.</li>
+        <li><strong>Complementos:</strong> no sustituyen una dieta variada ni un diagnóstico o tratamiento médico.</li>
+      </ul>
+    </div>
     <ObjectiveChips items={chips} />
 
     <section class="guide-section" id="magnesio">
@@ -130,7 +139,8 @@ const chips = [
 
     <section class="guide-section" id="mujer">
       <h2>Mujer y vista</h2>
-      <p>Fórmulas que se consultan como complemento de mujer, o con luteína, astaxantina y zeaxantina. Revisa embarazo, lactancia y otros complementos con astaxantina.</p>
+      <p>Fórmulas que se consultan como complemento de mujer, o con luteína, astaxantina y zeaxantina.</p>
+      <p>Revisa embarazo, lactancia y otros complementos con astaxantina.</p>
       <ProductCards products={nutralieMujerVista} campaign="nutralie" guide="nutralie" />
     </section>
 
@@ -184,14 +194,21 @@ const chips = [
       </a>
     </div>
     <p>
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
-      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
+    </p>
+    <p>
+      Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
 
     <p class="note">
-      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
-      La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA.
+      La entrega estimada es de 48 a 72 horas laborables.
+    </p>
+    <p class="note">
+      Los pedidos de viernes o fin de semana salen en los siguientes días laborables.
       También puedes recoger en Farmacia Reig, en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
+    </p>
+    <p class="note">
       Si la farmacia está abierta, la recogida está lista prácticamente al momento.
       Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
