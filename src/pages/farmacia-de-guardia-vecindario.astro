@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PhoneIcon from "../components/PhoneIcon.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
-import { SITE, utm, wa } from "../data/site";
+import { SITE, wa } from "../data/site";
 import {
   DISCLAIMER_BANNER,
   GUARDIA_MONTHS,
@@ -216,7 +216,7 @@ const clientShifts = clientShiftPayload();
         <a class="btn btn-primary" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
         <a class="btn btn-ghost" href={wa("Hola, quiero consultar el horario de guardia de Farmacia Reig")}><WhatsAppIcon />WhatsApp 697 819 766</a>
         <a class="btn btn-ghost" href={SITE.maps} rel="noopener">Google Maps</a>
-        <a class="btn btn-ghost" href={utm(SITE.store + "/", "guardias")}>Ir a Farmaciareig.net</a>
+        <a class="btn btn-ghost" href={SITE.store + "/"}>Ir a Farmaciareig.net</a>
       </div>
     </section>
   </article>

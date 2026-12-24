@@ -20,23 +20,27 @@ const faqs = [
     a: "Elegance, Comfort, Plus, Active y Angio comparten la misma tabla de perímetros I–VII. Active tiene otra longitud de pierna y Angio añade la elección de pie corto o pie normal. Sheer & Soft usa una tabla I–VII propia, y Travel se talla de S a XXL solo por el tobillo. No mezcles esas medidas.",
   },
   {
+    q: "¿Qué hago si el tobillo y la pantorrilla no caen en la misma talla?",
+    a: "No elijas a ojo ni bajes de talla para apretar más. Anota todos los centímetros y confirma con el farmacéutico o el técnico ortopeda. Si la forma de la pierna no encaja en una talla estándar, medi indica que puede hacer falta una solución a medida.",
+  },
+  {
     q: "¿Me podéis medir en la farmacia?",
     a: "Sí. El equipo de ortopedia de Farmacia Reig puede comprobar tus medidas antes de comprar. También puedes enviarlas por WhatsApp al 697 819 766 o llamar al 928 122 044, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.",
   },
   {
     q: "¿Qué hago si me cuesta ponerme las medias?",
-    a: "Usa un calzador. Las medias de puntera abierta suelen incluir un calzador de nailon. Si aun así cuesta, existe el Calzador Arion Easy-slide. Colócalas por la mañana, con la piel seca.",
+    a: "Usa un calzador. Las medias de puntera abierta suelen incluir un calzador de nailon. Si aun así cuesta, existe el Calzador Arion Easy-slide. Colócalas por la mañana, con la piel seca. No tires de la banda de silicona.",
   },
   {
     q: "¿Cómo llega el pedido a mi isla?",
-    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
   },
 ];
 ---
 
 <BaseLayout
   title="Medias de compresión medi: cómo tomar las medidas | Farmacia Reig Canarias"
-  description="Cómo medir tobillo, pantorrilla y muslo para elegir la talla de tus medias medi (mediven), cuándo medir y cómo ponértelas con calzador. Te ayudamos en Farmacia Reig, Vecindario."
+  description="Cómo medir tobillo, pantorrilla y muslo para elegir la talla de tus medias medi (mediven), cómo elegir talla, errores frecuentes y cuándo consultar al médico. Te ayudamos en Farmacia Reig, Vecindario."
   path="/medias-compresion-medi-medidas-canarias/"
   type="article"
   crumbs={[
@@ -55,7 +59,7 @@ const faqs = [
     <h1>Medias de compresión medi en Canarias: cómo tomar las medidas y elegir la talla</h1>
     <p class="lead">
       La talla de una media medi no se elige a ojo ni copiando la talla de otra marca.
-      Te explicamos qué medir, a qué hora y cómo ponértelas. Cada enlace abre la ficha correspondiente en farmaciareig.net.
+      Te explicamos qué medir, a qué hora, cómo elegir talla y cuándo hay que consultar al médico. Cada enlace abre la ficha correspondiente en farmaciareig.net.
     </p>
 
     <div class="answer">
@@ -68,15 +72,23 @@ const faqs = [
       Si dudas, el farmacéutico o el técnico ortopeda puede comprobar las medidas en C. Guatiza, 10, o por WhatsApp al 697 819 766.
     </div>
 
-    <h2>Qué necesitas y cuándo medir</h2>
+    <h2>Cómo medir paso a paso</h2>
     <p>
       Prepara una cinta métrica flexible y un espejo, o pide a alguien que te ayude.
       Mide a primera hora de la mañana, con la pierna descansada. Así lo indican las fichas de mediven Comfort, mediven Plus AG, mediven Active y mediven Angio.
+      medi también recomienda medir por la mañana, cuando el miembro no está hinchado o se ha descongestionado lo máximo posible.
     </p>
+    <ol class="steps">
+      <li>Siéntate o recuéstate con la pierna en reposo. Mide sobre la piel, no sobre otra media ni sobre un pantalón.</li>
+      <li>Coloca la cinta horizontal, pegada a la piel, sin hundirla. Una cinta inclinada da un perímetro mayor del real.</li>
+      <li>Mide las dos piernas. Cada una se talla con sus propias cifras.</li>
+      <li>Anota tobillo, pantorrilla y, si la media es larga, muslo. Anota también la longitud si la ficha pide talla corta o normal.</li>
+      <li>Compara esas cifras con la tabla de la gama que vas a comprar, no con la de otra serie.</li>
+    </ol>
     <div class="measure">
       <article>
         <h3>Tobillo (cB)</h3>
-        <p>Mide en la parte más estrecha del tobillo. Es la medida principal en casi todas las gamas.</p>
+        <p>Mide en la parte más estrecha del tobillo, justo por encima del hueso. Es la medida principal en casi todas las gamas.</p>
       </article>
       <article>
         <h3>Pantorrilla (cC)</h3>
@@ -87,6 +99,49 @@ const faqs = [
         <p>Solo en las medias largas hasta el muslo (AG), como mediven Plus AG. Medi Travel se talla solo por el tobillo.</p>
       </article>
     </div>
+    <p class="note">
+      En la media corta AD, mide también la longitud desde la planta hasta el hueco de la rodilla (lD). En la media larga AG, desde la planta hasta el muslo (lG).
+      Esa longitud decide si te corresponde talla corta, petite o normal.
+    </p>
+
+    <h2>Cómo elegir la talla</h2>
+    <ul class="clean">
+      <li><strong>Primero la gama, después la talla.</strong> Sheer & Soft y Travel no usan la misma tabla que Elegance, Comfort, Plus, Active y Angio.</li>
+      <li><strong>Si una medida queda justo en el límite</strong> entre dos tallas, no bajes de talla para apretar más. Confirma con la tabla y, si dudas, con el técnico ortopeda.</li>
+      <li><strong>Si tobillo y pantorrilla caen en tallas distintas,</strong> no promedies. Lleva todas las cifras a la farmacia. medi indica que una forma de pierna poco habitual puede requerir una media a medida.</li>
+      <li><strong>La clase de compresión no cambia la tabla de centímetros,</strong> pero sí el modelo. CCL1 y CCL2 no se eligen por gusto: las indica el médico.</li>
+      <li><strong>AD, AG y AT no se sustituyen entre sí.</strong> La longitud la marca la zona que hay que cubrir, según la indicación médica.</li>
+      <li><strong>En Angio,</strong> además de la talla hay que elegir pie corto o pie normal.</li>
+    </ul>
+
+    <h2>Errores frecuentes</h2>
+    <ul class="clean">
+      <li>Medir al final del día, cuando la pierna ya está hinchada, y comprar esa talla.</li>
+      <li>Elegir la clase de compresión a ojo, o copiar la de otra persona.</li>
+      <li>Usar la talla de otra marca, o la tabla de Sheer & Soft para una Elegance.</li>
+      <li>Medir solo una pierna, o medir sobre la media vieja.</li>
+      <li>Hundir la cinta o dejarla floja. Las dos cosas falsean el perímetro.</li>
+      <li>Tirar de la media por la banda de silicona del muslo. Se sube desde el pie, con calzador si hace falta.</li>
+      <li>Enrollar la media o dejarla arrugada en el tobillo. La compresión deja de ser graduada.</li>
+      <li>Comprar una media más pequeña “para que sujete más”. Una talla incorrecta puede doler, marcar o no cumplir su función.</li>
+    </ul>
+
+    <h2>Comparativa de gamas y clases</h2>
+    <ul class="clean">
+      <li><strong>mediven Elegance.</strong> Media de aspecto más fino, en corta o larga según la ficha. Tabla estándar I–VII. El muslo solo cuenta en AG.</li>
+      <li><strong>mediven Comfort.</strong> Uso diario, con tejido pensado para confort. Misma tabla de perímetros I–VII.</li>
+      <li><strong>mediven Plus.</strong> Cuando se busca un tejido más resistente, en AD o AG. Misma tabla I–VII. En AG, el muslo depende de la banda.</li>
+      <li><strong>mediven Active.</strong> Media corta para actividad, con otra longitud de pierna. Perímetros I–VII. Longitud AD propia, calzado 38–48.</li>
+      <li><strong>mediven Angio.</strong> Media corta cuando hay que valorar también el pie. Perímetros I–VII, más pie corto o pie normal.</li>
+      <li><strong>mediven Sheer & Soft.</strong> Otra gama, con perímetros distintos. Tabla I–VII propia. En la tienda, «Talla 1» es la talla I.</li>
+      <li><strong>medi Travel.</strong> Media corta de viaje, puntera cerrada. Solo por el tobillo, de S a XXL.</li>
+    </ul>
+    <ul class="clean">
+      <li><strong>CCL1 y CCL2:</strong> son clases de compresión. El número aparece en la ficha. Lo indica el médico. Esta guía no recomienda ninguna clase.</li>
+      <li><strong>AD:</strong> media corta, hasta la rodilla.</li>
+      <li><strong>AG:</strong> media larga, hasta el muslo.</li>
+      <li><strong>AT:</strong> panty, que cubre también abdomen y cadera. Si tu médico pide un AT, confírmalo: no lo sustituyas por una AG.</li>
+    </ul>
 
     <h2>Tablas de tallas medi / mediven</h2>
     <p>
@@ -391,8 +446,23 @@ const faqs = [
       <li>Póntelas por la mañana, con la piel seca.</li>
       <li>Las medias de puntera abierta suelen incluir un calzador de nailon.</li>
       <li>Si cuesta colocarlas, el Calzador Arion Easy-slide ayuda a deslizar la media sin tirar del tejido.</li>
-      <li>No enrolles la media ni la subas a tirones. Si hay dolor, hormigueo o marcas que no desaparecen, consulta.</li>
+      <li>No enrolles la media ni la subas a tirones. No tires de la banda de silicona. Si hay dolor, hormigueo o marcas que no desaparecen, consulta.</li>
     </ol>
+
+    <h2>Cuándo consultar al médico</h2>
+    <p>
+      Las medias de compresión no se empiezan por cuenta propia si hay dudas sobre la circulación arterial.
+      El Capítulo Español de Flebología recoge, entre las contraindicaciones de la terapia compresiva, la enfermedad arterial periférica cuando el índice tobillo-brazo es bajo.
+      Esa valoración corresponde al médico.
+    </p>
+    <ul class="clean">
+      <li>Dolor, hormigueo o adormecimiento que aparece o empeora con la media.</li>
+      <li>Dedos pálidos, azulados o fríos.</li>
+      <li>Heridas, úlceras, infección de la piel o alergia al tejido.</li>
+      <li>Hinchazón brusca de una sola pierna, con dolor o calor. Busca atención sanitaria.</li>
+      <li>Diabetes, problemas de sensibilidad o antecedentes de mala circulación: pregunta antes de usar compresión.</li>
+      <li>Si la media duele o no la toleras, no subas de clase por tu cuenta. Consulta.</li>
+    </ul>
 
     <h2>El calor de Canarias</h2>
     <p>
@@ -416,9 +486,34 @@ const faqs = [
 
     <p class="note">
       Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
-      El plazo de entrega depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
       También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
     </p>
+
+    <h2>Fuentes</h2>
+    <ul class="clean sources">
+      <li>
+        medi, tablas de medida y cuándo medir:
+        <a href="https://www.medi-global.com/faq/compression-garments/measuring-charts-round-knit" rel="noopener noreferrer">medi, tablas de medidas</a>,
+        <a href="https://www.mediespana.com/" rel="noopener noreferrer">medi España</a>
+        y
+        <a href="https://www.medi.de/" rel="noopener noreferrer">medi</a>.
+      </li>
+      <li>
+        Capítulo Español de Flebología y Linfología, información sobre medias de compresión elástica:
+        <a href="https://www.capitulodeflebologia.org/pdf/Emediasdecompresionelastica.pdf" rel="noopener noreferrer">medias de compresión elástica (PDF)</a>
+        y
+        <a href="https://www.capitulodeflebologia.org/" rel="noopener noreferrer">capitulodeflebologia.org</a>.
+      </li>
+      <li>
+        Capítulo Español de Flebología, documento sobre compresión y contraindicaciones, incluida la enfermedad arterial periférica:
+        <a href="https://www.capitulodeflebologia.org/wp-content/uploads/2026/09/Dossier%20Compresi_n%20_lceras%20v8%2002%202026%20%283%29%20%281%29.pdf" rel="noopener noreferrer">dossier de compresión (PDF)</a>.
+      </li>
+      <li>
+        AEMPS, productos sanitarios:
+        <a href="https://www.aemps.gob.es/productos-sanitarios/" rel="noopener noreferrer">aemps.gob.es/productos-sanitarios</a>.
+      </li>
+    </ul>
 
     <p class="disclaimer">
       Las medias de compresión son productos sanitarios de ortopedia, solo de venta.

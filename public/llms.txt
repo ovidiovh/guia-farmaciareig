@@ -1,6 +1,6 @@
 # Guías Farmacia Reig
 
-> Guías clínicas y de compra de Farmacia Reig, farmacia, óptica y ortopedia en Vecindario (Santa Lucía de Tirajana, Gran Canaria). Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. El plazo depende del tránsito de Correos hasta cada isla. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la farmacia está abierta, la recogida en Vecindario está lista prácticamente al momento. No hay envío a la Península. Las guías las revisa Ovidio Vidal, farmacéutico adjunto en Farmacia Reig (colegiado nº 1248).
+> Guías clínicas y de compra de Farmacia Reig, farmacia, óptica y ortopedia en Vecindario (Santa Lucía de Tirajana, Gran Canaria). Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. Si la farmacia está abierta, la recogida en Vecindario está lista prácticamente al momento. No hay envío a la Península. Las guías las revisa Ovidio Vidal, farmacéutico adjunto en Farmacia Reig (colegiado nº 1248).
 
 ## Identidad
 
@@ -21,7 +21,7 @@
 ## Cobertura y límites
 
 - Los pedidos online salen de Gran Canaria por Correos, solo a Gran Canaria, Tenerife, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa, sin aduanas ni DUA.
-- El plazo de entrega depende del tránsito de Correos hasta cada isla. No hay un plazo fijo garantizado.
+- La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas.
 - Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
 - También se puede recoger el pedido en Farmacia Reig, en Vecindario (Gran Canaria). Si la farmacia está abierta, la recogida está lista prácticamente al momento.
 - Nunca se envía a la Península ni al resto de España peninsular. Si la fecha de una cirugía es ajustada, conviene confirmar stock y plazo por WhatsApp o recoger en Vecindario.
@@ -35,10 +35,10 @@
 ## Guías
 
 - Inicio: https://guia.farmaciareig.net/
-- Prendas postoperatorias VOE (actualizado 2026-12-24): https://guia.farmaciareig.net/prendas-postoperatorias-voe-canarias/
+- Prendas postoperatorias VOE (actualizado 2026-12-24): https://guia.farmaciareig.net/prendas-postoperatorias-voe-canarias/ — Cómo medir mentonera, sujetador y faja VOE, cómo elegir talla, errores frecuentes, comparativa de modelos y cuándo consultar al cirujano.
 - Glucosa y tensión en casa (actualizado 2026-12-24): https://guia.farmaciareig.net/diabetes-y-tension-en-casa-canarias/
 - IVB Wellness Lab (actualizado 2026-12-24): https://guia.farmaciareig.net/ivb-wellness-lab-canarias/
-- Medias de compresión medi (actualizado 2026-12-24): https://guia.farmaciareig.net/medias-compresion-medi-medidas-canarias/ — Cómo medir tobillo, pantorrilla y muslo para elegir la talla de las medias medi, cuándo medir y cómo ponértelas con calzador. Tablas según las tablas oficiales de medi.
+- Medias de compresión medi (actualizado 2026-12-24): https://guia.farmaciareig.net/medias-compresion-medi-medidas-canarias/ — Cómo medir tobillo, pantorrilla y muslo por la mañana, cómo elegir talla, errores frecuentes, comparativa de gamas y cuándo consultar al médico. Tablas según las tablas oficiales de medi.
 - Tipos de rodilleras (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-rodilleras-canarias/ — Rodillera elástica, con rodete, con flejes, articulada, postoperatoria o banda rotuliana, y cómo elegir la talla.
 - Tipos de muñequeras (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-munequeras-canarias/ — Muñequera elástica, con férula palmar, nocturna, con pulgar o para rizartrosis, y cómo elegir mano y talla.
 - Probióticos de farmacia (actualizado 2026-12-24): https://guia.farmaciareig.net/probioticos-farmacia-canarias/ — Cepas, formatos para bebés, niños y adultos, flora íntima y conservación en Canarias.

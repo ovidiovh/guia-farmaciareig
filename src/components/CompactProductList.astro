@@ -1,6 +1,5 @@
 ---
 import type { Product } from "../data/catalog";
-import { utm } from "../data/site";
 
 interface Props {
   products: Product[];
@@ -9,7 +8,7 @@ interface Props {
   heading?: string;
 }
 
-const { products, campaign, guide, heading } = Astro.props;
+const { products, guide, heading } = Astro.props;
 ---
 
 {heading && <h3>{heading}</h3>}
@@ -18,7 +17,7 @@ const { products, campaign, guide, heading } = Astro.props;
     <li>
       <div>
         <a
-          href={utm(product.url, campaign)}
+          href={product.url}
           data-outbound-product={product.name}
           data-guide={guide}
           rel="noopener"
@@ -29,7 +28,7 @@ const { products, campaign, guide, heading } = Astro.props;
       </div>
       <a
         class="compact-ficha"
-        href={utm(product.url, campaign)}
+        href={product.url}
         data-outbound-product={product.name}
         data-guide={guide}
         rel="noopener"

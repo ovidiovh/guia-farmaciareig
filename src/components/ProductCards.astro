@@ -1,7 +1,6 @@
 ---
 import type { Product } from "../data/catalog";
 import { imageFor } from "../data/catalog";
-import { utm } from "../data/site";
 
 interface Props {
   products: Product[];
@@ -9,13 +8,13 @@ interface Props {
   guide: string;
 }
 
-const { products, campaign, guide } = Astro.props;
+const { products, guide } = Astro.props;
 ---
 
 <div class="product-cards">
   {products.map((product) => {
     const image = imageFor(product.url);
-    const href = utm(product.url, campaign);
+    const href = product.url;
     return (
       <article class="product-card">
         {image ? (
