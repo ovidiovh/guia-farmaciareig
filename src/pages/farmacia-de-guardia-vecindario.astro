@@ -14,19 +14,19 @@ import {
 
 const faqs = [
   {
-    q: "¿A qué hora empieza y acaba la guardia?",
+    q: "¿A qué hora empieza y acaba la farmacia de guardia?",
     a: "Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.",
   },
   {
-    q: "¿Está abierta toda la noche?",
+    q: "¿La farmacia de guardia está abierta toda la noche?",
     a: "Sí. De noche se atiende por la ventanilla de la farmacia.",
   },
   {
-    q: "¿Qué farmacia está de guardia otros días?",
+    q: "¿Qué farmacia está de guardia otros días en Vecindario?",
     a: "Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos (coflp.org). Puede haber cambios de guardia de última hora entre farmacias.",
   },
   {
-    q: "¿Dónde está?",
+    q: "¿Dónde está Farmacia Reig y cuál es el teléfono?",
     a: "C/ Guatiza, 10, 35110 Vecindario. Teléfono 928 122 044.",
   },
 ];
@@ -63,8 +63,8 @@ function calendarCells(monthKey: string) {
 ---
 
 <BaseLayout
-  title="Farmacia de guardia en Vecindario hoy y calendario 2027 · Farmacia Reig"
-  description="Consulta qué farmacia está de guardia hoy en Vecindario y Santa Lucía de Tirajana (24 horas, de 9:00 a 9:00 del día siguiente) y el calendario completo de 2027 con teléfonos y direcciones."
+  title="Farmacia de guardia hoy en Vecindario y Santa Lucía de Tirajana"
+  description="Consulta la farmacia de guardia hoy en Vecindario y Santa Lucía de Tirajana. Horario de 9:00 a 9:00, teléfono directo y Cómo llegar. Calendario 2027."
   path="/farmacia-de-guardia-vecindario/"
   type="article"
   crumbs={[
@@ -73,15 +73,15 @@ function calendarCells(monthKey: string) {
   ]}
   faqs={faqs}
   article={{
-    headline: "Farmacia de guardia en Vecindario: hoy y calendario 2027",
+    headline: "Farmacia de guardia hoy en Vecindario",
     dateModified: "2026-12-24",
   }}
 >
   <article class="wrap page-hero">
     <span class="kicker">Guardias · Vecindario · Santa Lucía de Tirajana</span>
-    <h1>Farmacia de guardia en Vecindario: hoy y calendario 2027</h1>
+    <h1>Farmacia de guardia hoy en Vecindario</h1>
     <p class="lead">
-      En la zona de Vecindario y Santa Lucía de Tirajana, cada guardia dura 24 horas seguidas: empieza a las 9:00 del día de turno y acaba a las 9:00 del día siguiente. Por la noche, con la puerta cerrada, se atiende por la ventanilla de la farmacia que esté de guardia.
+      Si buscas la farmacia de guardia hoy en Vecindario o Santa Lucía de Tirajana, aquí ves qué farmacia está abierta ahora. Cada turno dura 24 horas, de 9:00 a 9:00 del día siguiente. En la ficha tienes el teléfono directo y Cómo llegar. Por la noche se atiende por la ventanilla.
     </p>
 
     <aside class="guardia-banner" aria-label="Fuente y aviso">
@@ -94,7 +94,7 @@ function calendarCells(monthKey: string) {
     </aside>
 
     <section class="section" id="hoy">
-      <h2>Hoy está de guardia en Vecindario</h2>
+      <h2>Qué farmacia está de guardia hoy en Vecindario</h2>
       <div class="guardia-today" id="guardia-today">
         <p class="guardia-fallback">
           Consulta el calendario completo de esta página para ver qué farmacia está de guardia.
@@ -106,8 +106,8 @@ function calendarCells(monthKey: string) {
     </section>
 
     <section class="section" id="semana">
-      <h2>Esta semana en Vecindario</h2>
-      <p>Los siete turnos a partir de la guardia vigente, con las dos fechas y las dos horas de cada uno.</p>
+      <h2>Farmacias de guardia esta semana en Vecindario</h2>
+      <p>Las siete farmacias de guardia a partir del turno vigente, con las dos fechas y las dos horas de cada una.</p>
       <div id="guardia-week">
         <p class="guardia-fallback">
           El listado de esta semana se actualiza con la hora de Canarias. Mientras tanto, usa el calendario completo más abajo.
@@ -116,10 +116,10 @@ function calendarCells(monthKey: string) {
     </section>
 
     <section class="section" id="calendario">
-      <h2>Calendario completo de guardias 2027 (zona Vecindario – Santa Lucía)</h2>
+      <h2>Calendario de farmacias de guardia 2027 en Vecindario y Santa Lucía</h2>
       <p>
-        El calendario publicado cubre del 24 de diciembre de 2026 al 31 de diciembre de 2027.
-        Elige un día para ver las dos fechas, las dos horas, la farmacia, la dirección, el teléfono y cómo llegar.
+        El calendario publicado cubre del 24 de diciembre de 2026 al 31 de diciembre de 2027 en Vecindario y Santa Lucía de Tirajana.
+        Elige un día para ver las dos fechas, las dos horas, la farmacia, la dirección, el teléfono directo y Cómo llegar.
       </p>
 
       <div class="guardia-cal" id="guardia-cal">
@@ -194,7 +194,7 @@ function calendarCells(monthKey: string) {
       </div>
 
       <details class="guardia-text-list">
-        <summary>Ver listado completo en texto (dic. 2026 – dic. 2027)</summary>
+        <summary>Ver listado completo de farmacias de guardia 2027</summary>
         {shiftsByMonth.map((month) => (
           <section class="guardia-month" data-month={month.key} id={`mes-${month.key}`}>
             <h3>{month.label}</h3>
@@ -239,7 +239,7 @@ function calendarCells(monthKey: string) {
     </section>
 
     <section class="section" id="nuestras-guardias">
-      <h2>Próximas guardias de Farmacia Reig</h2>
+      <h2>Próximas guardias de Farmacia Reig en Vecindario</h2>
       <p>
         Farmacia Reig, C/ Guatiza, 10, Vecindario, hace guardias de 24 horas, de 9:00 a 9:00 del día siguiente, aproximadamente cada 19 días. De noche se atiende por la ventanilla. Cada fila indica el inicio y el final de la guardia.
       </p>
@@ -263,18 +263,18 @@ function calendarCells(monthKey: string) {
       </ol>
     </section>
 
-    <h2>Preguntas frecuentes</h2>
+    <h2>Cómo funciona el horario de guardia de 9:00 a 9:00</h2>
     <div class="faq">
       <details>
-        <summary>¿A qué hora empieza y acaba la guardia?</summary>
+        <summary>¿A qué hora empieza y acaba la farmacia de guardia?</summary>
         <p>Empieza a las 9:00 del día de guardia y acaba a las 9:00 del día siguiente: 24 horas seguidas.</p>
       </details>
       <details>
-        <summary>¿Está abierta toda la noche?</summary>
+        <summary>¿La farmacia de guardia está abierta toda la noche?</summary>
         <p>Sí. De noche se atiende por la ventanilla de la farmacia.</p>
       </details>
       <details>
-        <summary>¿Qué farmacia está de guardia otros días?</summary>
+        <summary>¿Qué farmacia está de guardia otros días en Vecindario?</summary>
         <p>
           Lo publica el Colegio Oficial de Farmacéuticos de Las Palmas en su calendario de turnos
           (<a href="https://www.coflp.org" rel="noopener noreferrer">coflp.org</a>).
@@ -282,7 +282,7 @@ function calendarCells(monthKey: string) {
         </p>
       </details>
       <details>
-        <summary>¿Dónde está?</summary>
+        <summary>¿Dónde está Farmacia Reig y cuál es el teléfono?</summary>
         <p>
           C/ Guatiza, 10, 35110 Vecindario. Teléfono
           <a class="contact-link" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>.
@@ -291,15 +291,15 @@ function calendarCells(monthKey: string) {
     </div>
 
     <section class="section">
-      <h2>Contacto y cómo llegar</h2>
+      <h2>Cómo llegar a Farmacia Reig en Vecindario</h2>
       <p>
         Farmacia Reig está en C/ Guatiza, 10, 35110 Vecindario, frente al Centro de Salud.
-        En horario habitual abrimos de lunes a viernes, de 8:30 a 20:30. En los días de guardia de esta lista, el turno cubre las 24 horas.
+        El teléfono directo es el 928 122 044. En horario habitual abrimos de lunes a viernes, de 8:30 a 20:30. En los días de guardia de esta lista, el turno cubre las 24 horas, de 9:00 a 9:00.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href={`tel:${SITE.phoneTel}`}><PhoneIcon />928 122 044</a>
         <a class="btn btn-ghost" href={wa("Hola, quiero consultar el horario de guardia de Farmacia Reig")}><WhatsAppIcon />WhatsApp 697 819 766</a>
-        <a class="btn btn-ghost" href={SITE.maps} rel="noopener">Google Maps</a>
+        <a class="btn btn-ghost" href={SITE.maps} rel="noopener">Cómo llegar</a>
         <a class="btn btn-ghost" href={SITE.store + "/"}>Ir a Farmaciareig.net</a>
       </div>
     </section>
