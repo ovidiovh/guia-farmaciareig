@@ -13,11 +13,11 @@ const faqs = [
   },
   {
     q: "¿Qué medidas necesito para una media corta?",
-    a: "Tobillo y pantorrilla. Para una media larga hasta el muslo, como mediven Plus AG, hace falta también el muslo. Mediven Travel se talla solo por la circunferencia del tobillo.",
+    a: "Tobillo y pantorrilla. Para una media larga hasta el muslo, como mediven Plus AG, hace falta también el muslo. Medi Travel se talla solo por la circunferencia del tobillo.",
   },
   {
     q: "¿Puedo tomar la talla de una gama y usarla en otra?",
-    a: "No. Cada gama de mediven tiene su propia tabla de tallas. Una talla III de Elegance no equivale a una talla III de otra línea.",
+    a: "Elegance, Comfort, Plus, Active y Angio comparten la misma tabla de perímetros I–VII. Active tiene otra longitud de pierna y Angio añade la elección de pie corto o pie normal. Sheer & Soft usa una tabla I–VII propia, y Travel se talla de S a XXL solo por el tobillo. No mezcles esas medidas.",
   },
   {
     q: "¿Me podéis medir en la farmacia?",
@@ -46,7 +46,7 @@ const faqs = [
   faqs={faqs}
   article={{
     headline: "Medias de compresión medi en Canarias: cómo tomar las medidas y elegir la talla",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-24",
   }}
   items={mediasProducts.map((product) => ({ name: product.name, url: product.url }))}
 >
@@ -62,7 +62,9 @@ const faqs = [
       <strong>En resumen.</strong>
       La talla de una media medi se elige por el perímetro de la pierna, medido a primera hora de la mañana, antes de que se hinche.
       Casi siempre hacen falta tobillo y pantorrilla; en las medias largas, también el muslo.
-      Cada gama tiene su propia tabla. La clase de compresión la indica el médico.
+      Elegance, Comfort, Plus, Active y Angio comparten la tabla de perímetros I–VII.
+      Sheer & Soft tiene su propia tabla y Travel se talla por el tobillo.
+      La clase de compresión la indica el médico.
       Si dudas, el farmacéutico o el técnico ortopeda puede comprobar las medidas en C. Guatiza, 10, o por WhatsApp al 697 819 766.
     </div>
 
@@ -81,21 +83,294 @@ const faqs = [
         <p>Mide en la parte más ancha de la pantorrilla, sin apretar la cinta.</p>
       </article>
       <article>
-        <h3>Muslo</h3>
-        <p>Solo en las medias largas hasta el muslo (AG), como mediven Plus AG. Mediven Travel se talla solo por el tobillo.</p>
+        <h3>Muslo (cG)</h3>
+        <p>Solo en las medias largas hasta el muslo (AG), como mediven Plus AG. Medi Travel se talla solo por el tobillo.</p>
       </article>
     </div>
 
-    <h2>Ejemplos de tallas según las fichas</h2>
+    <h2>Tablas de tallas medi / mediven</h2>
     <p>
-      Cada gama tiene su propia tabla. No mezcles las medidas de una línea con las de otra.
+      Compara tus medidas con la tabla de la gama que vas a comprar.
+      Elegance, Comfort, Plus, Active y Angio usan la misma tabla de perímetros I–VII.
+      Active y Angio son medias cortas AD: el muslo no se aplica.
+      Sheer & Soft tiene una tabla I–VII propia, y Travel se talla de S a XXL solo por el tobillo.
+      Todas las cifras están en centímetros.
     </p>
-    <ul class="clean">
-      <li><strong>mediven Elegance AD talla III:</strong> tobillo 22–24 cm y pantorrilla 33–40 cm.</li>
-      <li><strong>mediven Active AD talla II:</strong> tobillo (cB) 20–22 cm y pantorrilla (cC) 30–37 cm.</li>
-      <li><strong>mediven Comfort AD talla IV:</strong> tobillo 24–26 cm y pantorrilla 35–43 cm, aproximadamente.</li>
-      <li><strong>mediven Angio talla IV:</strong> tobillo (cB) 24–26 cm. Existe versión de pie corto.</li>
-    </ul>
+
+    <h3>Tabla A. Gama estándar mediven</h3>
+    <p>
+      Esta tabla vale para mediven Elegance, mediven Comfort, mediven Plus (AD y AG), mediven Active (solo AD) y mediven Angio (solo AD).
+    </p>
+    <div class="table-wrap size-table">
+      <table>
+        <caption>Perímetros en cm. Tallas I a VII.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Talla</th>
+            <th scope="col">Tobillo (cB)</th>
+            <th scope="col">Pantorrilla (cC)</th>
+            <th scope="col">Bajo rodilla (cD)</th>
+            <th scope="col">Muslo AG (cG)*</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">I</th>
+            <td>18–20</td>
+            <td>28–34</td>
+            <td>27–33</td>
+            <td>43–57</td>
+          </tr>
+          <tr>
+            <th scope="row">II</th>
+            <td>20–22</td>
+            <td>30–37</td>
+            <td>29–36</td>
+            <td>45–62</td>
+          </tr>
+          <tr>
+            <th scope="row">III</th>
+            <td>22–24</td>
+            <td>33–40</td>
+            <td>32–39</td>
+            <td>49–67</td>
+          </tr>
+          <tr>
+            <th scope="row">IV</th>
+            <td>24–26</td>
+            <td>35–43</td>
+            <td>34–42</td>
+            <td>53–72</td>
+          </tr>
+          <tr>
+            <th scope="row">V</th>
+            <td>26–28</td>
+            <td>37–46</td>
+            <td>36–45</td>
+            <td>56–77</td>
+          </tr>
+          <tr>
+            <th scope="row">VI</th>
+            <td>28–30</td>
+            <td>39–49</td>
+            <td>38–48</td>
+            <td>60–81</td>
+          </tr>
+          <tr>
+            <th scope="row">VII</th>
+            <td>30–32</td>
+            <td>41–51</td>
+            <td>40–50</td>
+            <td>64–85</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      *El muslo (cG) solo se usa en las medias largas AG de Elegance, Comfort y Plus.
+      En esas gamas, el rango de muslo se parte según la banda de silicona: banda normal y banda ancha o extraancha.
+    </p>
+    <div class="table-wrap size-table size-table-split">
+      <table>
+        <caption>Muslo AG (cG) según la banda, en cm.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Talla</th>
+            <th scope="col">Banda normal</th>
+            <th scope="col">Banda ancha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">I</th>
+            <td>43–48</td>
+            <td>49–57</td>
+          </tr>
+          <tr>
+            <th scope="row">II</th>
+            <td>45–52</td>
+            <td>53–62</td>
+          </tr>
+          <tr>
+            <th scope="row">III</th>
+            <td>49–56</td>
+            <td>57–67</td>
+          </tr>
+          <tr>
+            <th scope="row">IV</th>
+            <td>53–60</td>
+            <td>61–72</td>
+          </tr>
+          <tr>
+            <th scope="row">V</th>
+            <td>56–64</td>
+            <td>65–77</td>
+          </tr>
+          <tr>
+            <th scope="row">VI</th>
+            <td>60–68</td>
+            <td>69–81</td>
+          </tr>
+          <tr>
+            <th scope="row">VII</th>
+            <td>64–72</td>
+            <td>73–85</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tabla B. mediven Sheer & Soft</h3>
+    <p>
+      Sheer & Soft tiene su propia tabla: el tobillo y la pantorrilla no coinciden con la gama estándar.
+      En la tienda de Farmacia Reig, «Talla 1» corresponde a la talla I.
+    </p>
+    <div class="table-wrap size-table">
+      <table>
+        <caption>Perímetros de Sheer & Soft en cm. Tallas I a VII.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Talla</th>
+            <th scope="col">Tobillo (cB)</th>
+            <th scope="col">Pantorrilla (cC)</th>
+            <th scope="col">Bajo rodilla (cD)</th>
+            <th scope="col">Muslo AG (cG)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">I</th>
+            <td>18–20</td>
+            <td>28–35,5</td>
+            <td>26–33,5</td>
+            <td>42–57</td>
+          </tr>
+          <tr>
+            <th scope="row">II</th>
+            <td>20,5–22,5</td>
+            <td>30–39</td>
+            <td>28–37</td>
+            <td>45–61,5</td>
+          </tr>
+          <tr>
+            <th scope="row">III</th>
+            <td>23–25</td>
+            <td>32,5–42</td>
+            <td>30–40</td>
+            <td>49–66,5</td>
+          </tr>
+          <tr>
+            <th scope="row">IV</th>
+            <td>25,5–27,5</td>
+            <td>35–45</td>
+            <td>32–43</td>
+            <td>52–73</td>
+          </tr>
+          <tr>
+            <th scope="row">V</th>
+            <td>28–30</td>
+            <td>37–48,5</td>
+            <td>33,5–46,5</td>
+            <td>56–79</td>
+          </tr>
+          <tr>
+            <th scope="row">VI</th>
+            <td>30,5–33</td>
+            <td>39,5–51,5</td>
+            <td>35,5–49,5</td>
+            <td>60–84,5</td>
+          </tr>
+          <tr>
+            <th scope="row">VII</th>
+            <td>33,5–36</td>
+            <td>41,5–54,5</td>
+            <td>37,5–52,5</td>
+            <td>64–87,5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tabla C. medi Travel</h3>
+    <p>
+      medi Travel AD Men y medi Travel AD Women se tallan solo por el perímetro del tobillo (cB).
+    </p>
+    <div class="table-wrap size-table size-table-travel">
+      <table>
+        <caption>Tallas de medi Travel según el tobillo, en cm.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Talla</th>
+            <th scope="col">Tobillo (cB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">S</th>
+            <td>18–20 cm</td>
+          </tr>
+          <tr>
+            <th scope="row">M</th>
+            <td>20–23 cm</td>
+          </tr>
+          <tr>
+            <th scope="row">L</th>
+            <td>23–26 cm</td>
+          </tr>
+          <tr>
+            <th scope="row">XL</th>
+            <td>26–29 cm</td>
+          </tr>
+          <tr>
+            <th scope="row">XXL</th>
+            <td>29–32 cm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Puntera cerrada. En el modelo Men, calzado 38–48 y longitud AD corta 37–42 cm / normal 43–49 cm.
+      En el modelo Women, calzado 36–43 y longitud AD corta 34–38 cm / normal 38–44 cm.
+    </p>
+
+    <h3>Longitudes oficiales y pie de Angio</h3>
+    <p>
+      Además del perímetro, confirma la longitud de la pierna.
+      En Angio hay que elegir también pie corto o pie normal, con independencia de esa longitud.
+    </p>
+    <div class="table-wrap size-table size-table-length">
+      <table>
+        <caption>Longitudes de pierna en cm, medidas de la planta a la rodilla (lD) o al muslo (lG).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Gama</th>
+            <th scope="col">Corta / Petite</th>
+            <th scope="col">Normal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Elegance, Comfort, Plus, Sheer & Soft y Angio · media corta AD (lD)</th>
+            <td>34–38</td>
+            <td>39–44</td>
+          </tr>
+          <tr>
+            <th scope="row">Elegance, Comfort, Plus y Sheer & Soft · media larga AG (lG)</th>
+            <td>62–71</td>
+            <td>72–83</td>
+          </tr>
+          <tr>
+            <th scope="row">mediven Active · media corta AD (lD), calzado 38–48</th>
+            <td>37–42</td>
+            <td>43–49</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Pie en mediven Angio: pie corto hasta 25 cm (calzado 36–40) · pie normal desde 25 cm (calzado 40–46).
+      Esta elección es independiente de la longitud de pierna.
+    </p>
 
     <h2>Longitudes, punteras y clase de compresión</h2>
     <ul class="clean">

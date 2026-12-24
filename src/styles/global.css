@@ -390,6 +390,60 @@ th {
 tr:nth-child(even) td { background: var(--bg-subtle); }
 table td:last-child a { white-space: nowrap; }
 
+.size-table {
+  overflow: visible;
+  background: var(--bg-elev);
+}
+.size-table table {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+.size-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 14px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.size-table th,
+.size-table td {
+  padding: 10px 8px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.size-table td,
+.size-table tbody th {
+  white-space: nowrap;
+}
+.size-table thead th {
+  white-space: normal;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.size-table tbody th {
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.size-table tbody tr:nth-child(even) th,
+.size-table tbody tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+.size-table-travel table,
+.size-table-split table {
+  table-layout: auto;
+}
+.size-table-length tbody th {
+  white-space: normal;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.page-hero > h3 { margin-top: 26px; }
+
 .faq { display: grid; gap: 10px; }
 .faq details { padding: 2px 18px 4px; }
 .faq summary {
@@ -772,6 +826,26 @@ ol.steps li, ul.clean li { margin: 0.4rem 0; }
     background-repeat: no-repeat;
     background-size: 36px 100%, 36px 100%, 14px 100%, 14px 100%;
     background-attachment: local, local, scroll, scroll;
+  }
+  .table-wrap.size-table {
+    overflow: visible;
+    background: var(--bg-elev);
+  }
+  .size-table caption {
+    padding: 10px 10px 0;
+    font-size: 0.8rem;
+  }
+  .size-table th,
+  .size-table td {
+    padding: 8px 4px;
+    font-size: 0.74rem;
+  }
+  .size-table thead th {
+    font-size: 0.64rem;
+    letter-spacing: -0.01em;
+  }
+  .size-table-length tbody th {
+    font-size: 0.74rem;
   }
   .hero,
   .page-hero { padding-top: 32px; }
