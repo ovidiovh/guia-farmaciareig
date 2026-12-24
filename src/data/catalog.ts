@@ -249,7 +249,7 @@ export const mediasProducts: Product[] = [
     name: "Mediven Sheer & Soft Ad Natural Puntera Abierta Ccl1 Talla 1 (1 Par)",
     url: "https://farmaciareig.net/es-es/product/mediven-sheer-soft-ad-natural-puntera-abierta-ccl1-talla-1-1-par",
     use: "Media corta hasta la rodilla, aspecto más fino. Puntera abierta. Talla 1.",
-    note: "La talla de cada gama mediven se elige con su propia tabla. Confirma las medidas antes de comprar.",
+    note: "En la tienda, Talla 1 corresponde a la talla I de Sheer & Soft. Confirma las medidas con la tabla de esta guía antes de comprar.",
   },
   {
     name: "Medias Elegance Ad Puntera Abierta Medi Talla Iii",
