@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "¿Cómo llega el pedido a mi isla?",
-    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
   },
 ];
 ---
@@ -55,34 +55,37 @@ const faqs = [
     </p>
 
     <div class="answer">
-      <strong>En resumen.</strong>
-      Para cuidar una cicatriz ya cerrada hay geles de silicona, que forman una lámina fina sobre la piel,
-      y láminas o parches de silicona o poliuretano que se pegan sobre la cicatriz.
-      Se usan solo cuando la herida está cerrada. El farmacéutico de Farmacia Reig te ayuda a elegir.
+      <p><strong>En resumen.</strong> Solo sobre piel ya cerrada.</p>
+      <ul>
+        <li><strong>Gel de silicona:</strong> forma una lámina fina. Encaja en cara, articulaciones y pliegues.</li>
+        <li><strong>Láminas o parches:</strong> de silicona o poliuretano, se pegan sobre la cicatriz.</li>
+        <li><strong>Sol:</strong> protege la cicatriz. Varios parches llevan UPF 50+.</li>
+        <li><strong>En farmacia:</strong> el farmacéutico te ayuda a elegir.</li>
+      </ul>
     </div>
 
     <h2>Geles de silicona</h2>
-    <p>
-      Dermatix Gel de Silicona es transparente y autosecante: forma una lámina invisible, apta para cara, articulaciones, pliegues y superficies irregulares.
-      Cuando está seco, se puede maquillar encima.
-      Strata-Triz es un gel de silicona de secado rápido, con película permeable a gases e impermeable al agua.
-      Avène Cicalfate+ Gel de Cicatrices lleva un complejo de siliconas al 25 %, sin perfume, y se usa sobre piel ya reepidermizada.
-    </p>
+    <ul class="clean">
+      <li><strong>Dermatix Gel de Silicona:</strong> transparente y autosecante. Forma una lámina invisible, apta para cara, articulaciones, pliegues y superficies irregulares. Cuando está seco, se puede maquillar encima.</li>
+      <li><strong>Strata-Triz:</strong> gel de silicona de secado rápido, con película permeable a gases e impermeable al agua.</li>
+      <li><strong>Avène Cicalfate+ Gel de Cicatrices:</strong> complejo de siliconas al 25 %, sin perfume. Se usa sobre piel ya reepidermizada.</li>
+    </ul>
 
     <h2>Crema sin silicona como ingrediente principal</h2>
     <p>
       Cicatrix Crema Reductora de Cicatrices no es un gel de silicona. Su ficha describe extracto de brote de pino, centella asiática, ácido hialurónico y ceramidas.
+    </p>
+    <p>
       Es otra opción de cuidado cuando la piel ya está cerrada, según las instrucciones del envase.
     </p>
 
     <h2>Láminas y parches</h2>
-    <p>
-      Mepiform es una lámina de silicona Safetac, reutilizable, impermeable y transpirable, en 5 × 7,5 cm.
-      Hartmann Tiritas Cicatrices Silicona mide 4 × 30 cm, lleva gel de silicona y protección UPF 50+, y se puede reutilizar hasta 7 días.
-      Askina Scar Repair, de 2 × 14 cm, está pensada para cicatrices lineales.
-      Trofolastin Reductor de Cicatrices es de doble capa de poliuretano, recortable y con UPF 50+, en 5 × 7,5 cm y 10 × 14 cm.
-      El formato 10 × 14 cm puede permanecer hasta 7 días.
-    </p>
+    <ul class="clean">
+      <li><strong>Mepiform:</strong> lámina de silicona Safetac, reutilizable, impermeable y transpirable, en 5 × 7,5 cm.</li>
+      <li><strong>Hartmann Tiritas Cicatrices Silicona:</strong> 4 × 30 cm, gel de silicona y protección UPF 50+. Se puede reutilizar hasta 7 días.</li>
+      <li><strong>Askina Scar Repair:</strong> 2 × 14 cm, pensada para cicatrices lineales.</li>
+      <li><strong>Trofolastin Reductor de Cicatrices:</strong> doble capa de poliuretano, recortable y con UPF 50+, en 5 × 7,5 cm y 10 × 14 cm. El formato 10 × 14 cm puede permanecer hasta 7 días.</li>
+    </ul>
 
     <h2>Cómo elegir</h2>
     <div class="table-wrap">
@@ -139,6 +142,8 @@ const faqs = [
     <h2>Cuándo consultar</h2>
     <p>
       Si la cicatriz crece, duele o cambia de color, consulta al médico o al farmacéutico.
+    </p>
+    <p>
       Si la cicatriz es posterior a una cirugía y además necesitas una prenda de compresión, consulta la guía de
       <a href="/prendas-postoperatorias-voe-canarias/">prendas postoperatorias VOE</a>.
       Son productos distintos: aquí hablamos del cuidado de la piel ya cerrada.
@@ -147,8 +152,12 @@ const faqs = [
     <h2>Productos para cicatrices de Farmacia Reig</h2>
     <p>
       Cada producto enlaza con su ficha en farmaciareig.net.
-      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia,
-      por teléfono en el 928 122 044 o por WhatsApp en el 697 819 766.
+    </p>
+    <p>
+      El farmacéutico puede orientarte en C. Guatiza, 10, Vecindario, de lunes a viernes de 8:30 a 20:30, y también sábados, domingos y festivos en días de guardia.
+    </p>
+    <p>
+      Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
     <ProductTable products={cicatricesProducts} campaign="cicatrices" guide="cicatrices" />
 
@@ -159,8 +168,11 @@ const faqs = [
     </div>
 
     <p class="note">
-      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
-      La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA.
+      La entrega estimada es de 48 a 72 horas laborables.
+    </p>
+    <p class="note">
+      Los pedidos de viernes o fin de semana salen en los siguientes días laborables.
       También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
     </p>
 

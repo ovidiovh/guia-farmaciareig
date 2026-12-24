@@ -257,9 +257,15 @@ const onGuide = guides.some((guide) => guide.href === path);
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <div class="topbar">
       <div class="wrap">
-        <span>Envío exclusivo a las 8 Islas Canarias · Sin aduanas ni DUA</span>
-        <span>
-          <a href={SITE.whatsapp} data-whatsapp>WhatsApp {SITE.whatsappDisplay}</a>
+        <span class="topbar-ship">
+          <span>Envío exclusivo a todas las Islas Canarias</span>
+          <span class="topbar-ship-sep"> · </span>
+          <span>Sin aduanas ni DUA</span>
+        </span>
+        <span class="topbar-contact">
+          <a href={`tel:${SITE.phoneTel}`}>928 122 044</a>
+          <span class="topbar-hours">L–V 8:30–20:30</span>
+          <a href={SITE.whatsapp} data-whatsapp>WhatsApp 697 819 766</a>
         </span>
       </div>
     </div>

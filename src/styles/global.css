@@ -58,16 +58,36 @@ a:hover { color: var(--green-2); }
 .topbar {
   background: var(--green);
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 .topbar .wrap {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 7px 0;
   flex-wrap: wrap;
 }
-.topbar a { color: #ffffff; }
+.topbar-ship {
+  min-width: 0;
+}
+.topbar-ship-sep { white-space: pre; }
+.topbar-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-left: auto;
+}
+.topbar a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar a:hover { color: #ffffff; text-decoration: underline; }
+.topbar-hours { white-space: nowrap; }
 
 .site-header {
   background: #ffffff;
@@ -645,6 +665,21 @@ h3 { font-size: 1.18rem; font-weight: 600; margin: 0 0 8px; }
   margin: 20px 0 8px;
 }
 .answer strong { color: var(--green); }
+.answer p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.answer p:last-child { margin-bottom: 0; }
+.answer ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.answer li {
+  margin: 0.32rem 0;
+  line-height: 1.45;
+}
+.answer li:last-child { margin-bottom: 0; }
+.measure p + p { margin-top: 8px; }
 
 .note, .disclaimer {
   background: var(--bg-subtle);
@@ -1149,6 +1184,19 @@ ul.sources a { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   :root { --header-offset: 108px; }
   .wrap { width: min(var(--max), calc(100% - 28px)); }
+  .topbar { font-size: 0.78rem; }
+  .topbar .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 6px 0;
+  }
+  .topbar-contact {
+    margin-left: 0;
+    gap: 3px 10px;
+  }
+  .topbar-ship span { display: block; }
+  .topbar-ship .topbar-ship-sep { display: none; }
   .grid-3, .grid-2, .footer-grid, .measure, .ship-strip ul { grid-template-columns: 1fr; }
   .nav { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 0 10px; }
   .nav-links {
@@ -1245,6 +1293,8 @@ ul.sources a { overflow-wrap: anywhere; }
   .hero,
   .page-hero { padding-top: 32px; }
   .lead, .hero .lead, .page-hero .lead { max-width: none; font-size: 1.08rem; }
+  .answer { padding: 16px 16px 16px 14px; }
+  .answer li { margin: 0.38rem 0; }
   .card-photo { height: 168px; }
   .cta-row .btn { flex: 1 1 auto; }
   .product-cards { grid-template-columns: 1fr; }

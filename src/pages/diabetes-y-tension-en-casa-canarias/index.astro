@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "¿Cómo llega el pedido a mi isla?",
-    a: "Los pedidos online salen de Gran Canaria por Correos, solo a las 8 Islas Canarias y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
   },
   {
     q: "¿El ECG del Omron Complete sustituye al médico?",
@@ -44,7 +44,7 @@ const faqs = [
 
 <BaseLayout
   title="Glucosa y tensión en casa en Canarias | GlucoMen iCan y Omron"
-  description="Guía para controlar glucosa y tensión en casa en Canarias: GlucoMen iCan CGM, protectores FreeStyle y tensiómetros Omron. Pedidos desde Gran Canaria por Correos a las 8 islas, sin aduanas ni DUA."
+  description="Guía para controlar glucosa y tensión en casa en Canarias: GlucoMen iCan CGM, protectores FreeStyle y tensiómetros Omron. Pedidos desde Gran Canaria por Correos a todas las islas, sin aduanas ni DUA."
   path="/diabetes-y-tension-en-casa-canarias/"
   type="article"
   crumbs={[
@@ -62,20 +62,28 @@ const faqs = [
     <h1>Control de glucosa y tensión arterial en casa en Canarias: GlucoMen iCan CGM, protectores de sensor y tensiómetros Omron</h1>
     <p class="lead">
       En Canarias el calor, la playa y la piscina ponen a prueba el adhesivo de un sensor. En casa, una mala técnica de manguito falsea la tensión.
+    </p>
+    <p class="lead">
       Te explicamos cómo proteger el sensor y cómo medir bien la tensión, con los productos de Farmacia Reig.
     </p>
 
     <div class="answer">
-      <strong>En resumen.</strong>
-      Para glucosa continua, el GlucoMen iCan CGM se coloca en el abdomen y dura hasta 15 días. Consulta la disponibilidad en la ficha de farmaciareig.net.
-      Si usas FreeStyle Libre 2 o 3, el brazalete Prim Ytex protege el sensor en deporte y agua.
-      Para tensión, elige un Omron de brazo con manguito 22–42 cm: M3 Comfort para uso diario, Evolv si quieres todo en uno, Complete 7530T si además necesitas un ECG de una derivación.
+      <p><strong>En resumen.</strong> Protege el sensor y mide bien la tensión.</p>
+      <ul>
+        <li><strong>GlucoMen iCan CGM:</strong> se coloca en el abdomen y dura hasta 15 días. Consulta la disponibilidad en la ficha de farmaciareig.net.</li>
+        <li><strong>FreeStyle Libre 2 o 3:</strong> el brazalete Prim Ytex protege el sensor en deporte y agua.</li>
+        <li><strong>Tensión:</strong> Omron de brazo con manguito 22–42 cm.</li>
+        <li><strong>M3 Comfort:</strong> uso diario. <strong>Evolv:</strong> todo en uno. <strong>Complete 7530T:</strong> tensión y ECG de una derivación.</li>
+      </ul>
     </div>
 
     <h2>1. Monitorización continua de glucosa y protección del sensor</h2>
     <p>
-      El GlucoMen iCan CGM es un sistema de tercera generación. Según su ficha, mide glucosa en líquido intersticial, envía lecturas cada 3 minutos a la app iCan
-      (Android 8.1+ o iOS 14.1+) y cubre un rango de 36–450 mg/dL. El sensor es de un solo uso, ultrafino, y la ficha indica colocación únicamente en el abdomen.
+      El GlucoMen iCan CGM es un sistema de tercera generación. Según su ficha, mide glucosa en líquido intersticial y envía lecturas cada 3 minutos a la app iCan
+      (Android 8.1+ o iOS 14.1+). Cubre un rango de 36–450 mg/dL.
+    </p>
+    <p>
+      El sensor es de un solo uso, ultrafino, y la ficha indica colocación únicamente en el <strong>abdomen</strong>.
     </p>
     <ol class="steps">
       <li>Limpia y seca bien la piel del abdomen.</li>
@@ -85,6 +93,8 @@ const faqs = [
     </ol>
     <p>
       Si las alertas no coinciden con tus síntomas, la ficha indica usar un valor capilar del medidor para decidir el tratamiento.
+    </p>
+    <p>
       Según la ficha, no se recomienda durante el embarazo, diálisis ni en personas con marcapasos.
       Consulta con tu profesional sanitario antes de usarlo.
     </p>
@@ -92,6 +102,8 @@ const faqs = [
     <h3>Calor, playa y piscina en Canarias</h3>
     <p>
       El sudor, la arena y el roce de la toalla despegan sensores. El GlucoMen iCan declara IP28, con límites de tiempo y profundidad, y prohíbe el hidromasaje.
+    </p>
+    <p>
       FreeStyle Libre 2 y 3 se protegen mejor con un brazalete que con esparadrapo improvisado.
     </p>
     <ul class="clean">
@@ -106,7 +118,9 @@ const faqs = [
 
     <h2>2. Tensión arterial y ECG en casa</h2>
     <p>
-      Un tensiómetro de muñeca es más sensible a la postura. Para autocontrol, los tensiómetros Omron de Farmacia Reig son de brazo y, según su ficha, están clínicamente validados.
+      Un tensiómetro de muñeca es más sensible a la postura. Para autocontrol, los tensiómetros Omron de Farmacia Reig son de <strong>brazo</strong> y, según su ficha, están clínicamente validados.
+    </p>
+    <p>
       En Farmacia Reig encontrarás el M3 Comfort, el Evolv y el Complete HEM-7530T-E3.
     </p>
     <ul class="clean">
@@ -137,8 +151,11 @@ const faqs = [
     </div>
 
     <p class="note">
-      Los pedidos online salen de Gran Canaria por Correos, exclusivamente a las 8 Islas Canarias y sin aduanas ni DUA.
-      La entrega estimada es de 48 a 72 horas laborables con Correos en todas las islas. Los pedidos realizados en viernes o fin de semana salen en los siguientes días laborables según la recogida programada con Correos.
+      Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA.
+      La entrega estimada es de 48 a 72 horas laborables.
+    </p>
+    <p class="note">
+      Los pedidos de viernes o fin de semana salen en los siguientes días laborables.
       También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
     </p>
 
