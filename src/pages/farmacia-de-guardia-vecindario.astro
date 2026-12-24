@@ -115,31 +115,6 @@ function calendarCells(monthKey: string) {
       </div>
     </section>
 
-    <section class="section" id="nuestras-guardias">
-      <h2>Próximas guardias de Farmacia Reig (turno 5)</h2>
-      <p>
-        Farmacia Reig, C/ Guatiza, 10, Vecindario, cubre el turno 5. Cada fila indica el inicio y el final de la guardia.
-      </p>
-      <ol class="guardia-reig-list">
-        {REIG_SHIFTS.map((shift) => (
-          <li class="guardia-reig-item" data-fecha={shift.startIso} data-reig="SI">
-            <p class="guardia-range">{shift.rangeLabel}</p>
-            <p>
-              Desde las 9:00 del {shift.fromLabel.replace(", 9:00", "")} hasta las 9:00 del {shift.toLabel.replace(", 9:00", "")}.
-            </p>
-            <p>{shift.farmacia_titular}</p>
-            <p>{shift.direccion}</p>
-            <p class="guardia-contact">
-              Teléfono
-              <a class="contact-link" href={shift.telHref}><PhoneIcon />{shift.telefono}</a>
-              <a class="guardia-maps-link" href={shift.mapsHref} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
-            </p>
-            {shift.note && <p class="guardia-note">{shift.note}</p>}
-          </li>
-        ))}
-      </ol>
-    </section>
-
     <section class="section" id="calendario">
       <h2>Calendario completo de guardias 2027 (zona Vecindario – Santa Lucía)</h2>
       <p>
@@ -261,6 +236,31 @@ function calendarCells(monthKey: string) {
         </p>
         <p>{DISCLAIMER_BANNER}</p>
       </aside>
+    </section>
+
+    <section class="section" id="nuestras-guardias">
+      <h2>Próximas guardias de Farmacia Reig (turno 5)</h2>
+      <p>
+        Farmacia Reig, C/ Guatiza, 10, Vecindario, cubre el turno 5. Cada fila indica el inicio y el final de la guardia.
+      </p>
+      <ol class="guardia-reig-list">
+        {REIG_SHIFTS.map((shift) => (
+          <li class="guardia-reig-item" data-fecha={shift.startIso} data-reig="SI">
+            <p class="guardia-range">{shift.rangeLabel}</p>
+            <p>
+              Desde las 9:00 del {shift.fromLabel.replace(", 9:00", "")} hasta las 9:00 del {shift.toLabel.replace(", 9:00", "")}.
+            </p>
+            <p>{shift.farmacia_titular}</p>
+            <p>{shift.direccion}</p>
+            <p class="guardia-contact">
+              Teléfono
+              <a class="contact-link" href={shift.telHref}><PhoneIcon />{shift.telefono}</a>
+              <a class="guardia-maps-link" href={shift.mapsHref} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+            </p>
+            {shift.note && <p class="guardia-note">{shift.note}</p>}
+          </li>
+        ))}
+      </ol>
     </section>
 
     <h2>Preguntas frecuentes</h2>
