@@ -1,3 +1,6 @@
+import csvRaw from "./guardias-vecindario-2027.csv?raw";
+import { formatDateEs } from "./site";
+
 const SCHEMA_DAYS = [
   "https://schema.org/Sunday",
   "https://schema.org/Monday",
@@ -8,34 +11,86 @@ const SCHEMA_DAYS = [
   "https://schema.org/Saturday",
 ] as const;
 
-/** Start dates (YYYY-MM-DD) of each 24-hour guardia, 9:00 → 9:00 the next day. */
-export const GUARDIA_STARTS_2026 = ["2026-12-26"] as const;
+export interface GuardiaRecord {
+  fecha: string;
+  dia_semana: string;
+  desde: string;
+  hasta: string;
+  turno: string;
+  farmacia_titular: string;
+  direccion: string;
+  telefono: string;
+  es_farmacia_reig: string;
+  cambio_o_nota: string;
+  fuente: string;
+  cargado_el: string;
+}
 
-export const GUARDIA_STARTS_2027 = [
-  "2027-01-14",
-  "2027-02-02",
-  "2027-02-21",
-  "2027-03-12",
-  "2027-03-31",
-  "2027-04-19",
-  "2027-05-08",
-  "2027-05-27",
-  "2027-06-15",
-  "2027-07-04",
-  "2027-07-23",
-  "2027-08-11",
-  "2027-08-30",
-  "2027-09-18",
-  "2027-10-07",
-  "2027-10-26",
-  "2027-11-14",
-  "2027-12-03",
-  "2027-12-22",
-] as const;
+export interface GuardiaShift extends GuardiaRecord {
+  startIso: string;
+  endIso: string;
+  fromLabel: string;
+  toLabel: string;
+  rangeLabel: string;
+  rangeSentence: string;
+  monthKey: string;
+  monthLabel: string;
+  telHref: string;
+  isReig: boolean;
+  note: string;
+}
 
-export const ALL_GUARDIA_STARTS = [...GUARDIA_STARTS_2026, ...GUARDIA_STARTS_2027];
+function parseCsv(text: string): GuardiaRecord[] {
+  const rows: string[][] = [];
+  let field = "";
+  let row: string[] = [];
+  let inQuotes = false;
+  const input = text.replace(/^\uFEFF/, "");
 
-export const NEXT_GUARDIA_2026 = GUARDIA_STARTS_2026[0];
+  for (let i = 0; i < input.length; i++) {
+    const char = input[i];
+    if (inQuotes) {
+      if (char === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (char !== "\r") {
+      field += char;
+    }
+  }
+  if (field.length || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const [header, ...body] = rows.filter((entry) => entry.some((cell) => cell.length));
+  if (!header) return [];
+  return body.map((cells) => {
+    const record = {} as GuardiaRecord;
+    header.forEach((key, index) => {
+      record[key as keyof GuardiaRecord] = cells[index] ?? "";
+    });
+    return record;
+  });
+}
 
 function parseIsoDate(isoDate: string): Date {
   const [year, month, day] = isoDate.split("-").map(Number);
@@ -77,29 +132,87 @@ export function formatGuardiaInstant(isoDate: string, capitalizeWeekday = true):
   return `${dayName} ${rest}, 9:00`;
 }
 
-export function formatGuardiaRange(startIso: string, capitalizeWeekday = true): string {
-  const endIso = addDaysIso(startIso, 1);
-  return `${formatGuardiaInstant(startIso, capitalizeWeekday)} → ${formatGuardiaInstant(endIso, capitalizeWeekday)}`;
+export function formatGuardiaRange(startIso: string, endIso = addDaysIso(startIso, 1)): string {
+  return `${formatGuardiaInstant(startIso)} → ${formatGuardiaInstant(endIso)}`;
 }
 
-export interface GuardiaRow {
-  startIso: string;
-  endIso: string;
-  fromLabel: string;
-  toLabel: string;
+export function formatGuardiaSentence(startIso: string, endIso = addDaysIso(startIso, 1)): string {
+  return `Desde las 9:00 del ${formatGuardiaInstant(startIso, false).replace(", 9:00", "")} hasta las 9:00 del ${formatGuardiaInstant(endIso, false).replace(", 9:00", "")}`;
 }
 
-export function guardiaRows(starts: readonly string[]): GuardiaRow[] {
-  return starts.map((startIso) => {
-    const endIso = addDaysIso(startIso, 1);
-    return {
-      startIso,
-      endIso,
-      fromLabel: formatGuardiaInstant(startIso),
-      toLabel: formatGuardiaInstant(endIso),
-    };
-  });
+function monthLabel(isoDate: string): string {
+  const date = parseIsoDate(isoDate);
+  const label = new Intl.DateTimeFormat("es-ES", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+  return capitalize(label);
 }
+
+function telHref(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("34") && digits.length > 9) return `tel:+${digits}`;
+  return `tel:+34${digits}`;
+}
+
+function toShift(record: GuardiaRecord): GuardiaShift {
+  const startIso = record.fecha;
+  const endIso = record.hasta.slice(0, 10);
+  return {
+    ...record,
+    startIso,
+    endIso,
+    fromLabel: formatGuardiaInstant(startIso),
+    toLabel: formatGuardiaInstant(endIso),
+    rangeLabel: formatGuardiaRange(startIso, endIso),
+    rangeSentence: formatGuardiaSentence(startIso, endIso),
+    monthKey: startIso.slice(0, 7),
+    monthLabel: monthLabel(startIso),
+    telHref: telHref(record.telefono),
+    isReig: record.es_farmacia_reig === "SI",
+    note: record.cambio_o_nota.trim(),
+  };
+}
+
+export const GUARDIA_RECORDS = parseCsv(csvRaw);
+export const GUARDIA_SHIFTS = GUARDIA_RECORDS.map(toShift);
+export const REIG_SHIFTS = GUARDIA_SHIFTS.filter((shift) => shift.isReig);
+export const ALL_GUARDIA_STARTS = REIG_SHIFTS.map((shift) => shift.startIso);
+
+export const GUARDIA_MONTHS = [...new Map(GUARDIA_SHIFTS.map((shift) => [shift.monthKey, shift.monthLabel])).entries()].map(
+  ([key, label]) => ({ key, label }),
+);
+
+function coverageLabel(shifts: GuardiaShift[]): string {
+  const years = [...new Set(shifts.map((shift) => shift.startIso.slice(0, 4)))];
+  if (years.length === 1 && shifts.length >= 360) return years[0];
+  const months = [...new Set(shifts.map((shift) => shift.monthKey))];
+  if (months.length === 1) {
+    const [year, month] = months[0].split("-");
+    const shortMonths = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."];
+    return `${shortMonths[Number(month) - 1]} ${year}`;
+  }
+  return years.join("–");
+}
+
+export function sourceBannerText(shifts: GuardiaShift[] = GUARDIA_SHIFTS): string {
+  const groups = new Map<string, GuardiaShift[]>();
+  for (const shift of shifts) {
+    const list = groups.get(shift.cargado_el) ?? [];
+    list.push(shift);
+    groups.set(shift.cargado_el, list);
+  }
+  const parts = [...groups.entries()]
+    .sort((a, b) => b[1][b[1].length - 1].startIso.localeCompare(a[1][a[1].length - 1].startIso))
+    .map(([loaded, group]) => `${formatDateEs(loaded)} (${coverageLabel(group)})`);
+  const loaded = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} y ${parts.at(-1)}`;
+  return `Fuente: Colegio Oficial de Farmacéuticos de Las Palmas (coflp.org) · Datos cargados el ${loaded}.`;
+}
+
+export const SOURCE_BANNER = sourceBannerText();
+export const DISCLAIMER_BANNER =
+  "Aviso importante: puede haber cambios de guardia de última hora entre farmacias. Ante la duda, llama antes al teléfono de la farmacia de turno.";
 
 export interface SpecialOpeningHours {
   "@type": "OpeningHoursSpecification";
@@ -111,7 +224,7 @@ export interface SpecialOpeningHours {
 }
 
 /**
- * Split each overnight 9:00→9:00 guardia into two same-day specs so opens < closes.
+ * Split each overnight 9:00→9:00 Farmacia Reig guardia into two same-day specs so opens < closes.
  * Weekdays keep regular 08:30–20:30 hours around the overnight window.
  */
 export function specialOpeningHoursSpecification(
@@ -119,7 +232,8 @@ export function specialOpeningHoursSpecification(
 ): SpecialOpeningHours[] {
   const specs: SpecialOpeningHours[] = [];
   for (const startIso of starts) {
-    const endIso = addDaysIso(startIso, 1);
+    const shift = REIG_SHIFTS.find((entry) => entry.startIso === startIso);
+    const endIso = shift?.endIso ?? addDaysIso(startIso, 1);
     specs.push({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: schemaDayOfWeek(startIso),
@@ -138,4 +252,19 @@ export function specialOpeningHoursSpecification(
     });
   }
   return specs;
+}
+
+export function clientShiftPayload(shifts: GuardiaShift[] = GUARDIA_SHIFTS) {
+  return shifts.map((shift) => ({
+    fecha: shift.startIso,
+    endIso: shift.endIso,
+    rangeLabel: shift.rangeLabel,
+    rangeSentence: shift.rangeSentence,
+    farmacia_titular: shift.farmacia_titular,
+    direccion: shift.direccion,
+    telefono: shift.telefono,
+    telHref: shift.telHref,
+    isReig: shift.isReig,
+    note: shift.note,
+  }));
 }
