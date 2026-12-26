@@ -1,0 +1,292 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CounterTalk from "../../components/CounterTalk.astro";
+import Faq from "../../components/Faq.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  fonendoBasicoProducts,
+  fonendoClassicProducts,
+  fonendoOlivaProducts,
+  fonendoProducts,
+  fonendoTensionProducts,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const colorWa = wa("Hola, quiero confirmar el color disponible de un Littmann Classic III antes de comprar");
+
+const counterTalk = [
+  {
+    q: "Empiezo prácticas de Medicina o Enfermería. ¿Me vale un Classic III?",
+    a: "Sí. El Littmann Classic III es un fonendoscopio de monitorización que usan tanto estudiantes como profesionales. Tiene doble cara, adulto y pediátrico, y membrana de doble frecuencia. Si el presupuesto es más justo, el Medical Waitch azul marino es una opción básica de doble campana para empezar.",
+  },
+  {
+    q: "¿Qué diferencia hay entre un Classic III y un fonendo básico?",
+    a: "El Classic III lleva campana de acero inoxidable, diafragmas sintonizables en ambos lados, tubo sin látex de caucho natural ni ftalatos y garantía de 5 años. El Medical Waitch es de doble campana, con campana ligera de aluminio, tubo de PVC sin látex y olivas duras de PVC. Sirve para empezar; no sustituye las prestaciones del Classic III.",
+  },
+  {
+    q: "Las olivas me hacen daño. ¿Las cambio?",
+    a: "Sí, si no sellan o molestan. En Littmann las olivas superblandas van a presión. Elige el tamaño que cierre bien el oído: si entra aire, oyes peor. En Farmacia Reig están las negras Ref 40001 y las grises Ref 40002, cada una con 2 pares, grande y pequeño.",
+  },
+  {
+    q: "Quiero el Classic III lima-limón. ¿Confirmáis el color antes de pedirlo?",
+    a: "Sí. La ficha del Littmann Classic III Lima-Limón Ref 5839 pide confirmar por WhatsApp el color disponible antes de comprar. Escríbenos al 697 819 766 o llama al 928 122 044.",
+    html: `Sí. La ficha del Littmann Classic III Lima-Limón Ref 5839 pide confirmar por WhatsApp el color disponible antes de comprar. Escríbenos al <a href="${colorWa}">697 819 766</a> o llama al <a href="tel:+34928122044">928 122 044</a>.`,
+  },
+  {
+    q: "¿Me sirve el mismo fonendo para tomarme la tensión en casa?",
+    a: "Un tensiómetro aneroide manual necesita fonendoscopio para oír los ruidos. En Farmacia Reig está el Tensiómetro Aneroide Con Fonendo, pensado para esa técnica. Para el día a día en casa, un tensiómetro digital de brazo suele ser más sencillo. Lo explicamos en la guía de glucosa y tensión.",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Cómo uso la membrana de doble frecuencia?",
+    a: "Sin levantar la campana. Con presión ligera oyes mejor los sonidos graves; con presión más firme, los agudos. Gira la campana para abrir el lado que vas a usar: si está abierta la membrana, la campana queda cerrada, y al revés.",
+  },
+  {
+    q: "¿Cómo limpio el fonendo con el calor y la humedad de Canarias?",
+    a: "Littmann recomienda toallitas de alcohol isopropílico al 70 % en las partes externas, sin sumergirlo y sin dejarlo al calor extremo. No uses gel hidroalcohólico de manos: lleva aditivos que pueden dañar el tubo. Sécalo bien antes de guardarlo, sobre todo si has sudado o vienes de un ambiente húmedo.",
+  },
+  {
+    q: "¿Puedo llevarlo al cuello todo el día?",
+    a: "Mejor sobre el cuello de la camisa, no pegado a la piel. El tubo de PVC se endurece con el tiempo por los lípidos de la piel. El calor y el sudor de las islas no ayudan si lo dejas todo el día contra el cuello.",
+  },
+  {
+    q: "¿Por qué comprarlo en una farmacia de Canarias?",
+    a: "El pedido sale de Gran Canaria por Correos a todas las islas, sin aduanas ni DUA ni esperas de un envío peninsular. El Classic III tiene garantía oficial de 5 años. Precio y disponibilidad se consultan en la ficha de farmaciareig.net.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+
+const chips = [
+  { href: "#elegir", label: "Cómo elegir" },
+  { href: "#classic", label: "Classic III" },
+  { href: "#basico", label: "Para empezar" },
+  { href: "#olivas", label: "Olivas" },
+  { href: "#cuidado", label: "Limpieza" },
+  { href: "#tension", label: "Tensión manual" },
+];
+---
+
+<BaseLayout
+  title="Fonendoscopios Littmann en Canarias: Classic III, olivas y prácticas | Farmacia Reig"
+  description="Guía para elegir fonendoscopio en Canarias: Littmann Classic III, modelo básico para prácticas de Medicina y Enfermería, olivas superblandas y cuidado del tubo con calor y humedad. Farmacia Reig, Vecindario."
+  path="/fonendoscopios-littmann-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Fonendoscopios Littmann", path: "/fonendoscopios-littmann-canarias/" },
+  ]}
+  faqs={[...counterTalk.map(({ q, a }) => ({ q, a })), ...faqs]}
+  article={{
+    headline: "Fonendoscopios Littmann en Canarias: cómo elegir Classic III, olivas y cuidado en prácticas",
+    dateModified: "2026-12-26",
+  }}
+  items={fonendoProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Prácticas y consulta · Solo Canarias</span>
+    <h1>Fonendoscopios Littmann en Canarias: cómo elegir Classic III, olivas y cuidado en prácticas</h1>
+    <p class="lead">
+      Si empiezas Medicina o Enfermería en la ULPGC o en la ULL, o ya auscultas en consulta o en casa, el fonendoscopio tiene que sellar bien y oírse claro.
+    </p>
+    <p class="lead">
+      Aquí comparamos el Classic III con un modelo básico, cómo cambiar las olivas y cómo cuidar el tubo con el clima de las islas.
+      Cada enlace abre la ficha correspondiente en farmaciareig.net.
+    </p>
+
+    <div class="answer">
+      <p><strong>En resumen.</strong> Elige según las prácticas, no solo por el color.</p>
+      <ul>
+        <li><strong>Classic III:</strong> doble frecuencia, adulto y pediátrico, garantía 5 años.</li>
+        <li><strong>Para empezar:</strong> Medical Waitch azul marino, doble campana, opción más básica.</li>
+        <li><strong>Olivas:</strong> superblandas Littmann, talla que selle el oído.</li>
+        <li><strong>Clima:</strong> limpia el tubo, sécalo y no lo dejes al sol ni pegado a la piel.</li>
+        <li><strong>Canarias:</strong> pedido desde Gran Canaria por Correos, sin aduanas ni esperas peninsulares.</li>
+      </ul>
+    </div>
+
+    <CounterTalk
+      items={counterTalk}
+      intro="Estas son dudas que oímos en el mostrador cuando alguien empieza prácticas o cambia de fonendo."
+    />
+
+    <ObjectiveChips items={chips} />
+
+    <section class="guide-section" id="elegir">
+      <h2>Qué se ausculta y para quién es esta guía</h2>
+      <p>
+        El estetoscopio, o fonendoscopio, sirve para la auscultación: escuchar corazón, pulmones y abdomen en la exploración física.
+        MedlinePlus recuerda que los ruidos respiratorios se oyen mejor con estetoscopio. Entre los anormales más citados están las sibilancias, los roncus, el estridor y los crepitantes.
+      </p>
+      <p>
+        Esta guía es práctica: elegir aparato, olivas y cuidado. No sustituye la formación clínica ni el criterio de tu tutor, tu médico o tu enfermera.
+      </p>
+      <ul class="clean">
+        <li><strong>Estudiantes de Medicina y Enfermería</strong> de la ULPGC o de la ULL, y prácticas clínicas.</li>
+        <li><strong>Sanitarios</strong> que quieren un Classic III de monitorización para el día a día.</li>
+        <li><strong>Consulta en casa,</strong> por ejemplo para acompañar una toma de tensión manual, siempre con la técnica que te hayan enseñado.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" id="classic">
+      <h2>Littmann Classic III: doble frecuencia y tres colores</h2>
+      <p>
+        Littmann describe el Classic III como fonendoscopio de monitorización para estudiantes y profesionales.
+        La membrana de doble frecuencia permite oír graves y agudos cambiando la presión, sin levantar la campana ni darle la vuelta.
+      </p>
+      <ul class="clean">
+        <li><strong>Presión ligera:</strong> se transmiten mejor los sonidos de baja frecuencia.</li>
+        <li><strong>Presión firme:</strong> se destacan los de mayor frecuencia.</li>
+        <li><strong>Doble cara:</strong> lado adulto y lado pediátrico. En las fichas de lavanda y lima-limón, el lado pediátrico se puede convertir en campana abierta con anillo antifrío.</li>
+        <li><strong>Tubo:</strong> sin látex de caucho natural ni ftalatos. Longitud aproximada 69 cm.</li>
+        <li><strong>Garantía:</strong> 5 años en las fichas de estos Classic III.</li>
+      </ul>
+      <p>
+        Hoy los Classic III de Farmacia Reig son lavanda Ref 5832, turquesa humo Ref 5872 y Lima-Limón Ref 5839.
+        En el lima-limón, confirma el color por WhatsApp antes de comprar, como indica la ficha.
+      </p>
+      <ProductCards products={fonendoClassicProducts} campaign="fonendoscopios" guide="fonendoscopios" />
+    </section>
+
+    <section class="guide-section" id="basico">
+      <h2>Classic III o modelo básico para empezar prácticas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qué mirar</th>
+              <th>Littmann Classic III</th>
+              <th>Medical Waitch azul marino</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Uso habitual</td>
+              <td>Estudiantes y profesionales, monitorización</td>
+              <td>Opción económica para empezar</td>
+            </tr>
+            <tr>
+              <td>Campana</td>
+              <td>Acero inoxidable, doble cara, diafragmas sintonizables</td>
+              <td>Aluminio ligero, doble campana adulto y pediátrica</td>
+            </tr>
+            <tr>
+              <td>Tubo</td>
+              <td>Sin látex de caucho natural ni ftalatos</td>
+              <td>PVC flexible sin látex</td>
+            </tr>
+            <tr>
+              <td>Olivas de origen</td>
+              <td>Las del Classic III; se pueden cambiar por superblandas</td>
+              <td>Olivas duras de PVC blanco</td>
+            </tr>
+            <tr>
+              <td>Garantía en ficha</td>
+              <td>5 años</td>
+              <td>Consulta la ficha viva</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Si tu facultad pide un modelo concreto, sigue esa indicación. Si puedes elegir, el Classic III es el de monitorización con membrana de doble frecuencia.
+        El Medical Waitch cubre la doble campana para las primeras prácticas.
+      </p>
+      <ProductCards products={fonendoBasicoProducts} campaign="fonendoscopios" guide="fonendoscopios" />
+    </section>
+
+    <section class="guide-section" id="olivas">
+      <h2>Cómo elegir y cambiar las olivas superblandas</h2>
+      <p>
+        Littmann insiste en el sellado: si las olivas no cierran el oído, se pierde sonido. La caja del Classic III trae talla pequeña y grande.
+        Las olivas superblandas de recambio van a presión, sistema snap-tight, y son compatibles con la gama 3M Littmann.
+      </p>
+      <ol class="steps">
+        <li>Elige el tamaño que entre con comodidad y cierre el conducto. Las olivas pequeñas de estas referencias miden 1,27 cm.</li>
+        <li>Orienta las olivas hacia delante, hacia la nariz, antes de colocártelas.</li>
+        <li>Para quitar una oliva, sujétala con pulgar e índice y sepárala del tubo mientras sujetas el auricular con la otra mano. Littmann avisa de que puede costar: el encaje firme es a propósito.</li>
+        <li>Para montarla, coloca el lado pequeño sobre el tubo y presiona hasta que encaje del todo. No te pongas el fonendo si una oliva baila.</li>
+        <li>Si las usas muchas horas, las superblandas suelen resultar más cómodas que unas olivas duras.</li>
+      </ol>
+      <ProductCards products={fonendoOlivaProducts} campaign="fonendoscopios" guide="fonendoscopios" />
+    </section>
+
+    <section class="guide-section" id="cuidado">
+      <h2>Limpieza y cuidado del tubo en clima cálido y húmedo</h2>
+      <p>
+        En Canarias el fonendo pasa calor, sudor y, en costa, humedad. Un tubo sucio o una oliva floja se notan enseguida al auscultar.
+      </p>
+      <ol class="steps">
+        <li>Limpia las partes externas entre paciente y paciente con toallitas de alcohol isopropílico al 70 %, como indica Littmann.</li>
+        <li>No uses desinfectante de manos para limpiar el aparato.</li>
+        <li>No lo sumerjas, no lo metas en autoclave y no lo dejes al calor extremo: ni en el coche al sol ni junto a una ventana cerrada.</li>
+        <li>Membranas, aro antifrío y olivas se pueden retirar para una limpieza más a fondo. Monta todo otra vez solo cuando esté seco.</li>
+        <li>Guárdalo en un sitio cubierto. Si lo llevas en el bolsillo, revisa que no haya pelusa en la campana.</li>
+        <li>Llévalo sobre la ropa, no pegado a la piel, para que el tubo tarde más en endurecerse.</li>
+      </ol>
+    </section>
+
+    <section class="guide-section" id="tension">
+      <h2>Fonendo y tensión arterial manual</h2>
+      <p>
+        MedlinePlus recuerda que un tensiómetro manual de brazo necesita estetoscopio para oír el pulso en la arteria.
+        El Tensiómetro Aneroide Con Fonendo de Farmacia Reig incluye esfigmomanómetro de 0–300 mmHg, brazalete con velcro, pera con válvula y funda.
+      </p>
+      <p>
+        Esa técnica pide práctica. Para autocontrol en casa, la mayoría de las personas usa un tensiómetro digital de brazo.
+        Tienes la comparativa y la técnica de manguito en la guía de
+        <a href="/diabetes-y-tension-en-casa-canarias/">glucosa y tensión en casa</a>.
+      </p>
+      <ProductCards products={fonendoTensionProducts} campaign="fonendoscopios" guide="fonendoscopios" />
+    </section>
+
+    <h2>Por qué pedirlo en una farmacia canaria</h2>
+    <p>
+      Un fonendoscopio de prácticas no debería quedarse parado en un envío peninsular. Farmacia Reig prepara el pedido en Vecindario y lo envía por
+      <strong>Correos a todas las islas</strong>, sin aduanas ni DUA.
+      La entrega estimada es de <strong>48 a 72 horas laborables</strong>. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables.
+    </p>
+    <p>
+      También puedes recoger en mostrador en C. Guatiza, 10, de lunes a viernes de 8:30 a 20:30.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+      El Classic III se vende con la garantía oficial de 5 años que indican fabricante y ficha.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un fonendoscopio o unas olivas Littmann")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <h2>Fuentes</h2>
+    <ul class="clean sources">
+      <li>
+        Littmann, página oficial del Classic III en español: membrana de doble frecuencia, tubo sin látex ni ftalatos, uso, limpieza y garantía.
+        <a href="https://www.littmann.com/es-es/home/classic-iii-stethoscope/" rel="noopener noreferrer">littmann.com, Classic III</a>.
+      </li>
+      <li>
+        MedlinePlus en español, ruidos respiratorios: la auscultación con estetoscopio y sonidos como sibilancias, roncus, estridor y crepitantes.
+        <a href="https://medlineplus.gov/spanish/ency/article/007535.htm" rel="noopener noreferrer">medlineplus.gov, ruidos respiratorios</a>.
+      </li>
+      <li>
+        Clínica Universidad de Navarra, diccionario médico: definición de estetoscopio y de la auscultación.
+        <a href="https://www.cun.es/diccionario-medico/terminos/estetoscopio" rel="noopener noreferrer">cun.es, estetoscopio</a>.
+      </li>
+    </ul>
+
+    <p class="disclaimer">
+      El fonendoscopio es un instrumento de exploración. Esta guía no enseña a diagnosticar ni sustituye la formación clínica.
+      Precio y disponibilidad se consultan en cada ficha de farmaciareig.net.
+      Farmacia Reig no dispensa medicamentos de prescripción a través de estas páginas.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

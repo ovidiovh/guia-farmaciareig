@@ -1,27 +1,56 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CounterTalk from "../../components/CounterTalk.astro";
 import Faq from "../../components/Faq.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
 import ProductTable from "../../components/ProductTable.astro";
 import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
-import { diabetesProducts } from "../../data/catalog";
+import {
+  diabetesCgmProducts,
+  diabetesCuffProducts,
+  diabetesProducts,
+  diabetesSensorProtectProducts,
+  diabetesTensiometerProducts,
+} from "../../data/catalog";
 import { wa } from "../../data/site";
+
+const counterTalk = [
+  {
+    q: "Estoy harto de pincharme el dedo varias veces al día. ¿El iCan me lo quita?",
+    a: "El GlucoMen iCan es un sensor continuo: mide glucosa en líquido intersticial cada 3 minutos y envía las lecturas a la app. Reduce los pinchazos de rutina. No los elimina del todo: si la cifra no cuadra con cómo te encuentras, la ficha indica confirmar con un valor capilar antes de decidir el tratamiento.",
+  },
+  {
+    q: "Voy a la playa y el sensor se me despega. ¿Qué pongo?",
+    a: "Si usas FreeStyle Libre 2 o 3, el Prim Ytex sujeta el sensor en deporte y agua, con brazo de 25 a 45 cm. El tubular YTEX T-M/L cubre 31 a 36 cm y seca rápido. El iCan se coloca según prospecto; no des por hecho que el brazalete FreeStyle le sirve. Pregúntanos en la farmacia.",
+  },
+  {
+    q: "El tensiómetro me da cifras raras. ¿Puede ser el manguito?",
+    a: "Sí. Un manguito demasiado pequeño o demasiado grande falsea la lectura. Mide el perímetro del brazo a mitad de camino entre el hombro y el codo. El Intelli Wrap HEM-FL31 cubre 22 a 42 cm. Si tu brazo queda fuera de ese rango, este manguito no te sirve.",
+  },
+  {
+    q: "¿Cómo sé si hay GlucoMen iCan o un manguito Omron?",
+    a: "El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net. Si lo necesitas para una fecha concreta, pregunta por WhatsApp en el 697 819 766 o llama al 928 122 044 antes de desplazarte.",
+    html: `El precio y la disponibilidad actuales están en cada ficha de farmaciareig.net. Si lo necesitas para una fecha concreta, pregunta por WhatsApp en el <a href="${wa("Hola, quiero confirmar disponibilidad de GlucoMen iCan o de un manguito Omron")}">697 819 766</a> o llama al <a href="tel:+34928122044">928 122 044</a> antes de desplazarte.`,
+  },
+];
 
 const faqs = [
   {
     q: "¿Qué es el GlucoMen iCan CGM y cuánto dura el sensor?",
-    a: "Es un sistema de monitorización continua de glucosa. Según la ficha de Farmacia Reig, el sensor dura hasta 15 días, mide en líquido intersticial y envía lecturas a la app iCan. Se coloca en el abdomen. Hay un calentamiento de unas 2 horas.",
+    a: "Es un sistema de monitorización continua de glucosa. Mide en líquido intersticial cada 3 minutos, dura hasta 15 días y envía las lecturas a la app iCan. Hay un calentamiento de unas 2 horas. Está indicado desde los 2 años, según fabricante y ficha.",
   },
   {
-    q: "¿Cómo sé si hay GlucoMen iCan disponible?",
-    a: "La disponibilidad y el precio actual aparecen en la ficha de farmaciareig.net. Si lo necesitas para una fecha concreta, pregunta por WhatsApp antes de desplazarte o de hacer el pedido.",
-  },
-  {
-    q: "¿Puedo ducharme o bañarme en el mar con el sensor?",
-    a: "La ficha del GlucoMen iCan indica resistencia IP28: inmersión hasta 2,5 metros durante un máximo de 2 horas, apto para ducha y natación. No debe usarse en bañeras de hidromasaje. En playa y piscina de Canarias, un brazalete reduce tirones y despegues.",
+    q: "¿Puedo ducharme o bañarme en el mar con el sensor iCan?",
+    a: "La ficha y el fabricante indican IP28: inmersión hasta 2,5 metros durante un máximo de 2 horas, apto para ducha y natación. No debe usarse en bañeras de hidromasaje. En playa y piscina de Canarias, protege el sensor de tirones, arena y toalla.",
   },
   {
     q: "¿Qué protector compro si uso FreeStyle Libre 2 o 3?",
     a: "El Prim Ytex Brazalete para sensor FreeStyle Libre 2 y 3 incluye adaptador para ambos modelos y sirve para brazos de 25 a 45 cm. Si prefieres un tubular, el YTEX T-M/L cubre 31 a 36 cm y la ficha lo describe como compatible con sensores CGM de brazo.",
+  },
+  {
+    q: "¿Cómo mido el brazo para el manguito Omron?",
+    a: "Mide el perímetro a mitad de camino entre el hombro y el codo, con el brazo relajado. Anota los centímetros. El Intelli Wrap HEM-FL31 y los tensiómetros Omron de esta guía trabajan en 22–42 cm. Un manguito que no corresponde al brazo puede alterar la lectura.",
   },
   {
     q: "¿Qué tensiómetro Omron elijo?",
@@ -40,106 +69,174 @@ const faqs = [
     a: "No. Es un registro de una derivación para autocontrol. Interpreta los resultados con tu médico. El aparato no está indicado para uso pediátrico.",
   },
 ];
+
+const chips = [
+  { href: "#ican", label: "GlucoMen iCan" },
+  { href: "#sensor", label: "Proteger el sensor" },
+  { href: "#manguito", label: "Manguito Omron" },
+  { href: "#tension", label: "Tensión en casa" },
+];
 ---
 
 <BaseLayout
   title="Glucosa y tensión en casa en Canarias | GlucoMen iCan y Omron"
-  description="Guía para controlar glucosa y tensión en casa en Canarias: GlucoMen iCan CGM, protectores FreeStyle y tensiómetros Omron. Pedidos desde Gran Canaria por Correos a todas las islas, sin aduanas ni DUA."
+  description="Guía para controlar glucosa y tensión en casa en Canarias: GlucoMen iCan CGM sin pinchazos frecuentes, brazaletes FreeStyle para playa y deporte, y cómo medir el brazo para el manguito Omron Intelli Wrap."
   path="/diabetes-y-tension-en-casa-canarias/"
   type="article"
   crumbs={[
     { name: "Inicio", path: "/" },
     { name: "Glucosa y tensión en casa", path: "/diabetes-y-tension-en-casa-canarias/" },
   ]}
-  faqs={faqs}
+  faqs={[...counterTalk.map(({ q, a }) => ({ q, a })), ...faqs]}
   article={{
     headline: "Control de glucosa y tensión arterial en casa en Canarias: GlucoMen iCan CGM, protectores de sensor y tensiómetros Omron",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-26",
   }}
+  items={diabetesProducts.map((product) => ({ name: product.name, url: product.url }))}
 >
   <article class="wrap page-hero">
     <span class="kicker">Autocontrol · Solo Canarias</span>
     <h1>Control de glucosa y tensión arterial en casa en Canarias: GlucoMen iCan CGM, protectores de sensor y tensiómetros Omron</h1>
     <p class="lead">
-      En Canarias el calor, la playa y la piscina ponen a prueba el adhesivo de un sensor. En casa, una mala técnica de manguito falsea la tensión.
+      Un sensor continuo evita muchos pinchazos de rutina. En Canarias, el calor, la playa y el deporte ponen a prueba el adhesivo.
+      En casa, un manguito que no corresponde al brazo falsea la tensión.
     </p>
     <p class="lead">
-      Te explicamos cómo proteger el sensor y cómo medir bien la tensión, con los productos de Farmacia Reig.
+      Te explicamos el GlucoMen iCan, cómo sujetar un FreeStyle Libre 2 o 3 y cómo medir el brazo para el manguito Omron.
+      Cada enlace abre la ficha en farmaciareig.net.
     </p>
 
     <div class="answer">
-      <p><strong>En resumen.</strong> Protege el sensor y mide bien la tensión.</p>
+      <p><strong>En resumen.</strong> Sensor continuo, sensor bien sujeto y manguito a medida del brazo.</p>
       <ul>
-        <li><strong>GlucoMen iCan CGM:</strong> se coloca en el abdomen y dura hasta 15 días. Consulta la disponibilidad en la ficha de farmaciareig.net.</li>
-        <li><strong>FreeStyle Libre 2 o 3:</strong> el brazalete Prim Ytex protege el sensor en deporte y agua.</li>
-        <li><strong>Tensión:</strong> Omron de brazo con manguito 22–42 cm.</li>
-        <li><strong>M3 Comfort:</strong> uso diario. <strong>Evolv:</strong> todo en uno. <strong>Complete 7530T:</strong> tensión y ECG de una derivación.</li>
+        <li><strong>GlucoMen iCan CGM:</strong> lecturas cada 3 minutos, hasta 15 días, menos pinchazos de rutina.</li>
+        <li><strong>FreeStyle Libre 2 o 3:</strong> brazalete Prim Ytex o tubular YTEX para deporte, playa y calor.</li>
+        <li><strong>Manguito Omron:</strong> mide el brazo a mitad entre hombro y codo. Intelli Wrap 22–42 cm.</li>
+        <li><strong>Tensión:</strong> Omron de brazo, 5 minutos de reposo, dos lecturas.</li>
+        <li><strong>Si no cuadra:</strong> confirma la glucosa con un pinchazo capilar y consulta.</li>
       </ul>
     </div>
 
-    <h2>1. Monitorización continua de glucosa y protección del sensor</h2>
-    <p>
-      El GlucoMen iCan CGM es un sistema de tercera generación. Según su ficha, mide glucosa en líquido intersticial y envía lecturas cada 3 minutos a la app iCan
-      (Android 8.1+ o iOS 14.1+). Cubre un rango de 36–450 mg/dL.
-    </p>
-    <p>
-      El sensor es de un solo uso, ultrafino, y la ficha indica colocación únicamente en el <strong>abdomen</strong>.
-    </p>
-    <ol class="steps">
-      <li>Limpia y seca bien la piel del abdomen.</li>
-      <li>Coloca el sensor con el aplicador desechable.</li>
-      <li>Espera el calentamiento de unas 2 horas.</li>
-      <li>Usa el sensor hasta 15 días y rota la zona en el siguiente.</li>
-    </ol>
-    <p>
-      Si las alertas no coinciden con tus síntomas, la ficha indica usar un valor capilar del medidor para decidir el tratamiento.
-    </p>
-    <p>
-      Según la ficha, no se recomienda durante el embarazo, diálisis ni en personas con marcapasos.
-      Consulta con tu profesional sanitario antes de usarlo.
-    </p>
+    <CounterTalk
+      items={counterTalk}
+      intro="Estas son las preguntas que más se oyen cuando alguien pasa a un sensor o cambia el manguito del tensiómetro."
+    />
 
-    <h3>Calor, playa y piscina en Canarias</h3>
-    <p>
-      El sudor, la arena y el roce de la toalla despegan sensores. El GlucoMen iCan declara IP28, con límites de tiempo y profundidad, y prohíbe el hidromasaje.
-    </p>
-    <p>
-      FreeStyle Libre 2 y 3 se protegen mejor con un brazalete que con esparadrapo improvisado.
-    </p>
-    <ul class="clean">
-      <li><strong>Prim Ytex para FreeStyle Libre 2 y 3:</strong> adaptador para ambos modelos, brazo de 25 a 45 cm. Lavar a mano y secar al aire.</li>
-      <li><strong>Brazalete tubular YTEX T-M/L:</strong> perímetro 31–36 cm, pensado para sujetar sensores CGM en el brazo.</li>
-      <li><strong>Lancetas FreeStyle:</strong> control capilar de apoyo cuando el sensor y los síntomas no cuadran.</li>
-    </ul>
-    <p class="note">
-      El GlucoMen iCan se coloca en el abdomen, no en el brazo. El brazalete FreeStyle no es el accesorio de ese sensor abdominal.
-      Si usas iCan, pregunta en la farmacia qué protección tiene sentido en tu caso.
-    </p>
+    <ObjectiveChips items={chips} />
 
-    <h2>2. Tensión arterial y ECG en casa</h2>
-    <p>
-      Un tensiómetro de muñeca es más sensible a la postura. Para autocontrol, los tensiómetros Omron de Farmacia Reig son de <strong>brazo</strong> y, según su ficha, están clínicamente validados.
-    </p>
-    <p>
-      En Farmacia Reig encontrarás el M3 Comfort, el Evolv y el Complete HEM-7530T-E3.
-    </p>
-    <ul class="clean">
-      <li><strong>Omron M3 Comfort HEM-7154-E:</strong> automático, manguito 22–42 cm, memoria 2 usuarios × 60 lecturas.</li>
-      <li><strong>Omron Evolv HEM-7600T-E:</strong> manguito y monitor en una pieza, sin tubos, Bluetooth, memoria de hasta 100 lecturas.</li>
-      <li><strong>Omron Complete HEM-7530T-E3:</strong> tensión y ECG de una derivación de 30 segundos en la misma lectura.</li>
-    </ul>
+    <section class="guide-section" id="ican">
+      <h2>GlucoMen iCan: sensor continuo sin pinchazos frecuentes</h2>
+      <p>
+        MedlinePlus describe el monitoreo continuo de glucosa como un sensor bajo la piel que mide cada pocos minutos.
+        El GlucoMen iCan es un CGM en tiempo real: mide glucosa en líquido intersticial cada 3 minutos y la envía por Bluetooth a la app iCan.
+      </p>
+      <ul class="clean">
+        <li><strong>Duración:</strong> hasta 15 días, hasta 480 lecturas diarias.</li>
+        <li><strong>App:</strong> Android 8.1+ o iOS 14.1+. Muestra valor, flecha de tendencia y alertas.</li>
+        <li><strong>Rango:</strong> 36–450 mg/dL. Calentamiento de unas 2 horas.</li>
+        <li><strong>Agua:</strong> IP28, ducha y natación, máximo 2,5 m y 2 horas. No hidromasaje.</li>
+        <li><strong>Exactitud:</strong> MARD 8,71 %. Enzima GDH-FAD resistente a paracetamol, vitamina C y oxígeno, según fabricante.</li>
+        <li><strong>Edad:</strong> desde 2 años, diabetes tipo 1 o 2, según ficha.</li>
+      </ul>
+      <p>
+        El fabricante indica colocación en el abdomen y en la parte posterior de la zona superior del brazo.
+        Sigue el prospecto del envase. Rota la zona en el siguiente sensor.
+      </p>
+      <ol class="steps">
+        <li>Limpia y seca bien la piel.</li>
+        <li>Coloca el sensor con el aplicador, según las instrucciones.</li>
+        <li>Espera el calentamiento de unas 2 horas.</li>
+        <li>Usa el sensor hasta 15 días.</li>
+      </ol>
+      <p>
+        Si las alertas no coinciden con tus síntomas, usa un valor capilar del medidor para decidir el tratamiento.
+        Según la ficha, no se recomienda durante el embarazo, diálisis ni en personas con marcapasos.
+        Consulta con tu profesional sanitario antes de usarlo.
+      </p>
+      <p>
+        La guía SED 2026 recoge el uso clínico de los sistemas de monitorización continua.
+        En Farmacia Reig el sensor a la venta en esta guía es el GlucoMen iCan.
+      </p>
+      <ProductCards products={diabetesCgmProducts} campaign="diabetes_omron" guide="diabetes_omron" />
+    </section>
 
-    <h3>Técnica de medida</h3>
-    <ol class="steps">
-      <li>Reposa 5 minutos. No midas justo después de café, tabaco, alcohol o ejercicio.</li>
-      <li>Siéntate con espalda apoyada, pies en el suelo y piernas sin cruzar.</li>
-      <li>Coloca el manguito 1–2 cm por encima del codo, a la altura del corazón. Debe costar pasar dos dedos por debajo.</li>
-      <li>No hables ni te muevas. Haz dos lecturas y anota ambas, con fecha y hora.</li>
-      <li>Si usas Complete o Evolv, puedes sincronizar con OMRON connect para llevar el histórico al médico.</li>
-    </ol>
-    <p>
-      Mide el contorno del brazo. Si supera 42 cm o baja de 22 cm, el manguito estándar no sirve. El manguito Intelli Wrap HEM-FL31 cubre 22–42 cm.
-    </p>
+    <section class="guide-section" id="sensor">
+      <h2>Cómo proteger y sujetar el sensor en deporte, playa y calor</h2>
+      <p>
+        El sudor, la arena, la crema solar y el roce de la toalla despegan sensores.
+        Un brazalete sujeta mejor que un esparadrapo improvisado cuando haces deporte o te bañas.
+      </p>
+      <div class="measure">
+        <article>
+          <h3>Prim Ytex Libre 2 y 3</h3>
+          <p>Adaptador para ambos modelos. Brazo 25–45 cm. Talla única. Pensado para deporte y agua. Evita apósitos improvisados.</p>
+        </article>
+        <article>
+          <h3>Tubular YTEX T-M/L</h3>
+          <p>Perímetro 31–36 cm. Textil de secado rápido. La ficha lo describe como universal para sensores CGM de brazo.</p>
+        </article>
+        <article>
+          <h3>Lancetas FreeStyle</h3>
+          <p>Control capilar de apoyo cuando el sensor y los síntomas no cuadran. 28G, un solo uso.</p>
+        </article>
+      </div>
+      <ul class="clean">
+        <li><strong>Antes del baño:</strong> comprueba que el sensor y el brazalete estén bien asentados, sin pliegues.</li>
+        <li><strong>Después del mar o la piscina:</strong> aclara sal y arena, seca a toques y no tires del sensor.</li>
+        <li><strong>Calor:</strong> no dejes el receptor, el móvil ni los recambios al sol dentro del coche.</li>
+        <li><strong>iCan:</strong> respeta el límite IP28 y no uses hidromasaje. El brazalete FreeStyle no es el accesorio específico de ese sensor.</li>
+      </ul>
+      <ProductCards products={diabetesSensorProtectProducts} campaign="diabetes_omron" guide="diabetes_omron" />
+    </section>
+
+    <section class="guide-section" id="manguito">
+      <h2>Manguito Omron Intelli Wrap: mide el brazo antes de comprar</h2>
+      <p>
+        OMRON Healthcare España explica, para sus manguitos de 22–42 cm, que hay que medir la circunferencia de la parte superior del brazo
+        <strong>a mitad de camino entre el hombro y el codo</strong>.
+        Un manguito demasiado pequeño o demasiado grande puede afectar a la lectura.
+      </p>
+      <ol class="steps">
+        <li>Descubre el brazo. No midas sobre una manga gruesa.</li>
+        <li>Localiza el punto medio entre el hombro y el codo.</li>
+        <li>Pasa la cinta horizontal, sin hundirla. Anota el centímetro.</li>
+        <li>Si la cifra está entre 22 y 42 cm, el Intelli Wrap HEM-FL31 entra en rango.</li>
+        <li>Si baja de 22 cm o supera 42 cm, este manguito no sirve. Consúltanos.</li>
+      </ol>
+      <p>
+        El HEM-FL31 es manguito de recambio para tensiómetros de brazo OMRON que lo admiten, entre ellos M3 Comfort, según la ficha.
+        Es preformado, de precisión 360°, con garantía de 1 año.
+        Confirma la compatibilidad con tu modelo antes de comprar.
+      </p>
+      <ProductCards products={diabetesCuffProducts} campaign="diabetes_omron" guide="diabetes_omron" />
+    </section>
+
+    <section class="guide-section" id="tension">
+      <h2>Tensión arterial y ECG en casa</h2>
+      <p>
+        MedlinePlus indica que los tensiómetros digitales de brazo son la mejor opción doméstica para la mayoría de las personas.
+        Un aparato manual con fonendoscopio pide más técnica. Si buscas fonendoscopio para prácticas o para esa técnica, mira la guía de
+        <a href="/fonendoscopios-littmann-canarias/">fonendoscopios Littmann</a>.
+      </p>
+      <p>
+        En Farmacia Reig encontrarás el M3 Comfort, el Evolv y el Complete HEM-7530T-E3.
+      </p>
+      <ul class="clean">
+        <li><strong>Omron M3 Comfort HEM-7154-E:</strong> automático, manguito 22–42 cm, memoria 2 usuarios × 60 lecturas. Funciona con 4 pilas AA incluidas.</li>
+        <li><strong>Omron Evolv HEM-7600T-E:</strong> manguito y monitor en una pieza, sin tubos, Bluetooth, memoria de hasta 100 lecturas.</li>
+        <li><strong>Omron Complete HEM-7530T-E3:</strong> tensión y ECG de una derivación de 30 segundos en la misma lectura.</li>
+      </ul>
+      <ProductCards products={diabetesTensiometerProducts} campaign="diabetes_omron" guide="diabetes_omron" />
+
+      <h3>Técnica de medida</h3>
+      <ol class="steps">
+        <li>Reposa 5 minutos. No midas justo después de café, tabaco, alcohol o ejercicio.</li>
+        <li>Siéntate con espalda apoyada, pies en el suelo y piernas sin cruzar.</li>
+        <li>Coloca el manguito 1–2 cm por encima del codo, a la altura del corazón. Debe costar pasar dos dedos por debajo.</li>
+        <li>No hables ni te muevas. Haz dos lecturas y anota ambas, con fecha y hora.</li>
+        <li>Si usas Complete o Evolv, puedes sincronizar con OMRON connect para llevar el histórico al médico.</li>
+      </ol>
+    </section>
 
     <h2>Productos de Farmacia Reig</h2>
     <ProductTable products={diabetesProducts} campaign="diabetes_omron" guide="diabetes_omron" />
@@ -156,7 +253,9 @@ const faqs = [
     </p>
     <p class="note">
       Los pedidos de viernes o fin de semana salen en los siguientes días laborables.
-      También puedes recoger en Farmacia Reig, en Vecindario. Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      También puedes recoger en Farmacia Reig, en Vecindario, de lunes a viernes de 8:30 a 20:30.
+      Si la farmacia está abierta, la recogida está lista prácticamente al momento.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
     </p>
 
     <p class="disclaimer">
@@ -172,6 +271,14 @@ const faqs = [
         <a href="https://www.sediabetes.org/publicaciones/publicaciones-sed/guia-de-uso-de-sistemas-de-monitorizacion-continua-de-glucosa-2026/" rel="noopener noreferrer">sediabetes.org</a>.
       </li>
       <li>
+        A. Menarini Diagnostics, GlucoMen iCan: glucosa intersticial cada 3 minutos, 15 días, Bluetooth y alertas.
+        <a href="https://solucionesparaladiabetes.com/productos/monitor-continuo-de-glucosa-en-tiempo-real/" rel="noopener noreferrer">solucionesparaladiabetes.com, GlucoMen iCan</a>.
+      </li>
+      <li>
+        MedlinePlus en español, glucosa en sangre y monitoreo continuo:
+        <a href="https://medlineplus.gov/spanish/bloodglucose.html" rel="noopener noreferrer">medlineplus.gov, glucosa</a>.
+      </li>
+      <li>
         Organización Mundial de la Salud, diabetes:
         <a href="https://www.who.int/es/news-room/fact-sheets/detail/diabetes" rel="noopener noreferrer">who.int, diabetes</a>.
       </li>
@@ -180,6 +287,14 @@ const faqs = [
         <a href="https://www.seh-lelha.org/dia-mundial-de-la-hipertension/" rel="noopener noreferrer">Día Mundial de la Hipertensión</a>
         y
         <a href="https://www.seh-lelha.org/ampa/" rel="noopener noreferrer">grupo AMPA</a>.
+      </li>
+      <li>
+        MedlinePlus en español, tensiómetros caseros: manguito, tensiómetro manual con fonendoscopio y digital de brazo.
+        <a href="https://medlineplus.gov/spanish/ency/article/007482.htm" rel="noopener noreferrer">medlineplus.gov, tensiómetros caseros</a>.
+      </li>
+      <li>
+        OMRON Healthcare España, cómo saber si el manguito es adecuado: medir el perímetro a mitad entre hombro y codo.
+        <a href="https://www.omron-healthcare.es/productos/fit-cuff" rel="noopener noreferrer">omron-healthcare.es, manguito y medida del brazo</a>.
       </li>
       <li>
         Organización Mundial de la Salud, hipertensión:

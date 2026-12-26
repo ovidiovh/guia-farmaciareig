@@ -107,17 +107,17 @@ export const diabetesProducts: Product[] = [
   {
     name: "Monitor Glucosa GlucoMen iCan CGM Sensor",
     url: "https://farmaciareig.net/es-es/product/monitor-glucosa-glucomen-ican-cgm-sensor",
-    use: "Sensor CGM de hasta 15 días. Colocación en abdomen. App iCan.",
+    use: "Sensor CGM de hasta 15 días. Lecturas cada 3 minutos. App iCan. Menos pinchazos de rutina.",
   },
   {
     name: "Prim Ytex Brazalete Para Sensor FreeStyle Libre 2 Y 3",
     url: "https://farmaciareig.net/es-es/product/prim-ytex-brazalete-para-sensor-freestyle-libre-2-y-3",
-    use: "Sujeción de FreeStyle Libre 2 y 3. Brazo 25–45 cm. Talla única.",
+    use: "Sujeción de FreeStyle Libre 2 y 3 en deporte, playa y agua. Brazo 25–45 cm. Talla única.",
   },
   {
     name: "Brazalete Tubular YTEX T-M/L 31-36 cm",
     url: "https://farmaciareig.net/es-es/product/brazalete-tubular-ytex-t-m-l-31-36-cm",
-    use: "Brazalete textil para sujetar el sensor CGM. Perímetro de brazo 31–36 cm.",
+    use: "Brazalete textil de secado rápido para sujetar el sensor CGM. Perímetro de brazo 31–36 cm.",
   },
   {
     name: "Lancetas FreeStyle 50 Unidades",
@@ -142,9 +142,29 @@ export const diabetesProducts: Product[] = [
   {
     name: "OMRON Manguito Intelli Wrap HEM-FL31 22-42 cm",
     url: "https://farmaciareig.net/es-es/product/omron-manguito-intelli-wrap-hem-fl31-brazalete-universal-22-42cm",
-    use: "Manguito de recambio universal 22–42 cm. Mide el brazo antes de comprar.",
+    use: "Manguito de recambio 22–42 cm. Mide el perímetro a mitad entre hombro y codo.",
   },
 ];
+
+export const diabetesCgmProducts: Product[] = diabetesProducts.filter((product) =>
+  product.url.includes("glucomen-ican"),
+);
+
+export const diabetesSensorProtectProducts: Product[] = diabetesProducts.filter((product) =>
+  ["prim-ytex-brazalete-para-sensor-freestyle-libre-2-y-3", "brazalete-tubular-ytex-t-m-l-31-36-cm", "lancetas-freestyle-50-unidades"].some((slug) =>
+    product.url.endsWith(slug),
+  ),
+);
+
+export const diabetesCuffProducts: Product[] = diabetesProducts.filter((product) =>
+  product.url.includes("omron-manguito-intelli-wrap"),
+);
+
+export const diabetesTensiometerProducts: Product[] = diabetesProducts.filter((product) =>
+  ["omron-complete-hem-7530t-e3-tensiometro-brazo-con-ecg", "tensiometro-omron-m3-comfort-hem-7154-e", "omron-evolv-tensiometro-de-brazo-todo-en-uno-hem-7600t-e"].some((slug) =>
+    product.url.endsWith(slug),
+  ),
+);
 
 export const ivbProducts: Product[] = [
   {
@@ -1446,4 +1466,182 @@ export const nutralieProducts: Product[] = [
   ...nutralieOmega,
   ...nutralieHuesos,
   ...nutralieMujerVista,
+];
+
+export const fonendoClassicProducts: Product[] = [
+  {
+    name: "Littmann Classic III Fonendoscopio Lavanda Ref 5832",
+    url: "https://farmaciareig.net/es-es/product/fleming-fonendo-classic-iii-lavanda-ref-5832",
+    use: "Monitorización, doble cara adulto y pediátrico, diafragmas de doble frecuencia. Tubo lavanda. Garantía 5 años.",
+  },
+  {
+    name: "Littmann Classic III Fonendoscopio Turquesa Humo Ref 5872",
+    url: "https://farmaciareig.net/es-es/product/fleming-fonendo-classic-iii-turquesa-hu-ref-5872",
+    use: "Classic III con acabado humo y tubo turquesa. Diafragmas afinables. Longitud 69 cm. Garantía 5 años.",
+  },
+  {
+    name: "Littmann Classic III Lima-Limón Ref 5839",
+    url: "https://farmaciareig.net/es-es/product/fonendoscopio-littmann-classic-iii-ref-5806-frambuesa",
+    use: "Classic III lima-limón, doble campana adulto y pediátrico, diafragmas sintonizables. Garantía 5 años.",
+    note: "La ficha pide confirmar por WhatsApp el color disponible antes de comprar.",
+  },
+];
+
+export const fonendoBasicoProducts: Product[] = [
+  {
+    name: "Fonendoscopio Medical Waitch Tipo Littmann Azul Marino",
+    url: "https://farmaciareig.net/es-es/product/fonendoscopio-medical-waitch-tipo-littmann-azul-marino",
+    use: "Doble campana adulto y pediátrica. Tubo de PVC sin látex y campana de aluminio. Opción para empezar prácticas.",
+  },
+];
+
+export const fonendoOlivaProducts: Product[] = [
+  {
+    name: "Littmann Olivas Superblandas Negra 2 Pares Ref 40001",
+    url: "https://farmaciareig.net/es-es/product/fle-oliva-littmann-sup-blanda-negra-2-pares-4001",
+    use: "Repuesto snap-tight: 2 pares, grande y pequeño. Compatibles con la gama 3M Littmann.",
+  },
+  {
+    name: "Littmann Olivas Superblandas Gris 2 Pares Ref 40002",
+    url: "https://farmaciareig.net/es-es/product/fle-oliva-littmann-s-blandas-gris-2-pares-4002",
+    use: "Silicona superblanda, cierre snap-tight, 2 pares. Color gris a juego con el aro de la campana.",
+  },
+];
+
+export const fonendoTensionProducts: Product[] = [
+  {
+    name: "Tensiómetro Aneroide Con Fonendo",
+    url: "https://farmaciareig.net/es-es/product/tensiometro-aneroide-con-fonendo",
+    use: "Esfigmomanómetro aneroide de brazo con fonendoscopio incluido. Escala 0–300 mmHg. Para técnica manual.",
+  },
+];
+
+export const fonendoProducts: Product[] = [
+  ...fonendoClassicProducts,
+  ...fonendoBasicoProducts,
+  ...fonendoOlivaProducts,
+  ...fonendoTensionProducts,
+];
+
+export const nebulizadorMallaProducts: Product[] = [
+  {
+    name: "Omron MicroAir Go Nebulizador De Malla Portátil U100",
+    url: "https://farmaciareig.net/es-es/product/omron-microair-go-nebulizador-de-malla-portatil-u100",
+    use: "Malla vibratoria de mano, silencioso, uso en cualquier posición. Pilas AA. Mascarilla adulto y niño.",
+  },
+  {
+    name: "Aldo-Unión Nebulizador Nebualdo Pocket Control Portátil",
+    url: "https://farmaciareig.net/es-es/product/aldo-union-nebulizador-nebualdo-pocket-control-portatil",
+    use: "Malla portátil recargable por USB. Velocidad regulable. Mascarilla adulto e infantil.",
+  },
+  {
+    name: "Nebulizador De Malla Aposan Air Pro III Portátil",
+    url: "https://farmaciareig.net/es-es/product/nebulizador-de-malla-aposan-air-pro-iii-portatil",
+    use: "Malla portátil recargable. Tasa regulable. Limpieza con agua destilada o desmineralizada, según ficha.",
+  },
+];
+
+export const nebulizadorMesaProducts: Product[] = [
+  {
+    name: "Nebulizador Aposan Aerosolterapia",
+    url: "https://farmaciareig.net/es-es/product/nebulizador-aposan-aerosolterapia",
+    use: "Compresor doméstico. Mascarilla adulto y pediátrica, boquilla, accesorio nasal y filtros.",
+  },
+  {
+    name: "Aerosol De Ultrasonidos Pic AirProject Plus",
+    url: "https://farmaciareig.net/es-es/product/aerosol-de-ultrasonidos-pic-airproject-plus",
+    use: "Ultrasonidos, silencioso, sin pistón. Incluye tubo, boquilla, horquilla nasal y mascarilla 2 en 1.",
+  },
+];
+
+export const nebulizadorAccesorioProducts: Product[] = [
+  {
+    name: "Aposan Kit Repuestos Nebulizador",
+    url: "https://farmaciareig.net/es-es/product/aposan-kit-repuestos-nebulizador",
+    use: "Mascarillas adulto e infantil, boquilla, accesorio nasal, tubo y cámara. Compatible con el Aposan de compresor.",
+  },
+];
+
+export const nebulizadorProducts: Product[] = [
+  ...nebulizadorMallaProducts,
+  ...nebulizadorMesaProducts,
+  ...nebulizadorAccesorioProducts,
+];
+
+export const testOrinaProducts: Product[] = [
+  {
+    name: "Urinal Test 2 Unidades",
+    url: "https://farmaciareig.net/es-es/product/urinal-test-2-unidades",
+    use: "Tiras de autodiagnóstico con nitritos y leucocitos. Resultado en unos 2 minutos. No diagnostica por sí solo.",
+  },
+];
+
+export const testDrogaProducts: Product[] = [
+  {
+    name: "Test Marihuana (THC) Detección Rápida 50 Ng/ml",
+    url: "https://farmaciareig.net/es-es/product/test-multidrog-marihuana-thc-deteccion-rapida-50-ng-ml",
+    use: "Detección cualitativa de THC en orina. Corte 50 ng/ml. Resultado orientativo en 3–8 minutos.",
+  },
+  {
+    name: "Test Multidrogas En Orina 10 Drogas",
+    url: "https://farmaciareig.net/es-es/product/test-multidrogas-en-orina-10-drogas",
+    use: "Panel cualitativo de 10 sustancias en orina. Resultado preliminar en 3–8 minutos. Un positivo se confirma.",
+  },
+];
+
+export const testRespiratorioProducts: Product[] = [
+  {
+    name: "Test Nasal Combinado Autodiagnóstico Antígenos SARS-CoV-2 Y Gripe A/B Safecare Biotech 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/test-nasal-combinado-autodiagnostico-antigenos-s-2",
+    use: "Hisopo nasal. Distingue SARS-CoV-2, gripe A y gripe B. Lectura visual 15–20 minutos. Orientativo.",
+  },
+  {
+    name: "Test Nasal Antígenos Autodiagnóstico SARS-CoV-2 Boson 5 Unidades",
+    url: "https://farmaciareig.net/es-es/product/test-nasal-antigenos-autodiagnostico-sars-cov-2-boson-5-unidades",
+    use: "Autotest de antígenos en frotis nasal anterior. Resultado en 15–20 minutos. Envase de 5 unidades.",
+  },
+];
+
+export const testDigestivoProducts: Product[] = [
+  {
+    name: "Beright Test H. Pylori Heces",
+    url: "https://farmaciareig.net/es-es/product/beright-test-h-pylori-heces",
+    use: "Antígeno de H. pylori en heces. Resultado en 10 minutos. Un negativo no descarta del todo la infección.",
+  },
+];
+
+export const testEmbarazoProducts: Product[] = [
+  {
+    name: "Clearblue Early Prueba Detección Temprana Test",
+    url: "https://farmaciareig.net/es-es/product/clearblue-early-prueba-deteccion-temprana-test",
+    use: "hCG en orina. Hasta 6 días antes de la falta. Sensibilidad 10 mIU/ml.",
+  },
+  {
+    name: "Test Embarazo Clearblue Digital Con Indicador De Semanas 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/test-embarazo-clearblue-digital-con-indicador-de-semanas-1-unidad",
+    use: "Resultado en palabras. Si es positivo, indica 1–2, 2–3 o +3 semanas desde la concepción.",
+  },
+  {
+    name: "Clearblue Test Embarazo Plus 1 Prueba",
+    url: "https://farmaciareig.net/es-es/product/clearblue-test-embarazo-plus-1-prueba",
+    use: "hCG en orina, 25 mUI/ml. Resultado +/−. Un positivo puede verse en 1 minuto.",
+  },
+  {
+    name: "NG Precision+ Test De Embarazo En Sangre Capilar 1 Unidad",
+    url: "https://farmaciareig.net/es-es/product/ng-precision-test-de-embarazo-en-sangre-capilar-1-unidad",
+    use: "hCG en sangre capilar de la yema del dedo. Resultado en 5 minutos. Cualquier hora del día.",
+  },
+  {
+    name: "Test De Embarazo Aposan",
+    url: "https://farmaciareig.net/es-es/product/test-de-embarazo-aposan",
+    use: "Detecta el embarazo desde el primer día de la falta, según la ficha.",
+  },
+];
+
+export const testProducts: Product[] = [
+  ...testOrinaProducts,
+  ...testDrogaProducts,
+  ...testRespiratorioProducts,
+  ...testDigestivoProducts,
+  ...testEmbarazoProducts,
 ];
