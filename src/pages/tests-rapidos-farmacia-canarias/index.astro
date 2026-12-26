@@ -1,0 +1,272 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CounterTalk from "../../components/CounterTalk.astro";
+import Faq from "../../components/Faq.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  testDigestivoProducts,
+  testDrogaProducts,
+  testEmbarazoProducts,
+  testOrinaProducts,
+  testProducts,
+  testRespiratorioProducts,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const counterTalk = [
+  {
+    q: "Me escuece al orinar. ¿Me hago el Urinal Test y ya está?",
+    a: "El Urinal Test de STADA orienta: mira nitritos y leucocitos en unos 2 minutos. No diagnostica por sí solo. Si estás embarazada, tienes fiebre, dolor en el costado o en la zona lumbar, eres hombre o se trata de un niño, o las molestias se repiten, ve al médico sin esperar al resultado.",
+  },
+  {
+    q: "¿Cómo recojo la orina para el test de infección?",
+    a: "Mejor la primera orina de la mañana. Lávate las manos, deja caer el primer chorro en el inodoro y recoge el chorro medio en un recipiente limpio. Sigue el prospecto de la tira. No interpretes el color a ojo fuera del tiempo que marca el envase.",
+  },
+  {
+    q: "El test de drogas ha salido positivo. ¿Eso ya es definitivo?",
+    a: "No. Es una prueba orientativa o preliminar. Un positivo hay que confirmarlo en laboratorio, por ejemplo con cromatografía de gases y espectrometría de masas. Un negativo tampoco descarta un consumo fuera de la ventana de detección. Sigue el prospecto y pregunta al farmacéutico.",
+  },
+  {
+    q: "¿Estos tests de drogas son de saliva?",
+    a: "No. Los de Farmacia Reig de esta guía son de orina, en casete o panel. Un resultado de saliva no se lee igual, y hay pruebas profesionales de saliva que no son de autodiagnóstico. Aquí hablamos solo de las fichas vivas de orina.",
+  },
+  {
+    q: "Tengo mocos y fiebre. ¿El test combinado me dice si es COVID o gripe?",
+    a: "El test nasal combinado busca antígenos de SARS-CoV-2, gripe A y gripe B. Es orientativo. Un positivo conviene confirmarlo y consultarlo. Un negativo no descarta la infección si los síntomas siguen. Si hay ahogo importante, no esperes al test.",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿El Urinal Test sustituye el análisis del médico?",
+    a: "No. La ficha indica que no diagnostica por sí mismo. Ante un resultado alterado o síntomas que no ceden, hay que acudir al médico. El diagnóstico habitual incluye análisis de orina y, si procede, urocultivo.",
+  },
+  {
+    q: "¿Un negativo en el test de THC significa que no ha habido consumo?",
+    a: "No necesariamente. Un negativo no descarta consumo fuera de la ventana de detección. Algunas sustancias permanecen días o semanas; otras, menos. Interpreta el resultado con el prospecto y, si hace falta, con un profesional.",
+  },
+  {
+    q: "Tomo medicación. ¿Puede alterar un test de drogas?",
+    a: "Sí. MedlinePlus advierte de falsos positivos por algunos medicamentos con o sin receta, e incluso por ciertos alimentos. Avisa de lo que tomas y no uses un positivo casero como prueba definitiva.",
+  },
+  {
+    q: "¿Puedo usar un test de autodiagnóstico sin leer el prospecto?",
+    a: "No. Cada test tiene muestra, tiempos y lectura propios. Un producto de autodiagnóstico está pensado para que lo use una persona en casa siguiendo esas instrucciones. El farmacéutico puede ayudarte a elegir el test y a entender el prospecto.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+
+const chips = [
+  { href: "#orina", label: "Infección urinaria" },
+  { href: "#drogas", label: "Drogas en orina" },
+  { href: "#respiratorio", label: "COVID y gripe" },
+  { href: "#otros", label: "H. pylori y embarazo" },
+  { href: "#prudencia", label: "Cómo leerlos" },
+];
+---
+
+<BaseLayout
+  title="Tests rápidos de farmacia en Canarias: orina, COVID, embarazo y más | Farmacia Reig"
+  description="Guía prudente de tests rápidos de autodiagnóstico en casa en Canarias: infección urinaria, tests de drogas en orina, COVID y gripe, H. pylori y embarazo. Farmacia Reig, Vecindario."
+  path="/tests-rapidos-farmacia-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Tests rápidos de farmacia", path: "/tests-rapidos-farmacia-canarias/" },
+  ]}
+  faqs={[...counterTalk.map(({ q, a }) => ({ q, a })), ...faqs]}
+  article={{
+    headline: "Tests rápidos de autodiagnóstico en farmacia en Canarias: cómo usarlos con prudencia",
+    dateModified: "2026-12-26",
+  }}
+  items={testProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Autodiagnóstico · Solo Canarias</span>
+    <h1>Tests rápidos de autodiagnóstico en farmacia en Canarias: cómo usarlos con prudencia</h1>
+    <p class="lead">
+      Un test de farmacia orienta. No cierra un diagnóstico ni sustituye al médico cuando hay señales de alarma.
+    </p>
+    <p class="lead">
+      Aquí tienes cómo recoger la muestra, cuándo no esperar y qué tests de autodiagnóstico hay ahora en Farmacia Reig.
+      Cada enlace abre la ficha en farmaciareig.net.
+    </p>
+
+    <div class="answer">
+      <p><strong>En resumen.</strong> Lee el prospecto y no te quedes solo con el color de la tira.</p>
+      <ul>
+        <li><strong>Infección urinaria:</strong> primera orina de la mañana y chorro medio. Si hay alarma, al médico.</li>
+        <li><strong>Drogas en orina:</strong> resultado preliminar. Un positivo se confirma en laboratorio.</li>
+        <li><strong>COVID y gripe:</strong> test nasal de antígenos, orientativo.</li>
+        <li><strong>Embarazo y H. pylori:</strong> siguen el prospecto; un negativo no siempre cierra el caso.</li>
+        <li><strong>Farmacéutico:</strong> te ayuda a elegir el test y a leer las instrucciones.</li>
+      </ul>
+    </div>
+
+    <CounterTalk
+      items={counterTalk}
+      intro="Estas dudas salen a menudo en el mostrador. Te las respondemos con la misma prudencia que en persona."
+    />
+
+    <ObjectiveChips items={chips} />
+
+    <section class="guide-section" id="orina">
+      <h2>Infección urinaria: Urinal Test y señales de alarma</h2>
+      <p>
+        El Urinal Test de STADA es un autotest de 2 tiras. Cada tira mira <strong>nitritos y leucocitos</strong>.
+        El resultado se lee en unos 2 minutos comparando el color con la escala.
+        MedlinePlus explica que el análisis de orina busca, entre otras cosas, leucocitos y nitritos, y que el urocultivo identifica la bacteria cuando hace falta.
+      </p>
+      <h3>Cómo recoger la muestra</h3>
+      <ol class="steps">
+        <li>Usa, si puedes, la <strong>primera orina de la mañana</strong>.</li>
+        <li>Lávate las manos. En la mujer, limpia la zona genital de delante hacia atrás; en el hombre, el glande.</li>
+        <li>Deja caer el primer chorro en el inodoro.</li>
+        <li>Recoge el <strong>chorro medio</strong> en un recipiente limpio, sin tocar el interior.</li>
+        <li>Moja la tira el tiempo que marque el prospecto y lee solo en esa ventana.</li>
+      </ol>
+      <h3>Ve al médico sin esperar</h3>
+      <ul class="clean">
+        <li><strong>Embarazo.</strong></li>
+        <li><strong>Fiebre,</strong> escalofríos o mal estado general.</li>
+        <li><strong>Dolor lumbar o de costado,</strong> que puede indicar que la infección ha subido.</li>
+        <li><strong>Hombres o niños</strong> con síntomas urinarios.</li>
+        <li><strong>Síntomas que se repiten</strong> o que vuelven al poco de un tratamiento.</li>
+        <li>Sangre en la orina, vómitos o imposibilidad de orinar.</li>
+      </ul>
+      <p>
+        Aunque el test salga negativo y sigas con escozor, urgencia o dolor, consulta. El test no sustituye la valoración clínica.
+      </p>
+      <ProductCards products={testOrinaProducts} campaign="tests_rapidos" guide="tests_rapidos" />
+    </section>
+
+    <section class="guide-section" id="drogas">
+      <h2>Tests de drogas en orina: resultado orientativo</h2>
+      <p>
+        En Farmacia Reig hay un test de THC en orina, con corte 50 ng/ml, y un panel de 10 sustancias en orina.
+        Los dos son inmunoensayos cualitativos de lectura rápida, en unos 3–8 minutos.
+        <strong>Son pruebas orientativas o preliminares.</strong>
+      </p>
+      <ul class="clean">
+        <li><strong>Un positivo</strong> requiere confirmación analítica en laboratorio. MedlinePlus cita la cromatografía de gases-espectrometría de masas para distinguir un falso positivo de un positivo verdadero.</li>
+        <li><strong>Un negativo</strong> no descarta consumo fuera de la ventana de detección. Algunas drogas permanecen semanas; otras, menos tiempo.</li>
+        <li><strong>Falsos positivos:</strong> pueden influir medicamentos de venta libre o recetados, y algunos alimentos.</li>
+        <li><strong>Sigue siempre</strong> las instrucciones del fabricante y el consejo farmacéutico. No uses el resultado como prueba laboral, legal o clínica definitiva.</li>
+      </ul>
+      <p>
+        En el test de THC, la ficha indica: dos líneas, negativo; solo línea de control, positivo; sin línea de control, no válido.
+        En el panel de 10 sustancias, no leas el resultado pasados 10 minutos.
+        El panel busca opiáceos, PCP, metanfetaminas, cocaína, cannabis, anfetaminas, benzodiazepinas, barbitúricos, metadona y MDMA.
+      </p>
+      <p>
+        La AEMPS recuerda que un producto de autodiagnóstico necesita evaluación específica.
+        En diciembre de 2026 informó de la retirada de determinados lotes de pruebas rápidas de saliva de uso profesional que se vendían con indicaciones de autodiagnóstico.
+        Los tests de esta guía son de orina. Aun así, trátalos como preliminares.
+      </p>
+      <ProductCards products={testDrogaProducts} campaign="tests_rapidos" guide="tests_rapidos" />
+    </section>
+
+    <section class="guide-section" id="respiratorio">
+      <h2>Tests nasales de COVID-19 y gripe</h2>
+      <p>
+        El test combinado Safecare Biotech busca antígenos de SARS-CoV-2, gripe A y gripe B en un hisopo nasal, con lectura a los 15–20 minutos.
+        El Boson de 5 unidades es un autotest de SARS-CoV-2 en frotis nasal anterior, también de 15–20 minutos.
+        Los dos son orientativos. Un positivo debe confirmarse según te indique tu profesional sanitario.
+      </p>
+      <p>
+        SEFAC resume el papel del farmacéutico en los test de autodiagnóstico de COVID-19: elegir bien, explicar la toma de muestra y no quedarse solo con el resultado.
+        Si hay dificultad para respirar, busca atención urgente.
+        Si te han pautado aerosolterapia, mira la guía de
+        <a href="/nebulizadores-portatiles-canarias/">nebulizadores</a>.
+      </p>
+      <ProductCards products={testRespiratorioProducts} campaign="tests_rapidos" guide="tests_rapidos" />
+    </section>
+
+    <section class="guide-section" id="otros">
+      <h2>H. pylori y tests de embarazo</h2>
+      <p>
+        El Beright de H. pylori detecta antígeno en heces en unos 10 minutos. Un negativo no descarta del todo la infección.
+        La ficha lo presenta también para comprobar la erradicación después del tratamiento, siempre con el criterio de tu médico.
+      </p>
+      <p>
+        Los tests de embarazo de esta guía detectan hCG. Clearblue Early, Clearblue Plus y Aposan usan orina.
+        El Clearblue Digital, si es positivo, indica 1–2, 2–3 o +3 semanas desde la concepción.
+        El NG Precision+ usa sangre capilar de la yema del dedo y se puede hacer a cualquier hora.
+        Un positivo conviene confirmarlo con tu médico o matrona. Un negativo muy temprano puede necesitar repetición según el prospecto.
+      </p>
+      <ProductCards products={testDigestivoProducts} campaign="tests_rapidos" guide="tests_rapidos" />
+      <ProductCards products={testEmbarazoProducts} campaign="tests_rapidos" guide="tests_rapidos" />
+    </section>
+
+    <section class="guide-section" id="prudencia">
+      <h2>Cómo leer un test de autodiagnóstico</h2>
+      <ul class="clean">
+        <li>Comprueba que el envase esté íntegro y dentro de fecha.</li>
+        <li>Usa solo la muestra que pide el prospecto: orina, heces, hisopo nasal o sangre capilar.</li>
+        <li>Respeta minutos de espera. Leer demasiado pronto o demasiado tarde cambia el resultado.</li>
+        <li>Un test de farmacia no autoriza a empezar ni a dejar un tratamiento.</li>
+        <li>Si el resultado no cuadra con cómo te encuentras, consulta.</li>
+      </ul>
+    </section>
+
+    <h2>Pedido, envío y recogida</h2>
+    <p>
+      Farmacia Reig envía por <strong>Correos a todas las islas</strong>, sin aduanas ni DUA.
+      La entrega estimada es de <strong>48 a 72 horas laborables</strong>. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables.
+      Recogida en mostrador en Vecindario, lunes a viernes de 8:30 a 20:30.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un test de autodiagnóstico")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <h2>Fuentes</h2>
+    <ul class="clean sources">
+      <li>
+        AEMPS, productos sanitarios para diagnóstico in vitro, incluidos los de autodiagnóstico.
+        <a href="https://www.aemps.gob.es/productos-sanitarios/productossanitarios_invitro/" rel="noopener noreferrer">aemps.gob.es, diagnóstico in vitro</a>.
+      </li>
+      <li>
+        AEMPS, 21/12/2026: retirada de determinados lotes de pruebas rápidas de uso profesional en saliva.
+        <a href="https://www.aemps.gob.es/informa/la-aemps-informa-del-cese-de-comercializacion-y-retirada-del-mercado-de-determinados-lotes-de-pruebas-rapidas-de-uso-profesional-multidrog-para-la-deteccion-de-drogas-en-saliva/" rel="noopener noreferrer">aemps.gob.es, nota informativa</a>.
+      </li>
+      <li>
+        MedlinePlus en español, prueba de detección de drogas en orina: confirmación con CG-EM y posibles falsos positivos.
+        <a href="https://medlineplus.gov/spanish/ency/article/003364.htm" rel="noopener noreferrer">medlineplus.gov, drogas en orina</a>.
+      </li>
+      <li>
+        MedlinePlus en español, pruebas de drogas: falsos positivos y prueba de seguimiento.
+        <a href="https://medlineplus.gov/spanish/pruebas-de-laboratorio/pruebas-de-drogas/" rel="noopener noreferrer">medlineplus.gov, pruebas de drogas</a>.
+      </li>
+      <li>
+        MedlinePlus en español, infección urinaria en adultos: síntomas, análisis de orina y cuándo consultar.
+        <a href="https://medlineplus.gov/spanish/ency/article/000521.htm" rel="noopener noreferrer">medlineplus.gov, infección urinaria</a>.
+      </li>
+      <li>
+        MedlinePlus en español, análisis de orina.
+        <a href="https://medlineplus.gov/spanish/urinalysis.html" rel="noopener noreferrer">medlineplus.gov, análisis de orina</a>.
+      </li>
+      <li>
+        SEFAC, test de autodiagnóstico COVID-19 en farmacia comunitaria.
+        <a href="https://www.sefac.org/publicaciones-sefac/testautodiagnostico" rel="noopener noreferrer">sefac.org, test de autodiagnóstico</a>.
+      </li>
+    </ul>
+
+    <p class="disclaimer">
+      Estos tests son productos de autodiagnóstico o de cribado orientativo. No sustituyen el diagnóstico médico ni un análisis de laboratorio.
+      Un resultado de drogas en orina es preliminar. Precio y disponibilidad se consultan en cada ficha de farmaciareig.net.
+      Farmacia Reig no dispensa medicamentos de prescripción a través de estas páginas.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

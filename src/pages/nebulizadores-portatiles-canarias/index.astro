@@ -1,0 +1,258 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CounterTalk from "../../components/CounterTalk.astro";
+import Faq from "../../components/Faq.astro";
+import ObjectiveChips from "../../components/ObjectiveChips.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import {
+  nebulizadorAccesorioProducts,
+  nebulizadorMallaProducts,
+  nebulizadorMesaProducts,
+  nebulizadorProducts,
+} from "../../data/catalog";
+import { wa } from "../../data/site";
+
+const counterTalk = [
+  {
+    q: "¿Malla, compresor o ultrasonidos? En casa hay un niño y de noche no quiero ruido.",
+    a: "Si buscas silencio y llevarlo de viaje, mira primero un nebulizador de malla. El Omron MicroAir U100 ronda 20 dBA según ficha y fabricante, y se puede usar en cualquier posición, también tumbado. El compresor Aposan es de mesa y su ficha indica ruido de hasta 62 dBA a 1 metro. El PIC AirProject Plus es de ultrasonidos y silencioso, pero no es de bolsillo.",
+  },
+  {
+    q: "¿Puedo echar aceites esenciales o un preparado casero?",
+    a: "No. En el nebulizador va suero fisiológico o la medicación que te haya prescrito el médico. Los aceites esenciales y los preparados caseros no están pensados para estos aparatos. La ficha del Aposan Air Pro III pide no usar soluciones oleosas ni suspensiones densas sin consultar.",
+  },
+  {
+    q: "La malla se ha quedado tonta y ya no sale vapor. ¿Qué hago?",
+    a: "Casi siempre es resto de medicación seca. Limpia y seca después de cada sesión, como indica el fabricante. En el Air Pro III, la ficha pide agua destilada o desmineralizada, nunca del grifo. Si sigue sin nebulizar, no fuerces la malla con un alfiler: pregunta en la farmacia o al servicio técnico.",
+  },
+  {
+    q: "¿El niño tiene que coordinar la inhalación como con un inhalador?",
+    a: "No igual. MedlinePlus explica que el nebulizador suele ser más fácil en niños pequeños porque basta con respirar con normalidad, con mascarilla. Una sesión dura varios minutos. El inhalador es otra técnica y, si está bien usado, a menudo es igual de eficaz: lo decide tu médico.",
+  },
+  {
+    q: "Viajo entre islas. ¿Qué me llevo?",
+    a: "Un modelo de malla cabe en el bolso. El MicroAir U100 funciona con 2 pilas AA. El Nebualdo Pocket Control y el Aposan Air Pro III se recargan. Lleva la medicación prescrita, el suero si te lo han indicado y el cargador o pilas de recambio. El precio y la disponibilidad están en cada ficha.",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Qué se puede nebulizar?",
+    a: "Suero fisiológico o la medicación que te haya prescrito el médico, por ejemplo broncodilatadores, corticoides o suero salino cuando así lo indique. Nunca aceites esenciales ni preparados caseros. Sigue la receta y el prospecto.",
+  },
+  {
+    q: "¿Cómo limpio el nebulizador después de cada sesión?",
+    a: "Lávate las manos, desmonta depósito, boquilla o mascarilla y límpialos según el manual. Déjalos secar al aire sobre una superficie limpia. En malla, no dejes líquido residual: si se seca, se obstruye. El tubo del compresor no se lava por dentro. Cambia filtros cuando lo indique el fabricante.",
+  },
+  {
+    q: "¿Sirve el kit de repuestos Aposan para cualquier nebulizador?",
+    a: "No. Ese kit es compatible con el nebulizador Aposan por compresión. No lo uses como recambio de un modelo de malla o de ultrasonidos.",
+  },
+  {
+    q: "¿Cuándo dejo de nebulizar y llamo al médico?",
+    a: "Si al usar el aparato notas ansiedad, palpitaciones, más falta de aire o mucha excitación, MedlinePlus indica contactar con tu profesional: pueden ser signos de demasiada medicación. Si hay dificultad respiratoria grave, busca atención urgente.",
+  },
+  {
+    q: "¿Cómo llega el pedido a mi isla?",
+    a: "Los pedidos online salen de Gran Canaria por Correos, a todas las islas y sin aduanas ni DUA. La entrega estimada es de 48 a 72 horas laborables. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables. Los pedidos de viernes o fin de semana salen en los siguientes días laborables. También puedes recoger en Farmacia Reig, en Vecindario: si la farmacia está abierta, el pedido está listo prácticamente al momento.",
+  },
+];
+
+const chips = [
+  { href: "#comparar", label: "Comparar tipos" },
+  { href: "#malla", label: "Malla portátil" },
+  { href: "#mesa", label: "Compresor y ultrasonidos" },
+  { href: "#que-nebulizar", label: "Qué nebulizar" },
+  { href: "#limpieza", label: "Limpieza" },
+];
+---
+
+<BaseLayout
+  title="Nebulizadores portátiles en Canarias: malla, compresor o ultrasonidos | Farmacia Reig"
+  description="Guía para elegir y usar un nebulizador en casa o de viaje en Canarias: malla portátil, compresor y ultrasonidos. Qué se puede nebulizar, limpieza de la malla y productos de Farmacia Reig."
+  path="/nebulizadores-portatiles-canarias/"
+  type="article"
+  crumbs={[
+    { name: "Inicio", path: "/" },
+    { name: "Nebulizadores portátiles", path: "/nebulizadores-portatiles-canarias/" },
+  ]}
+  faqs={[...counterTalk.map(({ q, a }) => ({ q, a })), ...faqs]}
+  article={{
+    headline: "Nebulizadores en Canarias: malla portátil, compresor y ultrasonidos",
+    dateModified: "2026-12-26",
+  }}
+  items={nebulizadorProducts.map((product) => ({ name: product.name, url: product.url }))}
+>
+  <article class="wrap page-hero">
+    <span class="kicker">Aerosolterapia · Solo Canarias</span>
+    <h1>Nebulizadores en Canarias: malla portátil, compresor y ultrasonidos</h1>
+    <p class="lead">
+      Un nebulizador convierte el líquido en un aerosol fino para inhalarlo. No todos hacen el mismo ruido, ni caben en el bolso, ni se usan igual con un niño.
+    </p>
+    <p class="lead">
+      Te ayudamos a comparar malla, compresor y ultrasonidos con los modelos de Farmacia Reig.
+      Cada enlace abre la ficha en farmaciareig.net.
+    </p>
+
+    <div class="answer">
+      <p><strong>En resumen.</strong> Primero el tipo de aparato; después, la limpieza.</p>
+      <ul>
+        <li><strong>Malla portátil:</strong> silenciosa, de viaje, útil si el niño no se está quieto.</li>
+        <li><strong>Compresor:</strong> de mesa, más ruido, recambios Aposan disponibles.</li>
+        <li><strong>Ultrasonidos:</strong> silencioso, de casa, no de bolsillo.</li>
+        <li><strong>Qué echar:</strong> suero o medicación prescrita. Nunca aceites ni preparados caseros.</li>
+        <li><strong>Malla:</strong> limpia y seca tras cada sesión para que no se obstruya.</li>
+      </ul>
+    </div>
+
+    <CounterTalk
+      items={counterTalk}
+      intro="Estas son las preguntas que más se repiten cuando alguien busca un nebulizador para casa o para un viaje entre islas."
+    />
+
+    <ObjectiveChips items={chips} />
+
+    <section class="guide-section" id="comparar">
+      <h2>Malla, compresor o ultrasonidos</h2>
+      <p>
+        MedlinePlus describe tres tipos: jet o compresor, de malla y ultrasónico.
+        El nebulizador suele ser más fácil que un inhalador cuando hace falta respirar con normalidad, sobre todo en niños pequeños.
+        Una sesión dura varios minutos. El aparato no sustituye el criterio de tu médico.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Ruido</th>
+              <th>Dónde se usa</th>
+              <th>Niños y adultos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Malla vibratoria</td>
+              <td>Muy bajo. El MicroAir U100 ronda 20 dBA</td>
+              <td>De mano, viaje y bolso. El U100 admite cualquier posición, incluso tumbado</td>
+              <td>Mascarilla adulto y niño, según ficha</td>
+            </tr>
+            <tr>
+              <td>Compresor</td>
+              <td>Más alto. Aposan: hasta 62 dBA a 1 m</td>
+              <td>De mesa, con tubo. Mejor sentado</td>
+              <td>Mascarilla adulto y pediátrica en el Aposan</td>
+            </tr>
+            <tr>
+              <td>Ultrasonidos</td>
+              <td>Silencioso, sin pistón</td>
+              <td>De casa, con tubo y bolsa</td>
+              <td>Boquilla, horquilla nasal y mascarilla 2 en 1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section" id="malla">
+      <h2>Nebulizadores de malla portátiles</h2>
+      <p>
+        Encajan si viajas, si nebulizas fuera de casa o si el ruido del compresor molesta de noche.
+        Los tres modelos de Farmacia Reig son de malla y portátiles.
+      </p>
+      <ul class="clean">
+        <li><strong>Omron MicroAir U100:</strong> malla de mano, unas 0,12 kg, unos 20 dBA, sin tubos. 2 pilas AA. Mascarilla adulto y niño. OMRON Healthcare España lo presenta para vías respiratorias inferiores, silencioso y giratorio 360°.</li>
+        <li><strong>Nebualdo Pocket Control:</strong> malla, recargable por USB, silencioso, velocidad regulable, depósito 8 ml, mascarilla adulto e infantil.</li>
+        <li><strong>Aposan Air Pro III:</strong> malla recargable, tasa 0,15–0,9 ml/min, sesión típica 8–15 min. Limpieza con agua destilada o desmineralizada.</li>
+      </ul>
+      <ProductCards products={nebulizadorMallaProducts} campaign="nebulizadores" guide="nebulizadores" />
+    </section>
+
+    <section class="guide-section" id="mesa">
+      <h2>Compresor y ultrasonidos para casa</h2>
+      <p>
+        Si el aparato se queda en casa y no te importa el tamaño, el compresor Aposan y el PIC AirProject Plus cubren el uso doméstico.
+        El kit de repuestos Aposan es solo para el modelo de compresión.
+      </p>
+      <ul class="clean">
+        <li><strong>Nebulizador Aposan Aerosolterapia:</strong> compresor, mascarillas adulto y pediátrica, boquilla, accesorio nasal, filtros y bolsa. Producto sanitario CE clase IIa. Sin aceite ni látex.</li>
+        <li><strong>PIC AirProject Plus:</strong> ultrasonidos, compartimento estanco ya lleno: no hay que añadir agua. Incluye tubo, boquilla, horquilla nasal, mascarilla suave 2 en 1 y bolsa.</li>
+      </ul>
+      <ProductCards products={nebulizadorMesaProducts} campaign="nebulizadores" guide="nebulizadores" />
+      <h3>Recambios del compresor Aposan</h3>
+      <p>
+        Cuando la mascarilla, la boquilla o la cámara se desgastan, el kit Aposan trae mascarilla adulto e infantil, boquilla, accesorio nasal, tubo de aire y cámara de medicamento.
+      </p>
+      <ProductCards products={nebulizadorAccesorioProducts} campaign="nebulizadores" guide="nebulizadores" />
+    </section>
+
+    <section class="guide-section" id="que-nebulizar">
+      <h2>Qué se puede nebulizar</h2>
+      <ul class="clean">
+        <li><strong>Suero fisiológico</strong> o suero salino, cuando te lo hayan indicado.</li>
+        <li><strong>Medicación prescrita</strong> por el médico, en la dosis y el tiempo que marque la receta. MedlinePlus cita, entre otros, broncodilatadores, corticoides inhalados y suero salino estéril.</li>
+        <li><strong>Nunca aceites esenciales</strong> ni preparados caseros, infusiones o mezclas de cocina.</li>
+        <li><strong>No improvises</strong> con jarabes orales ni con restos de otra persona.</li>
+      </ul>
+      <p>
+        Los nebulizadores son productos sanitarios. El marco general está en la AEMPS.
+        Si tienes síntomas respiratorios y te han pautado un test de antígenos, consulta también la guía de
+        <a href="/tests-rapidos-farmacia-canarias/">tests rápidos de farmacia</a>.
+      </p>
+    </section>
+
+    <section class="guide-section" id="limpieza">
+      <h2>Limpieza y secado para que no se obstruya la malla</h2>
+      <p>
+        MedlinePlus insiste en limpiar el nebulizador para evitar bacterias. En los de malla, además, el resto seco tapa los orificios y el aparato deja de echar aerosol.
+      </p>
+      <ol class="steps">
+        <li>Lávate las manos antes y después.</li>
+        <li>Desmonta depósito, tapa o malla, boquilla y mascarilla según el manual. No laves el tubo del compresor por dentro.</li>
+        <li>Aclara y limpia justo después de cada sesión. En el Aposan Air Pro III, usa agua destilada o desmineralizada, nunca del grifo.</li>
+        <li>No frotes la malla con objetos punzantes.</li>
+        <li>Deja secar al aire sobre papel o paño limpio. Monta el aparato solo cuando esté seco.</li>
+        <li>Guárdalo cubierto, lejos del calor. En Canarias, no lo dejes en el coche.</li>
+      </ol>
+    </section>
+
+    <h2>Pedido, envío y recogida</h2>
+    <p>
+      Farmacia Reig envía por <strong>Correos a todas las islas</strong>, sin aduanas ni DUA.
+      La entrega estimada es de <strong>48 a 72 horas laborables</strong>. En Black Friday y Navidad el plazo puede llegar a 96 horas laborables.
+      Recogida en mostrador en Vecindario, lunes a viernes de 8:30 a 20:30.
+      Teléfono 928 122 044. WhatsApp 697 819 766.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href={wa("Hola, quiero ayuda del farmacéutico para elegir un nebulizador")}>
+        <WhatsAppIcon />Consultar al farmacéutico
+      </a>
+    </div>
+
+    <h2>Fuentes</h2>
+    <ul class="clean sources">
+      <li>
+        MedlinePlus en español, cómo usar un nebulizador: tipos, uso en niños, limpieza y cuándo consultar.
+        <a href="https://medlineplus.gov/spanish/ency/patientinstructions/000006.htm" rel="noopener noreferrer">medlineplus.gov, nebulizador</a>.
+      </li>
+      <li>
+        OMRON Healthcare España, MicroAir U100: malla portátil, silencioso, a batería, uso 360°.
+        <a href="https://www.omron-healthcare.es/productos/microair-u100" rel="noopener noreferrer">omron-healthcare.es, MicroAir U100</a>.
+      </li>
+      <li>
+        AEMPS, productos sanitarios.
+        <a href="https://www.aemps.gob.es/productos-sanitarios/" rel="noopener noreferrer">aemps.gob.es/productos-sanitarios</a>.
+      </li>
+    </ul>
+
+    <p class="disclaimer">
+      El nebulizador es un producto sanitario. Úsalo con la medicación y la pauta que te indique tu médico.
+      Esta guía no sustituye esa prescripción. Precio y disponibilidad se consultan en cada ficha de farmaciareig.net.
+      Farmacia Reig no dispensa medicamentos de prescripción a través de estas páginas.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>
