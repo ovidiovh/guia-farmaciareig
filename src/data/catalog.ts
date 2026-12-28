@@ -101,6 +101,18 @@ export const voeProducts: Product[] = [
     url: "https://farmaciareig.net/es-es/product/faja-abdominal-voe-3004-2-xl-prolongada-postquirurgica",
     use: "Faja abdominal prolongada postquirúrgica, talla XL.",
   },
+  {
+    name: "VOE Manga de Lipo Modelo 1008 Talla M Beige",
+    url: "https://farmaciareig.net/es-es/product/voe-manga-de-lipo-modelo-1008-talla-m-color-beige",
+    use: "Compresión para brazos tras liposucción o braquioplastia. Dos mangas unidas en una sola prenda.",
+    note: "Talla M: contorno de la mitad del brazo de 27–30 cm.",
+  },
+  {
+    name: "VOE Chaleco Hombre Apertura Frontal 5007S-2 Talla 95",
+    url: "https://farmaciareig.net/es-es/product/voe-chaleco-hombre-apertura-frontal-negro-t-95-5007s-2",
+    use: "Chaleco corto sin mangas para cirugía pectoral o ginecomastia. Abertura frontal con tres hileras de corchetes.",
+    note: "Color negro. Talla 95 = M.",
+  },
 ];
 
 export const diabetesProducts: Product[] = [
@@ -262,6 +274,29 @@ export const ivbProducts: Product[] = [
     url: "https://farmaciareig.net/es-es/product/ivb-circudren-60-capsulas",
     use: "Extractos vegetales. Fórmula que se consulta cuando se habla de piernas cansadas.",
   },
+  {
+    name: "IVB Omega 3 Rico en DHA 30 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/ivb-omega-3-rico-en-dha-30-capsulas",
+    use: "Omega 3 de aceite de pescado, con EPA y DHA. 1 cápsula al día.",
+    note: "Una vez abierto, conservar en la nevera.",
+  },
+  {
+    name: "IVB Vegan Omega 3+ 30 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/ivb-vegan-omega-3-30-capsulas",
+    use: "Omega 3 de microalga, con EPA y DHA. Opción sin pescado para dietas veganas o vegetarianas.",
+    note: "1 cápsula al día, preferiblemente con la comida.",
+  },
+  {
+    name: "IVB FiberTotal Chocolate 120 g 20 Dosis",
+    url: "https://farmaciareig.net/es-es/product/ivb-fibertotal-chocolate-120-g-20-dosis",
+    use: "Fibra prebiótica soluble en polvo, sabor chocolate. 20 dosis de 6 g.",
+    note: "Si no estás acostumbrado a la fibra, empieza con media dosis los primeros 7 días.",
+  },
+  {
+    name: "IVB Creatine Essential 60 Tomas 204,6 g",
+    url: "https://farmaciareig.net/es-es/product/ivb-creatine-essential-60-tomas-2046-g",
+    use: "Creatina monohidrato en polvo, apta para veganos. 3,4 g al día disueltos en agua u otra bebida.",
+  },
 ];
 
 export const mediasProducts: Product[] = [
@@ -354,6 +389,12 @@ export const rodillerasProducts: Product[] = [
     url: "https://farmaciareig.net/es-es/product/farmalastic-advance-banda-tendinitis-rotuliana-fix-talla-unica",
     use: "Banda rotuliana de presión sobre el tendón rotuliano. Talla única.",
   },
+  {
+    name: "Orliman Rodillera Envolvente con Flejes 3-TEX 7119",
+    url: "https://farmaciareig.net/es-es/product/orliman-rodillera-envolvente-con-flejes-3-tex-7119-negro-t-u",
+    use: "Rodillera envolvente con flejes laterales y rótula abierta con rodete. Cierre con dos cinchas.",
+    note: "Talla universal, válida para ambas rodillas.",
+  },
 ];
 
 export const munequerasProducts: Product[] = [
@@ -396,6 +437,12 @@ export const munequerasProducts: Product[] = [
     name: "Munequera Farmalastic Innova Artrosis Pulgar Izquierda Talla P",
     url: "https://farmaciareig.net/es-es/product/munequera-farmalastic-innova-artrosis-pulgar-izquierda-talla-p",
     use: "Muñequera para artrosis del pulgar. Mano izquierda, talla P.",
+  },
+  {
+    name: "3M Futuro Muñequera con Férula Reversible Talla M",
+    url: "https://farmaciareig.net/es-es/product/3m-futuro-munequera-con-ferula-reversible-talla-m",
+    use: "Férula palmar metálica para una estabilización moderada. Tres correas de ajuste.",
+    note: "Reversible: sirve para la mano derecha o la izquierda. Talla M.",
   },
 ];
 
@@ -440,6 +487,12 @@ export const probioticosProducts: Product[] = [
     url: "https://farmaciareig.net/es-es/product/hivital-probiotico-20-cepas-40-mil-millones-ufc-120-capsulas",
     use: "Cápsulas con 20 cepas. Más UFC no significa mejor: importa la cepa y el uso.",
   },
+  {
+    name: "Lactoflora Protector Intestinal Adulto 10 Viales",
+    url: "https://farmaciareig.net/es-es/product/lactoflora-protector-intestinal-adulto-10-viales",
+    use: "Simbiótico para adultos en viales bebibles sabor fresa. Combina probióticos, prebióticos, zinc y vitaminas del grupo B.",
+    note: "10 viales monodosis de 7 ml.",
+  },
 ];
 
 export const nutricionProducts: Product[] = [
@@ -474,9 +527,9 @@ export const nutricionProducts: Product[] = [
     use: "Natillas sabor caramelo. Textura de postre. Pack de 4 × 125 g.",
   },
   {
-    name: "Nutricia Souvenaid Fresa 4x125ml",
-    url: "https://farmaciareig.net/es-es/product/nutricia-souvenaid-fresa-4x125ml",
-    use: "Alimento para usos médicos especiales. Una botella de 125 ml al día, bajo supervisión médica.",
+    name: "Nutricia Souvenaid Vainilla 125 ml",
+    url: "https://farmaciareig.net/es-es/product/nutricia-souvenaid-vainilla-125-ml",
+    use: "Alimento para usos médicos especiales. Una botella de 125 ml al día, sabor vainilla, bajo supervisión médica.",
   },
   {
     name: "Souvenaid Cappuccino 125 Ml 4 Botellas",
@@ -492,6 +545,12 @@ export const nutricionProducts: Product[] = [
     name: "Fontactiv Forte Vainilla 30 G 14 Sobres",
     url: "https://farmaciareig.net/es-es/product/fontactiv-forte-vainilla-30-g-14-sobres",
     use: "Suplemento nutricional completo en polvo con fibra, fórmula Nutrisenior. 14 sobres de 30 g.",
+  },
+  {
+    name: "Meritene Cereal Instant Multicereales con Miel 520 g",
+    url: "https://farmaciareig.net/es-es/product/meritene-cereal-instant-multicereales-con-miel-520-g",
+    use: "Crema de cereales instantánea con vitaminas y minerales, para desayuno o merienda. Se disuelve en leche u otros líquidos.",
+    note: "Contiene gluten.",
   },
 ];
 
@@ -555,6 +614,11 @@ export const frioCalorProducts: Product[] = [
     name: "Physiorelax Forte Plus Crema de Masaje 250 ml",
     url: "https://farmaciareig.net/es-es/product/physiorelax-forte-plus-crema-de-masaje-250-ml",
     use: "Crema de masaje para preparación y recuperación muscular. Formato 250 ml.",
+  },
+  {
+    name: "Physiorelax Forte Plus Fast Roll-On 75 ml",
+    url: "https://farmaciareig.net/es-es/product/physiorelax-forte-plus-fast-roll-on-75-ml",
+    use: "Crema de masaje muscular con mentol, de efecto refrescante. El roll-on permite aplicarla sin mancharte las manos.",
   },
 ];
 
@@ -771,6 +835,12 @@ export const plantillasPieProducts: Product[] = [
     name: "Emo Valgus Control Corrector Nocturno Hallux Valgus Izquierdo Talla M",
     url: "https://farmaciareig.net/es-es/product/emo-valgus-control-corrector-nocturno-hallux-valgus-izquierdo-talla-m",
     use: "Corrector nocturno de juanete con tres puntos de apoyo. Pie izquierdo, talla M.",
+  },
+  {
+    name: "PRIM Protector de Juanetes con Almohadilla de Gel Talla S",
+    url: "https://farmaciareig.net/es-es/product/prim-protector-juanetes-con-almohadilla-de-gel-talla-s",
+    use: "Protector para el roce del calzado durante el día. Almohadilla de gel con anillo para el dedo gordo.",
+    note: "Talla S, color beige. Lavable y reutilizable.",
   },
 ];
 
