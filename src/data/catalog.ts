@@ -297,6 +297,18 @@ export const ivbProducts: Product[] = [
     url: "https://farmaciareig.net/es-es/product/ivb-creatine-essential-60-tomas-2046-g",
     use: "Creatina monohidrato en polvo, apta para veganos. 3,4 g al día disueltos en agua u otra bebida.",
   },
+  {
+    name: "IVB Vitalnatal Woman 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/ivb-vitalnatal-woman-60-capsulas",
+    use: "Multivitamínico peri-gestacional. 2 cápsulas al día con el estómago lleno. Envase de 60 cápsulas, cerca de 1 mes.",
+    note: "Consulta al médico o al farmacéutico antes de tomarlo en el embarazo o la lactancia.",
+  },
+  {
+    name: "IVB Lactanatal 60 Cápsulas",
+    url: "https://farmaciareig.net/es-es/product/ivb-lactanatal-60-capsulas",
+    use: "Complemento para la lactancia. 2 cápsulas al día con agua, preferiblemente con comida. Empezar tras el parto.",
+    note: "Contiene soja. Consulta al médico, a la matrona o al farmacéutico antes de empezar.",
+  },
 ];
 
 export const mediasProducts: Product[] = [
@@ -716,6 +728,12 @@ export const fajasLumbaresProducts: Product[] = [
     name: "Orliman Tlso-b Corsé Rígido Toracolumbar Talla 4",
     url: "https://farmaciareig.net/es-es/product/orliman-tlso-b-corse-rigido-toracolumbar-talla-4",
     use: "Corsé rígido toracolumbar bivalvo de termoplástico moldeable. Desenfundable para lavar. Talla 4.",
+  },
+  {
+    name: "Faja Lumbosacra Embarazada Primspine Mammy Prs615 Talla Unica",
+    url: "https://farmaciareig.net/es-es/product/faja-lumbosacra-embarazada-primspine-mammy-prs615-talla-unica",
+    use: "Faja de embarazada, talla única. Banda delantera bajo la barriga, 2 ballenas lumbares y 2 tensores laterales.",
+    note: "Colócala bajo la barriga, nunca sobre el vientre. Confirma el color disponible antes de comprar.",
   },
 ];
 

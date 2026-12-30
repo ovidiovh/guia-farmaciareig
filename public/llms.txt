@@ -40,7 +40,7 @@
 - Fonendoscopios Littmann (actualizado 2026-12-26): https://guia.farmaciareig.net/fonendoscopios-littmann-canarias/ — Classic III, modelo básico para prácticas, olivas superblandas y cuidado del tubo en Canarias.
 - Nebulizadores portátiles (actualizado 2026-12-26): https://guia.farmaciareig.net/nebulizadores-portatiles-canarias/ — Malla, compresor y ultrasonidos, qué se puede nebulizar y limpieza de la malla.
 - Tests rápidos de farmacia (actualizado 2026-12-26): https://guia.farmaciareig.net/tests-rapidos-farmacia-canarias/ — Infección urinaria, tests de drogas en orina, COVID y gripe, con lectura prudente.
-- IVB Wellness Lab (actualizado 2026-12-24): https://guia.farmaciareig.net/ivb-wellness-lab-canarias/
+- IVB Wellness Lab (actualizado 2026-12-30): https://guia.farmaciareig.net/ivb-wellness-lab-canarias/
 - Medias de compresión medi (actualizado 2026-12-24): https://guia.farmaciareig.net/medias-compresion-medi-medidas-canarias/ — Cómo medir tobillo, pantorrilla y muslo por la mañana, cómo elegir talla, errores frecuentes, comparativa de gamas y cuándo consultar al médico. Tablas según las tablas oficiales de medi.
 - Tipos de rodilleras (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-rodilleras-canarias/ — Rodillera elástica, con rodete, con flejes, articulada, postoperatoria o banda rotuliana, y cómo elegir la talla.
 - Tipos de muñequeras (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-munequeras-canarias/ — Muñequera elástica, con férula palmar, nocturna, con pulgar o para rizartrosis, y cómo elegir mano y talla.
@@ -48,7 +48,7 @@
 - Nutrición para personas mayores (actualizado 2026-12-24): https://guia.farmaciareig.net/nutricion-personas-mayores-canarias/ — Meritene, Souvenaid bajo supervisión médica, Ensure Nutrivigor y FontActiv, con ayuda del farmacéutico.
 - Frío o calor (actualizado 2026-12-24): https://guia.farmaciareig.net/frio-o-calor-dolor-muscular-canarias/ — Cuándo aplicar frío y cuándo calor, con bolsas de gel, parches térmicos, almohadillas y cremas.
 - Tipos de tobilleras (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-tobilleras-canarias/ — Tobillera elástica, con estabilizadores, cierre BOA, estabilizador bivalvo o férula de pie y tobillo, y cómo tomar la talla.
-- Tipos de fajas lumbares (actualizado 2026-12-24): https://guia.farmaciareig.net/tipos-de-fajas-lumbares-canarias/ — Faja lumbar elástica, semirrígida, laboral, dorsolumbar o corsé rígido, y cómo medir la cintura.
+- Tipos de fajas lumbares (actualizado 2026-12-30): https://guia.farmaciareig.net/tipos-de-fajas-lumbares-canarias/ — Faja lumbar elástica, semirrígida, laboral, dorsolumbar, corsé rígido o faja de embarazada, y cómo medir la cintura.
 - Faja para hernia umbilical (actualizado 2026-12-24): https://guia.farmaciareig.net/faja-hernia-umbilical-canarias/ — Faja o braguero umbilical, tallas según cintura y diferencia con el braguero inguinal.
 - Bota walker (actualizado 2026-12-24): https://guia.farmaciareig.net/bota-walker-canarias/ — Bota walker corta o alta, fija o articulada, talla por número de calzado y alzas. Solo venta.
 - Plantillas, juanetes y talón (actualizado 2026-12-24): https://guia.farmaciareig.net/plantillas-juanetes-fascitis-canarias/ — Plantillas, taloneras, protectores de juanete y correctores para dedos en garra.

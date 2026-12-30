@@ -39,12 +39,16 @@ const faqs = [
     q: "¿Los complementos IVB son medicamentos?",
     a: "No. Son complementos alimenticios. No sustituyen una dieta variada ni un tratamiento médico. En Farmacia Reig te orientamos sobre la ficha y las precauciones de cada envase.",
   },
+  {
+    q: "¿Puedo tomar Vitalnatal Woman o Lactanatal en el embarazo o la lactancia?",
+    a: "Vitalnatal Woman es un multivitamínico peri-gestacional. La página del producto indica 2 cápsulas al día con el estómago lleno, empezar tres meses antes de intentar concebir y mantenerlo durante el embarazo y la lactancia, siempre bajo consejo de un profesional sanitario. Lactanatal está pensado para la lactancia: 2 cápsulas al día con agua, preferiblemente con comida, a partir del parto. Contiene soja. Antes de tomar cualquier complemento en el embarazo o la lactancia, consulta a tu médico o farmacéutico.",
+  },
 ];
 ---
 
 <BaseLayout
   title="Guía IVB Wellness Lab en Canarias | Cómo elegir cada fórmula"
-  description="Guía de suplementación IVB Wellness Lab en Canarias: descanso, ciclo femenino, apetito, hierro, energía y tiroides. Pedidos desde Gran Canaria por Correos a todas las islas, sin aduanas ni DUA."
+  description="Guía de suplementación IVB Wellness Lab en Canarias: descanso, ciclo femenino, embarazo y lactancia, apetito, hierro, energía y tiroides. Pedidos desde Gran Canaria por Correos a todas las islas, sin aduanas ni DUA."
   path="/ivb-wellness-lab-canarias/"
   type="article"
   crumbs={[
@@ -54,7 +58,7 @@ const faqs = [
   faqs={faqs}
   article={{
     headline: "Guía de suplementación IVB Wellness Lab en Canarias: cómo elegir cada fórmula según tu objetivo",
-    dateModified: "2026-12-28",
+    dateModified: "2026-12-30",
   }}
 >
   <article class="wrap page-hero">
@@ -74,6 +78,7 @@ const faqs = [
         <li><strong>Descanso:</strong> Somnilove por la noche o Magnesio Total con comida, también por la noche.</li>
         <li><strong>Estrés diurno:</strong> Stress OFF.</li>
         <li><strong>Ciclo femenino:</strong> FemmeBalance o Myo-Inositol Plus, nunca en embarazo.</li>
+        <li><strong>Embarazo y lactancia:</strong> Vitalnatal Woman o Lactanatal. Consulta antes al médico o al farmacéutico.</li>
         <li><strong>Peri y menopausia:</strong> MenoMaster.</li>
         <li><strong>Apetito:</strong> SatiSens. Metabolic-Max con la comida principal.</li>
         <li><strong>Hierro:</strong> FerroPlus, lejos de café, té, calcio y magnesio.</li>
@@ -111,6 +116,11 @@ const faqs = [
             <td>Peri y menopausia</td>
             <td>MenoMaster</td>
             <td>Isoflavonas de soja, valeriana, salvia y azafrán. Consultar si hay tratamiento hormonal.</td>
+          </tr>
+          <tr>
+            <td>Embarazo y lactancia</td>
+            <td>Vitalnatal Woman; Lactanatal</td>
+            <td>Vitalnatal: 2 cápsulas con el estómago lleno. Lactanatal: 2 cápsulas con agua, preferiblemente con comida, a partir del parto. Consultar antes al médico o al farmacéutico.</td>
           </tr>
           <tr>
             <td>Apetito</td>
@@ -163,7 +173,7 @@ const faqs = [
 
     <h2>Mañana, noche y con comida</h2>
     <ul class="clean">
-      <li><strong>Con comida:</strong> Magnesio Total, FemmeBalance, SatiSens, Metabolic-Max, TyroEnergy, Zerodol PEA.</li>
+      <li><strong>Con comida:</strong> Magnesio Total, FemmeBalance, SatiSens, Metabolic-Max, TyroEnergy, Zerodol PEA, Vitalnatal Woman y Lactanatal.</li>
       <li><strong>Noche:</strong> Somnilove; Magnesio Total si prefieres las 2 cápsulas por la noche.</li>
       <li><strong>Separar:</strong> FerroPlus lejos de café, té, lácteos y Magnesio Total. Zinc Plus tampoco junto al magnesio.</li>
       <li><strong>No abrir:</strong> SatiSens y Metabolic-Max, según sus fichas.</li>
@@ -177,7 +187,23 @@ const faqs = [
       <li><strong>Metabolic-Max:</strong> no se improvisa junto a un tratamiento antidiabético.</li>
       <li><strong>TyroEnergy:</strong> no se improvisa junto a un antitiroideo.</li>
       <li><strong>FemmeBalance:</strong> no entra en embarazo ni en búsqueda de embarazo.</li>
+      <li><strong>Vitalnatal Woman y Lactanatal:</strong> no se empiezan por cuenta propia en el embarazo o la lactancia. Consulta al médico o al farmacéutico.</li>
     </ul>
+
+    <h2>Embarazo y lactancia</h2>
+    <p>
+      El IVB Vitalnatal Woman es un multivitamínico peri-gestacional. La página del producto indica 2 cápsulas al día con el estómago lleno, preferiblemente con una comida.
+      Si cuesta tragar, se pueden abrir las cápsulas y diluir el contenido.
+      La página recomienda empezar tres meses antes de intentar concebir y mantener la toma durante el embarazo y la lactancia, siempre bajo consejo de un profesional sanitario.
+    </p>
+    <p>
+      El IVB Lactanatal está pensado para la lactancia. La página del producto indica 2 cápsulas al día con agua, preferiblemente con comida y en cualquier momento del día, a partir del parto.
+      Si cuesta tragar, también se pueden abrir. Contiene soja.
+    </p>
+    <p>
+      Antes de tomar cualquier complemento en el embarazo o la lactancia, consulta a tu médico o farmacéutico.
+      FemmeBalance no se usa en embarazo, lactancia ni búsqueda de embarazo.
+    </p>
     <p>
       Si buscas otras fórmulas de complementos, puedes consultar las guías de
       <a href="/kobho-labs-canarias/">Kobho Labs</a>,
